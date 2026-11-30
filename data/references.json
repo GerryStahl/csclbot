@@ -558,10 +558,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "authors_from_ijcscl_json_only (may be truncated)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -968,10 +966,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "authors_from_ijcscl_json_only (may be truncated)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -1278,10 +1274,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "authors_from_ijcscl_json_only (may be truncated)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -1540,10 +1534,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -1810,10 +1802,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -2024,10 +2014,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -2132,10 +2120,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -3631,10 +3617,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -7257,10 +7241,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -14296,10 +14278,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -16706,10 +16686,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -16905,10 +16883,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -17223,10 +17199,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -18073,10 +18047,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -18512,10 +18484,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -20241,10 +20211,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -21311,10 +21279,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -21592,10 +21558,8 @@
    },
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title differs from Crossref, ijcscl.json kept (Crossref: Fostering regulatory processes using computational scaffolding)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -21801,10 +21765,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "title_from_crossref (ijcscl.json title truncated or not a title)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -39281,10 +39243,8 @@
    "license": null,
    "original_reference": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "end_page_estimated (from page count; chapter not followed by a matched chapter)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {

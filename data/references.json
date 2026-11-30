@@ -41156,6 +41156,4548 @@
     "status": "ok",
     "issues": []
    }
+  },
+  {
+   "id": "ai:on-the-dangers-of-stochastic-parrots-can-language",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Bender",
+     "given": "Emily M.",
+     "initials": "E. M."
+    },
+    {
+     "family": "Gebru",
+     "given": "Timnit",
+     "initials": "T."
+    },
+    {
+     "family": "McMillan-Major",
+     "given": "Angelina",
+     "initials": "A."
+    },
+    {
+     "family": "Shmitchell",
+     "given": "Shmargaret",
+     "initials": "S."
+    }
+   ],
+   "year": 2021,
+   "title": "On the dangers of stochastic parrots: Can language models be too big?",
+   "container": {
+    "title": "Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": "10.1145/3442188.3445922",
+   "url": null,
+   "apa_md": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? *Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency*. https://doi.org/10.1145/3442188.3445922",
+   "apa": "Bender, E. M., Gebru, T., McMillan-Major, A., & Shmitchell, S. (2021). On the dangers of stochastic parrots: Can language models be too big? Proceedings of the 2021 ACM Conference on Fairness, Accountability, and Transparency. https://doi.org/10.1145/3442188.3445922",
+   "cite_short": "Bender et al., 2021",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "on-the-dangers-of-stochastic-parrots-can-language"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "ok",
+    "issues": []
+   }
+  },
+  {
+   "id": "ai:arxiv-2608.02553",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Akinrele",
+     "given": "Taye",
+     "initials": "T."
+    },
+    {
+     "family": "Penchala",
+     "given": "Sindhuja",
+     "initials": "S."
+    },
+    {
+     "family": "Golilarz",
+     "given": "Noorbakhsh Amiri",
+     "initials": "N. A."
+    },
+    {
+     "family": "Mittal",
+     "given": "Sudip",
+     "initials": "S."
+    },
+    {
+     "family": "Rahimi",
+     "given": "Shahram",
+     "initials": "S."
+    }
+   ],
+   "year": 2026,
+   "title": "A Taxonomy of Cognitive Capability Gaps in Generative and Agentic AI",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2608.02553",
+   "apa_md": "Akinrele, T., Penchala, S., Golilarz, N. A., Mittal, S., & Rahimi, S. (2026). A Taxonomy of Cognitive Capability Gaps in Generative and Agentic AI. *arXiv*. https://arxiv.org/abs/2608.02553",
+   "apa": "Akinrele, T., Penchala, S., Golilarz, N. A., Mittal, S., & Rahimi, S. (2026). A Taxonomy of Cognitive Capability Gaps in Generative and Agentic AI. arXiv. https://arxiv.org/abs/2608.02553",
+   "cite_short": "Akinrele et al., 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2608.02553"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:ai-2027",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Kokotajlo",
+     "given": "Daniel",
+     "initials": "D."
+    },
+    {
+     "family": "Alexander",
+     "given": "Scott",
+     "initials": "S."
+    },
+    {
+     "family": "Larsen",
+     "given": "Thomas",
+     "initials": "T."
+    },
+    {
+     "family": "Lifland",
+     "given": "Eli",
+     "initials": "E."
+    },
+    {
+     "family": "Dean",
+     "given": "Romeo",
+     "initials": "R."
+    }
+   ],
+   "year": 2025,
+   "title": "AI 2027",
+   "container": {
+    "title": "AI Futures Project"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://ai-2027.com",
+   "apa_md": "Kokotajlo, D., Alexander, S., Larsen, T., Lifland, E., & Dean, R. (2025). *AI 2027*. AI Futures Project. https://ai-2027.com",
+   "apa": "Kokotajlo, D., Alexander, S., Larsen, T., Lifland, E., & Dean, R. (2025). AI 2027. AI Futures Project. https://ai-2027.com",
+   "cite_short": "Kokotajlo et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "ai-2027"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "authors and year from the page header; publisher and URL from memory, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:about-github-copilot-dreaming",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "GitHub Docs"
+    }
+   ],
+   "year": 2026,
+   "title": "About GitHub Copilot Dreaming",
+   "container": {
+    "title": "GitHub Docs"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "GitHub Docs. (2026). *About GitHub Copilot Dreaming*. GitHub Docs.",
+   "apa": "GitHub Docs. (2026). About GitHub Copilot Dreaming. GitHub Docs.",
+   "cite_short": "GitHub Docs, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "about-github-copilot-dreaming"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:advanced-rag-with-document-summarization",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Rafiq",
+     "given": "Mohammed",
+     "initials": "M."
+    }
+   ],
+   "year": 2024,
+   "title": "Advanced RAG with Document Summarization",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Rafiq, M. (2024). *Advanced RAG with Document Summarization*.",
+   "apa": "Rafiq, M. (2024). Advanced RAG with Document Summarization.",
+   "cite_short": "Rafiq, 2024",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "advanced-rag-with-document-summarization"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "author and date from the page; site name unknown"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-1706.03762",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Vaswani",
+     "given": "Ashish",
+     "initials": "A."
+    },
+    {
+     "family": "Shazeer",
+     "given": "Noam",
+     "initials": "N."
+    },
+    {
+     "family": "Parmar",
+     "given": "Niki",
+     "initials": "N."
+    },
+    {
+     "family": "Uszkoreit",
+     "given": "Jakob",
+     "initials": "J."
+    },
+    {
+     "family": "Jones",
+     "given": "Llion",
+     "initials": "L."
+    },
+    {
+     "family": "Gomez",
+     "given": "Aidan N.",
+     "initials": "A. N."
+    },
+    {
+     "family": "Kaiser",
+     "given": "Lukasz",
+     "initials": "L."
+    },
+    {
+     "family": "Polosukhin",
+     "given": "Illia",
+     "initials": "I."
+    }
+   ],
+   "year": 2017,
+   "title": "Attention Is All You Need",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/1706.03762",
+   "apa_md": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. *arXiv*. https://arxiv.org/abs/1706.03762",
+   "apa": "Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention Is All You Need. arXiv. https://arxiv.org/abs/1706.03762",
+   "cite_short": "Vaswani et al., 2017",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-1706.03762"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:chatgpt-personalization-guide-memory-personality-a",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Unknown"
+    }
+   ],
+   "year": 2025,
+   "title": "ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Unknown. (2025). ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs.",
+   "apa": "Unknown. (2025). ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs.",
+   "cite_short": "Unknown, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "chatgpt-personalization-guide-memory-personality-a"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:circuit-tracing-revealing-computational-graphs-in",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Ameisen",
+     "given": "Emmanuel",
+     "initials": "E."
+    },
+    {
+     "family": "Lindsey",
+     "given": "Jack",
+     "initials": "J."
+    },
+    {
+     "family": "Pearce",
+     "given": "Adam",
+     "initials": "A."
+    },
+    {
+     "family": "Gurnee",
+     "given": "Wes",
+     "initials": "W."
+    },
+    {
+     "family": "Turner",
+     "given": "Nicholas L.",
+     "initials": "N. L."
+    },
+    {
+     "family": "Chen",
+     "given": "Brian",
+     "initials": "B."
+    },
+    {
+     "family": "Citro",
+     "given": "Craig",
+     "initials": "C."
+    },
+    {
+     "family": "Abrahams",
+     "given": "David",
+     "initials": "D."
+    },
+    {
+     "family": "Carter",
+     "given": "Shan",
+     "initials": "S."
+    },
+    {
+     "family": "Hosmer",
+     "given": "Basil",
+     "initials": "B."
+    },
+    {
+     "family": "Marcus",
+     "given": "Jonathan",
+     "initials": "J."
+    },
+    {
+     "family": "Sklar",
+     "given": "Michael",
+     "initials": "M."
+    },
+    {
+     "family": "Templeton",
+     "given": "Adly",
+     "initials": "A."
+    },
+    {
+     "family": "Bricken",
+     "given": "Trenton",
+     "initials": "T."
+    },
+    {
+     "family": "McDougall",
+     "given": "Callum",
+     "initials": "C."
+    },
+    {
+     "family": "Cunningham",
+     "given": "Hoagy",
+     "initials": "H."
+    },
+    {
+     "family": "Henighan",
+     "given": "Thomas",
+     "initials": "T."
+    },
+    {
+     "family": "Jermyn",
+     "given": "Adam",
+     "initials": "A."
+    },
+    {
+     "family": "Jones",
+     "given": "Andy",
+     "initials": "A."
+    },
+    {
+     "family": "Persic",
+     "given": "Andrew",
+     "initials": "A."
+    },
+    {
+     "family": "Qi",
+     "given": "Zhenyi",
+     "initials": "Z."
+    },
+    {
+     "family": "Thompson",
+     "given": "T. Ben",
+     "initials": "T. B."
+    },
+    {
+     "family": "Zimmerman",
+     "given": "Sam",
+     "initials": "S."
+    },
+    {
+     "family": "Rivoire",
+     "given": "Kelley",
+     "initials": "K."
+    },
+    {
+     "family": "Conerly",
+     "given": "Thomas",
+     "initials": "T."
+    },
+    {
+     "family": "Olah",
+     "given": "Chris",
+     "initials": "C."
+    },
+    {
+     "family": "Batson",
+     "given": "Joshua",
+     "initials": "J."
+    }
+   ],
+   "year": 2025,
+   "title": "Circuit tracing: Revealing computational graphs in language models",
+   "container": {
+    "title": "Transformer Circuits Thread"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+   "apa_md": "Ameisen, E., Lindsey, J., Pearce, A., Gurnee, W., Turner, N. L., Chen, B., Citro, C., Abrahams, D., Carter, S., Hosmer, B., Marcus, J., Sklar, M., Templeton, A., Bricken, T., McDougall, C., Cunningham, H., Henighan, T., Jermyn, A., Jones, A., . . . Batson, J. (2025). *Circuit tracing: Revealing computational graphs in language models*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+   "apa": "Ameisen, E., Lindsey, J., Pearce, A., Gurnee, W., Turner, N. L., Chen, B., Citro, C., Abrahams, D., Carter, S., Hosmer, B., Marcus, J., Sklar, M., Templeton, A., Bricken, T., McDougall, C., Cunningham, H., Henighan, T., Jermyn, A., Jones, A., . . . Batson, J. (2025). Circuit tracing: Revealing computational graphs in language models. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attribution-graphs/methods.html",
+   "cite_short": "Ameisen et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "circuit-tracing-revealing-computational-graphs-in"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "ok",
+    "issues": []
+   }
+  },
+  {
+   "id": "ai:claudes-constitution-anthropic",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Askell",
+     "given": "Amanda",
+     "initials": "A."
+    },
+    {
+     "family": "Carlsmith",
+     "given": "Joe",
+     "initials": "J."
+    },
+    {
+     "family": "Olah",
+     "given": "Chris",
+     "initials": "C."
+    },
+    {
+     "family": "Kaplan",
+     "given": "Jared",
+     "initials": "J."
+    },
+    {
+     "family": "Karnofsky",
+     "given": "Holden",
+     "initials": "H."
+    }
+   ],
+   "year": 2026,
+   "title": "Claude’s constitution",
+   "container": {
+    "title": "Anthropic"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Askell, A., Carlsmith, J., Olah, C., Kaplan, J., & Karnofsky, H. (2026). *Claude’s constitution*. Anthropic.",
+   "apa": "Askell, A., Carlsmith, J., Olah, C., Kaplan, J., & Karnofsky, H. (2026). Claude’s constitution. Anthropic.",
+   "cite_short": "Askell et al., 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "claudes-constitution-anthropic"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "authors from the page (also several Claude models and other contributors); check URL"
+    ]
+   }
+  },
+  {
+   "id": "ai:cognitive-architectures-for-ai-agents-from-percept",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Zylos Research"
+    }
+   ],
+   "year": 2026,
+   "title": "Cognitive Architectures for AI Agents: From Perception to Action",
+   "container": {
+    "title": "Zylos Research"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Zylos Research. (2026). *Cognitive Architectures for AI Agents: From Perception to Action*. Zylos Research.",
+   "apa": "Zylos Research. (2026). Cognitive Architectures for AI Agents: From Perception to Action. Zylos Research.",
+   "cite_short": "Zylos Research, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "cognitive-architectures-for-ai-agents-from-percept"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2504.07128",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Marjanović",
+     "given": "Sara Vera",
+     "initials": "S. V."
+    },
+    {
+     "family": "Patel",
+     "given": "Arkil",
+     "initials": "A."
+    },
+    {
+     "family": "Adlakha",
+     "given": "Vaibhav",
+     "initials": "V."
+    },
+    {
+     "family": "Aghajohari",
+     "given": "Milad",
+     "initials": "M."
+    },
+    {
+     "family": "BehnamGhader",
+     "given": "Parishad",
+     "initials": "P."
+    },
+    {
+     "family": "Bhatia",
+     "given": "Mehar",
+     "initials": "M."
+    },
+    {
+     "family": "Khandelwal",
+     "given": "Aditi",
+     "initials": "A."
+    },
+    {
+     "family": "Kraft",
+     "given": "Austin",
+     "initials": "A."
+    },
+    {
+     "family": "Krojer",
+     "given": "Benno",
+     "initials": "B."
+    },
+    {
+     "family": "Lù",
+     "given": "Xing Han",
+     "initials": "X. H."
+    },
+    {
+     "family": "Meade",
+     "given": "Nicholas",
+     "initials": "N."
+    },
+    {
+     "family": "Shin",
+     "given": "Dongchan",
+     "initials": "D."
+    },
+    {
+     "family": "Kazemnejad",
+     "given": "Amirhossein",
+     "initials": "A."
+    },
+    {
+     "family": "Kamath",
+     "given": "Gaurav",
+     "initials": "G."
+    },
+    {
+     "family": "Mosbach",
+     "given": "Marius",
+     "initials": "M."
+    },
+    {
+     "family": "Stańczak",
+     "given": "Karolina",
+     "initials": "K."
+    },
+    {
+     "family": "Reddy",
+     "given": "Siva",
+     "initials": "S."
+    }
+   ],
+   "year": 2025,
+   "title": "DeepSeek-R1 Thoughtology: Let's think about LLM Reasoning",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2504.07128",
+   "apa_md": "Marjanović, S. V., Patel, A., Adlakha, V., Aghajohari, M., BehnamGhader, P., Bhatia, M., Khandelwal, A., Kraft, A., Krojer, B., Lù, X. H., Meade, N., Shin, D., Kazemnejad, A., Kamath, G., Mosbach, M., Stańczak, K., & Reddy, S. (2025). DeepSeek-R1 Thoughtology: Let's think about LLM Reasoning. *arXiv*. https://arxiv.org/abs/2504.07128",
+   "apa": "Marjanović, S. V., Patel, A., Adlakha, V., Aghajohari, M., BehnamGhader, P., Bhatia, M., Khandelwal, A., Kraft, A., Krojer, B., Lù, X. H., Meade, N., Shin, D., Kazemnejad, A., Kamath, G., Mosbach, M., Stańczak, K., & Reddy, S. (2025). DeepSeek-R1 Thoughtology: Let's think about LLM Reasoning. arXiv. https://arxiv.org/abs/2504.07128",
+   "cite_short": "Marjanović et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2504.07128"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2512.19011",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Majhi",
+     "given": "Vasudev",
+     "initials": "V."
+    },
+    {
+     "family": "Gupta",
+     "given": "Dhruv",
+     "initials": "D."
+    },
+    {
+     "family": "Singh",
+     "given": "Advait",
+     "initials": "A."
+    },
+    {
+     "family": "Barker",
+     "given": "Matthew",
+     "initials": "M."
+    },
+    {
+     "family": "Kumar",
+     "given": "Dhruv",
+     "initials": "D."
+    }
+   ],
+   "year": 2025,
+   "title": "Do You Really Need a GPU to Guard Your LLM? CPU-Class Classifiers and Multi-Stage Pipelines for Safety Enforcement at Scale",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2512.19011",
+   "apa_md": "Majhi, V., Gupta, D., Singh, A., Barker, M., & Kumar, D. (2025). Do You Really Need a GPU to Guard Your LLM? CPU-Class Classifiers and Multi-Stage Pipelines for Safety Enforcement at Scale. *arXiv*. https://arxiv.org/abs/2512.19011",
+   "apa": "Majhi, V., Gupta, D., Singh, A., Barker, M., & Kumar, D. (2025). Do You Really Need a GPU to Guard Your LLM? CPU-Class Classifiers and Multi-Stage Pipelines for Safety Enforcement at Scale. arXiv. https://arxiv.org/abs/2512.19011",
+   "cite_short": "Majhi et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2512.19011"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:dreams",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Claude Platform Docs"
+    }
+   ],
+   "year": 2026,
+   "title": "Dreams",
+   "container": {
+    "title": "Claude Platform Docs"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Claude Platform Docs. (2026). *Dreams*. Claude Platform Docs.",
+   "apa": "Claude Platform Docs. (2026). Dreams. Claude Platform Docs.",
+   "cite_short": "Claude Platform Docs, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "dreams"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2509.21545",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Ackerman",
+     "given": "Christopher",
+     "initials": "C."
+    }
+   ],
+   "year": 2025,
+   "title": "Evidence for Limited Metacognition in LLMs",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2509.21545",
+   "apa_md": "Ackerman, C. (2025). Evidence for Limited Metacognition in LLMs. *arXiv*. https://arxiv.org/abs/2509.21545",
+   "apa": "Ackerman, C. (2025). Evidence for Limited Metacognition in LLMs. arXiv. https://arxiv.org/abs/2509.21545",
+   "cite_short": "Ackerman, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2509.21545"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:effective-context-engineering-for-ai-agents",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Anthropic"
+    }
+   ],
+   "year": 2025,
+   "title": "Effective context engineering for AI agents",
+   "container": {
+    "title": "Anthropic"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Anthropic. (2025). *Effective context engineering for AI agents*. Anthropic.",
+   "apa": "Anthropic. (2025). Effective context engineering for AI agents. Anthropic.",
+   "cite_short": "Anthropic, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "effective-context-engineering-for-ai-agents"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2603.05414",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Lederman",
+     "given": "Harvey",
+     "initials": "H."
+    },
+    {
+     "family": "Mahowald",
+     "given": "Kyle",
+     "initials": "K."
+    }
+   ],
+   "year": 2026,
+   "title": "Emergent Introspection in AI is Content-Agnostic",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2603.05414",
+   "apa_md": "Lederman, H., & Mahowald, K. (2026). Emergent Introspection in AI is Content-Agnostic. *arXiv*. https://arxiv.org/abs/2603.05414",
+   "apa": "Lederman, H., & Mahowald, K. (2026). Emergent Introspection in AI is Content-Agnostic. arXiv. https://arxiv.org/abs/2603.05414",
+   "cite_short": "Lederman & Mahowald, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2603.05414"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2510.07925",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Westhäußer",
+     "given": "Rebecca",
+     "initials": "R."
+    },
+    {
+     "family": "Minker",
+     "given": "Wolfgang",
+     "initials": "W."
+    },
+    {
+     "family": "Zepf",
+     "given": "Sebatian",
+     "initials": "S."
+    }
+   ],
+   "year": 2025,
+   "title": "Enabling Personalized Long-term Interactions in LLM-based Agents through Persistent Memory and User Profiles",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2510.07925",
+   "apa_md": "Westhäußer, R., Minker, W., & Zepf, S. (2025). Enabling Personalized Long-term Interactions in LLM-based Agents through Persistent Memory and User Profiles. *arXiv*. https://arxiv.org/abs/2510.07925",
+   "apa": "Westhäußer, R., Minker, W., & Zepf, S. (2025). Enabling Personalized Long-term Interactions in LLM-based Agents through Persistent Memory and User Profiles. arXiv. https://arxiv.org/abs/2510.07925",
+   "cite_short": "Westhäußer et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2510.07925"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:from-cognitive-load-theory-to-collaborative-cognit",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Paul A. Kirschner"
+    }
+   ],
+   "year": 2017,
+   "title": "From Cognitive Load Theory to Collaborative Cognitive Load Theory",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Paul A. Kirschner. (2017). From Cognitive Load Theory to Collaborative Cognitive Load Theory.",
+   "apa": "Paul A. Kirschner. (2017). From Cognitive Load Theory to Collaborative Cognitive Load Theory.",
+   "cite_short": "Paul A. Kirschner, 2017",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "from-cognitive-load-theory-to-collaborative-cognit"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year"
+    ]
+   }
+  },
+  {
+   "id": "ai:gpt-6-astra-looped-transformers-and-hidden-reasoni",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Raschka",
+     "given": "Sebastian",
+     "initials": "S."
+    }
+   ],
+   "year": 2026,
+   "title": "GPT-6 Astra, Looped Transformers, and Hidden Reasoning",
+   "container": {
+    "title": "Ahead of AI"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Raschka, S. (2026). *GPT-6 Astra, Looped Transformers, and Hidden Reasoning*. Ahead of AI.",
+   "apa": "Raschka, S. (2026). GPT-6 Astra, Looped Transformers, and Hidden Reasoning. Ahead of AI.",
+   "cite_short": "Raschka, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "gpt-6-astra-looped-transformers-and-hidden-reasoni"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "author and date from the page; check site and URL"
+    ]
+   }
+  },
+  {
+   "id": "ai:guide-for-ai-long-term-memory",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Plurality Network"
+    }
+   ],
+   "year": 2025,
+   "title": "Guide For AI Long-Term Memory",
+   "container": {
+    "title": "Plurality Network"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Plurality Network. (2025). *Guide For AI Long-Term Memory*. Plurality Network.",
+   "apa": "Plurality Network. (2025). Guide For AI Long-Term Memory. Plurality Network.",
+   "cite_short": "Plurality Network, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "guide-for-ai-long-term-memory"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:how-llms-think-understanding-the-power-of-attentio",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Unknown"
+    }
+   ],
+   "year": 2025,
+   "title": "How LLMs Think: Understanding the Power of Attention Mechanisms",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Unknown. (2025). How LLMs Think: Understanding the Power of Attention Mechanisms.",
+   "apa": "Unknown. (2025). How LLMs Think: Understanding the Power of Attention Mechanisms.",
+   "cite_short": "Unknown, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "how-llms-think-understanding-the-power-of-attentio"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:how-do-ai-agents-manage-long-term-memory-and-conte",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Tencent Cloud"
+    }
+   ],
+   "year": 2025,
+   "title": "How do AI agents manage long-term memory and context?",
+   "container": {
+    "title": "Tencent Cloud"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Tencent Cloud. (2025). *How do AI agents manage long-term memory and context?*. Tencent Cloud.",
+   "apa": "Tencent Cloud. (2025). How do AI agents manage long-term memory and context?. Tencent Cloud.",
+   "cite_short": "Tencent Cloud, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "how-do-ai-agents-manage-long-term-memory-and-conte"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:how-metacognitive-architectures-remember",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Nolte",
+     "given": "Robin",
+     "initials": "R."
+    },
+    {
+     "family": "Pomarlan",
+     "given": "Mihai",
+     "initials": "M."
+    },
+    {
+     "family": "Janssen",
+     "given": "Ayden",
+     "initials": "A."
+    },
+    {
+     "family": "Beßler",
+     "given": "Daniel",
+     "initials": "D."
+    },
+    {
+     "family": "Javanmardi",
+     "given": "Kamyar",
+     "initials": "K."
+    },
+    {
+     "family": "Jongebloed",
+     "given": "Sascha",
+     "initials": "S."
+    },
+    {
+     "family": "Porzel",
+     "given": "Robert",
+     "initials": "R."
+    },
+    {
+     "family": "Bateman",
+     "given": "John",
+     "initials": "J."
+    },
+    {
+     "family": "Beetz",
+     "given": "Michael",
+     "initials": "M."
+    },
+    {
+     "family": "Malaka",
+     "given": "Rainer",
+     "initials": "R."
+    }
+   ],
+   "year": 2026,
+   "title": "How metacognitive architectures remember",
+   "container": {
+    "title": "Artificial Intelligence Review"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": "10.1007/s10462-026-11669-5",
+   "url": null,
+   "apa_md": "Nolte, R., Pomarlan, M., Janssen, A., Beßler, D., Javanmardi, K., Jongebloed, S., Porzel, R., Bateman, J., Beetz, M., & Malaka, R. (2026). How metacognitive architectures remember. *Artificial Intelligence Review*. https://doi.org/10.1007/s10462-026-11669-5",
+   "apa": "Nolte, R., Pomarlan, M., Janssen, A., Beßler, D., Javanmardi, K., Jongebloed, S., Porzel, R., Bateman, J., Beetz, M., & Malaka, R. (2026). How metacognitive architectures remember. Artificial Intelligence Review. https://doi.org/10.1007/s10462-026-11669-5",
+   "cite_short": "Nolte et al., 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "how-metacognitive-architectures-remember"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "from the first page; add volume 59, article 213 if wanted"
+    ]
+   }
+  },
+  {
+   "id": "ai:introducing-qualiaphobic-ai",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Hoel",
+     "given": "Erik",
+     "initials": "E."
+    }
+   ],
+   "year": 2026,
+   "title": "Introducing Qualiaphobic AI",
+   "container": {
+    "title": "The Intrinsic Perspective"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Hoel, E. (2026). *Introducing Qualiaphobic AI*. The Intrinsic Perspective.",
+   "apa": "Hoel, E. (2026). Introducing Qualiaphobic AI. The Intrinsic Perspective.",
+   "cite_short": "Hoel, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "introducing-qualiaphobic-ai"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "author and date from the e-mail; check site name and URL"
+    ]
+   }
+  },
+  {
+   "id": "ai:machine-super-intelligence",
+   "type": "book",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Legg",
+     "given": "Shane",
+     "initials": "S."
+    }
+   ],
+   "year": 2008,
+   "title": "Machine Super Intelligence",
+   "container": {
+    "title": "Doctoral dissertation, University of Lugano"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Legg, S. (2008). *Machine Super Intelligence*. Doctoral dissertation, University of Lugano.",
+   "apa": "Legg, S. (2008). Machine Super Intelligence. Doctoral dissertation, University of Lugano.",
+   "cite_short": "Legg, 2008",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "machine-super-intelligence"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "from the title page; PDF pages are not the printed pages"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2603.20276",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Naphade",
+     "given": "Atharv",
+     "initials": "A."
+    },
+    {
+     "family": "Bhargav",
+     "given": "Samarth",
+     "initials": "S."
+    },
+    {
+     "family": "Lim",
+     "given": "Sean",
+     "initials": "S."
+    },
+    {
+     "family": "Shah",
+     "given": "Mcnair",
+     "initials": "M."
+    }
+   ],
+   "year": 2026,
+   "title": "Me, Myself, and $π$ : Evaluating and Explaining LLM Introspection",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2603.20276",
+   "apa_md": "Naphade, A., Bhargav, S., Lim, S., & Shah, M. (2026). Me, Myself, and $π$ : Evaluating and Explaining LLM Introspection. *arXiv*. https://arxiv.org/abs/2603.20276",
+   "apa": "Naphade, A., Bhargav, S., Lim, S., & Shah, M. (2026). Me, Myself, and $π$ : Evaluating and Explaining LLM Introspection. arXiv. https://arxiv.org/abs/2603.20276",
+   "cite_short": "Naphade et al., 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2603.20276"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2607.11881",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Liu",
+     "given": "Gabrielle Kaili-May",
+     "initials": "G. K.-M."
+    },
+    {
+     "family": "Gani",
+     "given": "Areeb",
+     "initials": "A."
+    },
+    {
+     "family": "Lu",
+     "given": "Jacqueline",
+     "initials": "J."
+    },
+    {
+     "family": "Thomas",
+     "given": "Jordan",
+     "initials": "J."
+    },
+    {
+     "family": "Steyvers",
+     "given": "Mark",
+     "initials": "M."
+    },
+    {
+     "family": "Cohan",
+     "given": "Arman",
+     "initials": "A."
+    }
+   ],
+   "year": 2026,
+   "title": "Metacognition in LLMs: Foundations, Progress, and Opportunities",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2607.11881",
+   "apa_md": "Liu, G. K.-M., Gani, A., Lu, J., Thomas, J., Steyvers, M., & Cohan, A. (2026). Metacognition in LLMs: Foundations, Progress, and Opportunities. *arXiv*. https://arxiv.org/abs/2607.11881",
+   "apa": "Liu, G. K.-M., Gani, A., Lu, J., Thomas, J., Steyvers, M., & Cohan, A. (2026). Metacognition in LLMs: Foundations, Progress, and Opportunities. arXiv. https://arxiv.org/abs/2607.11881",
+   "cite_short": "Liu et al., 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2607.11881"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:on-the-biology-of-a-large-language-model",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Lindsey",
+     "given": "Jack",
+     "initials": "J."
+    },
+    {
+     "family": "Gurnee",
+     "given": "Wes",
+     "initials": "W."
+    },
+    {
+     "family": "Ameisen",
+     "given": "Emmanuel",
+     "initials": "E."
+    },
+    {
+     "family": "Chen",
+     "given": "Brian",
+     "initials": "B."
+    },
+    {
+     "family": "Pearce",
+     "given": "Adam",
+     "initials": "A."
+    },
+    {
+     "family": "Turner",
+     "given": "Nicholas L.",
+     "initials": "N. L."
+    },
+    {
+     "family": "Citro",
+     "given": "Craig",
+     "initials": "C."
+    },
+    {
+     "family": "Abrahams",
+     "given": "David",
+     "initials": "D."
+    },
+    {
+     "family": "Carter",
+     "given": "Shan",
+     "initials": "S."
+    },
+    {
+     "family": "Hosmer",
+     "given": "Basil",
+     "initials": "B."
+    },
+    {
+     "family": "Marcus",
+     "given": "Jonathan",
+     "initials": "J."
+    },
+    {
+     "family": "Sklar",
+     "given": "Michael",
+     "initials": "M."
+    },
+    {
+     "family": "Templeton",
+     "given": "Adly",
+     "initials": "A."
+    },
+    {
+     "family": "Bricken",
+     "given": "Trenton",
+     "initials": "T."
+    },
+    {
+     "family": "McDougall",
+     "given": "Callum",
+     "initials": "C."
+    },
+    {
+     "family": "Cunningham",
+     "given": "Hoagy",
+     "initials": "H."
+    },
+    {
+     "family": "Henighan",
+     "given": "Thomas",
+     "initials": "T."
+    },
+    {
+     "family": "Jermyn",
+     "given": "Adam",
+     "initials": "A."
+    },
+    {
+     "family": "Jones",
+     "given": "Andy",
+     "initials": "A."
+    },
+    {
+     "family": "Persic",
+     "given": "Andrew",
+     "initials": "A."
+    },
+    {
+     "family": "Qi",
+     "given": "Zhenyi",
+     "initials": "Z."
+    },
+    {
+     "family": "Thompson",
+     "given": "T. Ben",
+     "initials": "T. B."
+    },
+    {
+     "family": "Zimmerman",
+     "given": "Sam",
+     "initials": "S."
+    },
+    {
+     "family": "Rivoire",
+     "given": "Kelley",
+     "initials": "K."
+    },
+    {
+     "family": "Conerly",
+     "given": "Thomas",
+     "initials": "T."
+    },
+    {
+     "family": "Olah",
+     "given": "Chris",
+     "initials": "C."
+    },
+    {
+     "family": "Batson",
+     "given": "Joshua",
+     "initials": "J."
+    }
+   ],
+   "year": 2025,
+   "title": "On the biology of a large language model",
+   "container": {
+    "title": "Transformer Circuits Thread"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+   "apa_md": "Lindsey, J., Gurnee, W., Ameisen, E., Chen, B., Pearce, A., Turner, N. L., Citro, C., Abrahams, D., Carter, S., Hosmer, B., Marcus, J., Sklar, M., Templeton, A., Bricken, T., McDougall, C., Cunningham, H., Henighan, T., Jermyn, A., Jones, A., . . . Batson, J. (2025). *On the biology of a large language model*. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+   "apa": "Lindsey, J., Gurnee, W., Ameisen, E., Chen, B., Pearce, A., Turner, N. L., Citro, C., Abrahams, D., Carter, S., Hosmer, B., Marcus, J., Sklar, M., Templeton, A., Bricken, T., McDougall, C., Cunningham, H., Henighan, T., Jermyn, A., Jones, A., . . . Batson, J. (2025). On the biology of a large language model. Transformer Circuits Thread. https://transformer-circuits.pub/2025/attribution-graphs/biology.html",
+   "cite_short": "Lindsey et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "on-the-biology-of-a-large-language-model"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "ok",
+    "issues": []
+   }
+  },
+  {
+   "id": "ai:openai-anthropic-and-google-llm-apis-vulnerability",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Baran",
+     "given": "Guru",
+     "initials": "G."
+    }
+   ],
+   "year": 2026,
+   "title": "OpenAI, Anthropic, and Google LLM APIs vulnerability Exposes Hidden Reasoning Traces",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Baran, G. (2026). *OpenAI, Anthropic, and Google LLM APIs vulnerability Exposes Hidden Reasoning Traces*.",
+   "apa": "Baran, G. (2026). OpenAI, Anthropic, and Google LLM APIs vulnerability Exposes Hidden Reasoning Traces.",
+   "cite_short": "Baran, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "openai-anthropic-and-google-llm-apis-vulnerability"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "author and date from the page; site name unknown"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2501.12948",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "DeepSeek-AI",
+     "given": "",
+     "initials": ""
+    },
+    {
+     "family": "Guo",
+     "given": "Daya",
+     "initials": "D."
+    },
+    {
+     "family": "Yang",
+     "given": "Dejian",
+     "initials": "D."
+    },
+    {
+     "family": "Zhang",
+     "given": "Haowei",
+     "initials": "H."
+    },
+    {
+     "family": "Song",
+     "given": "Junxiao",
+     "initials": "J."
+    },
+    {
+     "family": "Wang",
+     "given": "Peiyi",
+     "initials": "P."
+    },
+    {
+     "family": "Zhu",
+     "given": "Qihao",
+     "initials": "Q."
+    },
+    {
+     "family": "Xu",
+     "given": "Runxin",
+     "initials": "R."
+    },
+    {
+     "family": "Zhang",
+     "given": "Ruoyu",
+     "initials": "R."
+    },
+    {
+     "family": "Ma",
+     "given": "Shirong",
+     "initials": "S."
+    },
+    {
+     "family": "Bi",
+     "given": "Xiao",
+     "initials": "X."
+    },
+    {
+     "family": "Zhang",
+     "given": "Xiaokang",
+     "initials": "X."
+    },
+    {
+     "family": "Yu",
+     "given": "Xingkai",
+     "initials": "X."
+    },
+    {
+     "family": "Wu",
+     "given": "Yu",
+     "initials": "Y."
+    },
+    {
+     "family": "Wu",
+     "given": "Z. F.",
+     "initials": "Z. F."
+    },
+    {
+     "family": "Gou",
+     "given": "Zhibin",
+     "initials": "Z."
+    },
+    {
+     "family": "Shao",
+     "given": "Zhihong",
+     "initials": "Z."
+    },
+    {
+     "family": "Li",
+     "given": "Zhuoshu",
+     "initials": "Z."
+    },
+    {
+     "family": "Gao",
+     "given": "Ziyi",
+     "initials": "Z."
+    },
+    {
+     "family": "Liu",
+     "given": "Aixin",
+     "initials": "A."
+    },
+    {
+     "family": "Xue",
+     "given": "Bing",
+     "initials": "B."
+    },
+    {
+     "family": "Wang",
+     "given": "Bingxuan",
+     "initials": "B."
+    },
+    {
+     "family": "Wu",
+     "given": "Bochao",
+     "initials": "B."
+    },
+    {
+     "family": "Feng",
+     "given": "Bei",
+     "initials": "B."
+    },
+    {
+     "family": "Lu",
+     "given": "Chengda",
+     "initials": "C."
+    },
+    {
+     "family": "Zhao",
+     "given": "Chenggang",
+     "initials": "C."
+    },
+    {
+     "family": "Deng",
+     "given": "Chengqi",
+     "initials": "C."
+    },
+    {
+     "family": "Zhang",
+     "given": "Chenyu",
+     "initials": "C."
+    },
+    {
+     "family": "Ruan",
+     "given": "Chong",
+     "initials": "C."
+    },
+    {
+     "family": "Dai",
+     "given": "Damai",
+     "initials": "D."
+    },
+    {
+     "family": "Chen",
+     "given": "Deli",
+     "initials": "D."
+    },
+    {
+     "family": "Ji",
+     "given": "Dongjie",
+     "initials": "D."
+    },
+    {
+     "family": "Li",
+     "given": "Erhang",
+     "initials": "E."
+    },
+    {
+     "family": "Lin",
+     "given": "Fangyun",
+     "initials": "F."
+    },
+    {
+     "family": "Dai",
+     "given": "Fucong",
+     "initials": "F."
+    },
+    {
+     "family": "Luo",
+     "given": "Fuli",
+     "initials": "F."
+    },
+    {
+     "family": "Hao",
+     "given": "Guangbo",
+     "initials": "G."
+    },
+    {
+     "family": "Chen",
+     "given": "Guanting",
+     "initials": "G."
+    },
+    {
+     "family": "Li",
+     "given": "Guowei",
+     "initials": "G."
+    },
+    {
+     "family": "Zhang",
+     "given": "H.",
+     "initials": "H."
+    },
+    {
+     "family": "Bao",
+     "given": "Han",
+     "initials": "H."
+    },
+    {
+     "family": "Xu",
+     "given": "Hanwei",
+     "initials": "H."
+    },
+    {
+     "family": "Wang",
+     "given": "Haocheng",
+     "initials": "H."
+    },
+    {
+     "family": "Ding",
+     "given": "Honghui",
+     "initials": "H."
+    },
+    {
+     "family": "Xin",
+     "given": "Huajian",
+     "initials": "H."
+    },
+    {
+     "family": "Gao",
+     "given": "Huazuo",
+     "initials": "H."
+    },
+    {
+     "family": "Qu",
+     "given": "Hui",
+     "initials": "H."
+    },
+    {
+     "family": "Li",
+     "given": "Hui",
+     "initials": "H."
+    },
+    {
+     "family": "Guo",
+     "given": "Jianzhong",
+     "initials": "J."
+    },
+    {
+     "family": "Li",
+     "given": "Jiashi",
+     "initials": "J."
+    },
+    {
+     "family": "Wang",
+     "given": "Jiawei",
+     "initials": "J."
+    },
+    {
+     "family": "Chen",
+     "given": "Jingchang",
+     "initials": "J."
+    },
+    {
+     "family": "Yuan",
+     "given": "Jingyang",
+     "initials": "J."
+    },
+    {
+     "family": "Qiu",
+     "given": "Junjie",
+     "initials": "J."
+    },
+    {
+     "family": "Li",
+     "given": "Junlong",
+     "initials": "J."
+    },
+    {
+     "family": "Cai",
+     "given": "J. L.",
+     "initials": "J. L."
+    },
+    {
+     "family": "Ni",
+     "given": "Jiaqi",
+     "initials": "J."
+    },
+    {
+     "family": "Liang",
+     "given": "Jian",
+     "initials": "J."
+    },
+    {
+     "family": "Chen",
+     "given": "Jin",
+     "initials": "J."
+    },
+    {
+     "family": "Dong",
+     "given": "Kai",
+     "initials": "K."
+    },
+    {
+     "family": "Hu",
+     "given": "Kai",
+     "initials": "K."
+    },
+    {
+     "family": "Gao",
+     "given": "Kaige",
+     "initials": "K."
+    },
+    {
+     "family": "Guan",
+     "given": "Kang",
+     "initials": "K."
+    },
+    {
+     "family": "Huang",
+     "given": "Kexin",
+     "initials": "K."
+    },
+    {
+     "family": "Yu",
+     "given": "Kuai",
+     "initials": "K."
+    },
+    {
+     "family": "Wang",
+     "given": "Lean",
+     "initials": "L."
+    },
+    {
+     "family": "Zhang",
+     "given": "Lecong",
+     "initials": "L."
+    },
+    {
+     "family": "Zhao",
+     "given": "Liang",
+     "initials": "L."
+    },
+    {
+     "family": "Wang",
+     "given": "Litong",
+     "initials": "L."
+    },
+    {
+     "family": "Zhang",
+     "given": "Liyue",
+     "initials": "L."
+    },
+    {
+     "family": "Xu",
+     "given": "Lei",
+     "initials": "L."
+    },
+    {
+     "family": "Xia",
+     "given": "Leyi",
+     "initials": "L."
+    },
+    {
+     "family": "Zhang",
+     "given": "Mingchuan",
+     "initials": "M."
+    },
+    {
+     "family": "Zhang",
+     "given": "Minghua",
+     "initials": "M."
+    },
+    {
+     "family": "Tang",
+     "given": "Minghui",
+     "initials": "M."
+    },
+    {
+     "family": "Li",
+     "given": "Meng",
+     "initials": "M."
+    },
+    {
+     "family": "Wang",
+     "given": "Miaojun",
+     "initials": "M."
+    },
+    {
+     "family": "Li",
+     "given": "Mingming",
+     "initials": "M."
+    },
+    {
+     "family": "Tian",
+     "given": "Ning",
+     "initials": "N."
+    },
+    {
+     "family": "Huang",
+     "given": "Panpan",
+     "initials": "P."
+    },
+    {
+     "family": "Zhang",
+     "given": "Peng",
+     "initials": "P."
+    },
+    {
+     "family": "Wang",
+     "given": "Qiancheng",
+     "initials": "Q."
+    },
+    {
+     "family": "Chen",
+     "given": "Qinyu",
+     "initials": "Q."
+    },
+    {
+     "family": "Du",
+     "given": "Qiushi",
+     "initials": "Q."
+    },
+    {
+     "family": "Ge",
+     "given": "Ruiqi",
+     "initials": "R."
+    },
+    {
+     "family": "Zhang",
+     "given": "Ruisong",
+     "initials": "R."
+    },
+    {
+     "family": "Pan",
+     "given": "Ruizhe",
+     "initials": "R."
+    },
+    {
+     "family": "Wang",
+     "given": "Runji",
+     "initials": "R."
+    },
+    {
+     "family": "Chen",
+     "given": "R. J.",
+     "initials": "R. J."
+    },
+    {
+     "family": "Jin",
+     "given": "R. L.",
+     "initials": "R. L."
+    },
+    {
+     "family": "Chen",
+     "given": "Ruyi",
+     "initials": "R."
+    },
+    {
+     "family": "Lu",
+     "given": "Shanghao",
+     "initials": "S."
+    },
+    {
+     "family": "Zhou",
+     "given": "Shangyan",
+     "initials": "S."
+    },
+    {
+     "family": "Chen",
+     "given": "Shanhuang",
+     "initials": "S."
+    },
+    {
+     "family": "Ye",
+     "given": "Shengfeng",
+     "initials": "S."
+    },
+    {
+     "family": "Wang",
+     "given": "Shiyu",
+     "initials": "S."
+    },
+    {
+     "family": "Yu",
+     "given": "Shuiping",
+     "initials": "S."
+    },
+    {
+     "family": "Zhou",
+     "given": "Shunfeng",
+     "initials": "S."
+    },
+    {
+     "family": "Pan",
+     "given": "Shuting",
+     "initials": "S."
+    },
+    {
+     "family": "Li",
+     "given": "S. S.",
+     "initials": "S. S."
+    },
+    {
+     "family": "Zhou",
+     "given": "Shuang",
+     "initials": "S."
+    },
+    {
+     "family": "Wu",
+     "given": "Shaoqing",
+     "initials": "S."
+    },
+    {
+     "family": "Ye",
+     "given": "Shengfeng",
+     "initials": "S."
+    },
+    {
+     "family": "Yun",
+     "given": "Tao",
+     "initials": "T."
+    },
+    {
+     "family": "Pei",
+     "given": "Tian",
+     "initials": "T."
+    },
+    {
+     "family": "Sun",
+     "given": "Tianyu",
+     "initials": "T."
+    },
+    {
+     "family": "Wang",
+     "given": "T.",
+     "initials": "T."
+    },
+    {
+     "family": "Zeng",
+     "given": "Wangding",
+     "initials": "W."
+    },
+    {
+     "family": "Zhao",
+     "given": "Wanjia",
+     "initials": "W."
+    },
+    {
+     "family": "Liu",
+     "given": "Wen",
+     "initials": "W."
+    },
+    {
+     "family": "Liang",
+     "given": "Wenfeng",
+     "initials": "W."
+    },
+    {
+     "family": "Gao",
+     "given": "Wenjun",
+     "initials": "W."
+    },
+    {
+     "family": "Yu",
+     "given": "Wenqin",
+     "initials": "W."
+    },
+    {
+     "family": "Zhang",
+     "given": "Wentao",
+     "initials": "W."
+    },
+    {
+     "family": "Xiao",
+     "given": "W. L.",
+     "initials": "W. L."
+    },
+    {
+     "family": "An",
+     "given": "Wei",
+     "initials": "W."
+    },
+    {
+     "family": "Liu",
+     "given": "Xiaodong",
+     "initials": "X."
+    },
+    {
+     "family": "Wang",
+     "given": "Xiaohan",
+     "initials": "X."
+    },
+    {
+     "family": "Chen",
+     "given": "Xiaokang",
+     "initials": "X."
+    },
+    {
+     "family": "Nie",
+     "given": "Xiaotao",
+     "initials": "X."
+    },
+    {
+     "family": "Cheng",
+     "given": "Xin",
+     "initials": "X."
+    },
+    {
+     "family": "Liu",
+     "given": "Xin",
+     "initials": "X."
+    },
+    {
+     "family": "Xie",
+     "given": "Xin",
+     "initials": "X."
+    },
+    {
+     "family": "Liu",
+     "given": "Xingchao",
+     "initials": "X."
+    },
+    {
+     "family": "Yang",
+     "given": "Xinyu",
+     "initials": "X."
+    },
+    {
+     "family": "Li",
+     "given": "Xinyuan",
+     "initials": "X."
+    },
+    {
+     "family": "Su",
+     "given": "Xuecheng",
+     "initials": "X."
+    },
+    {
+     "family": "Lin",
+     "given": "Xuheng",
+     "initials": "X."
+    },
+    {
+     "family": "Li",
+     "given": "X. Q.",
+     "initials": "X. Q."
+    },
+    {
+     "family": "Jin",
+     "given": "Xiangyue",
+     "initials": "X."
+    },
+    {
+     "family": "Shen",
+     "given": "Xiaojin",
+     "initials": "X."
+    },
+    {
+     "family": "Chen",
+     "given": "Xiaosha",
+     "initials": "X."
+    },
+    {
+     "family": "Sun",
+     "given": "Xiaowen",
+     "initials": "X."
+    },
+    {
+     "family": "Wang",
+     "given": "Xiaoxiang",
+     "initials": "X."
+    },
+    {
+     "family": "Song",
+     "given": "Xinnan",
+     "initials": "X."
+    },
+    {
+     "family": "Zhou",
+     "given": "Xinyi",
+     "initials": "X."
+    },
+    {
+     "family": "Wang",
+     "given": "Xianzu",
+     "initials": "X."
+    },
+    {
+     "family": "Shan",
+     "given": "Xinxia",
+     "initials": "X."
+    },
+    {
+     "family": "Li",
+     "given": "Y. K.",
+     "initials": "Y. K."
+    },
+    {
+     "family": "Wang",
+     "given": "Y. Q.",
+     "initials": "Y. Q."
+    },
+    {
+     "family": "Wei",
+     "given": "Y. X.",
+     "initials": "Y. X."
+    },
+    {
+     "family": "Zhang",
+     "given": "Yang",
+     "initials": "Y."
+    },
+    {
+     "family": "Xu",
+     "given": "Yanhong",
+     "initials": "Y."
+    },
+    {
+     "family": "Li",
+     "given": "Yao",
+     "initials": "Y."
+    },
+    {
+     "family": "Zhao",
+     "given": "Yao",
+     "initials": "Y."
+    },
+    {
+     "family": "Sun",
+     "given": "Yaofeng",
+     "initials": "Y."
+    },
+    {
+     "family": "Wang",
+     "given": "Yaohui",
+     "initials": "Y."
+    },
+    {
+     "family": "Yu",
+     "given": "Yi",
+     "initials": "Y."
+    },
+    {
+     "family": "Zhang",
+     "given": "Yichao",
+     "initials": "Y."
+    },
+    {
+     "family": "Shi",
+     "given": "Yifan",
+     "initials": "Y."
+    },
+    {
+     "family": "Xiong",
+     "given": "Yiliang",
+     "initials": "Y."
+    },
+    {
+     "family": "He",
+     "given": "Ying",
+     "initials": "Y."
+    },
+    {
+     "family": "Piao",
+     "given": "Yishi",
+     "initials": "Y."
+    },
+    {
+     "family": "Wang",
+     "given": "Yisong",
+     "initials": "Y."
+    },
+    {
+     "family": "Tan",
+     "given": "Yixuan",
+     "initials": "Y."
+    },
+    {
+     "family": "Ma",
+     "given": "Yiyang",
+     "initials": "Y."
+    },
+    {
+     "family": "Liu",
+     "given": "Yiyuan",
+     "initials": "Y."
+    },
+    {
+     "family": "Guo",
+     "given": "Yongqiang",
+     "initials": "Y."
+    },
+    {
+     "family": "Ou",
+     "given": "Yuan",
+     "initials": "Y."
+    },
+    {
+     "family": "Wang",
+     "given": "Yuduan",
+     "initials": "Y."
+    },
+    {
+     "family": "Gong",
+     "given": "Yue",
+     "initials": "Y."
+    },
+    {
+     "family": "Zou",
+     "given": "Yuheng",
+     "initials": "Y."
+    },
+    {
+     "family": "He",
+     "given": "Yujia",
+     "initials": "Y."
+    },
+    {
+     "family": "Xiong",
+     "given": "Yunfan",
+     "initials": "Y."
+    },
+    {
+     "family": "Luo",
+     "given": "Yuxiang",
+     "initials": "Y."
+    },
+    {
+     "family": "You",
+     "given": "Yuxiang",
+     "initials": "Y."
+    },
+    {
+     "family": "Liu",
+     "given": "Yuxuan",
+     "initials": "Y."
+    },
+    {
+     "family": "Zhou",
+     "given": "Yuyang",
+     "initials": "Y."
+    },
+    {
+     "family": "Zhu",
+     "given": "Y. X.",
+     "initials": "Y. X."
+    },
+    {
+     "family": "Xu",
+     "given": "Yanhong",
+     "initials": "Y."
+    },
+    {
+     "family": "Huang",
+     "given": "Yanping",
+     "initials": "Y."
+    },
+    {
+     "family": "Li",
+     "given": "Yaohui",
+     "initials": "Y."
+    },
+    {
+     "family": "Zheng",
+     "given": "Yi",
+     "initials": "Y."
+    },
+    {
+     "family": "Zhu",
+     "given": "Yuchen",
+     "initials": "Y."
+    },
+    {
+     "family": "Ma",
+     "given": "Yunxian",
+     "initials": "Y."
+    },
+    {
+     "family": "Tang",
+     "given": "Ying",
+     "initials": "Y."
+    },
+    {
+     "family": "Zha",
+     "given": "Yukun",
+     "initials": "Y."
+    },
+    {
+     "family": "Yan",
+     "given": "Yuting",
+     "initials": "Y."
+    },
+    {
+     "family": "Ren",
+     "given": "Z. Z.",
+     "initials": "Z. Z."
+    },
+    {
+     "family": "Ren",
+     "given": "Zehui",
+     "initials": "Z."
+    },
+    {
+     "family": "Sha",
+     "given": "Zhangli",
+     "initials": "Z."
+    },
+    {
+     "family": "Fu",
+     "given": "Zhe",
+     "initials": "Z."
+    },
+    {
+     "family": "Xu",
+     "given": "Zhean",
+     "initials": "Z."
+    },
+    {
+     "family": "Xie",
+     "given": "Zhenda",
+     "initials": "Z."
+    },
+    {
+     "family": "Zhang",
+     "given": "Zhengyan",
+     "initials": "Z."
+    },
+    {
+     "family": "Hao",
+     "given": "Zhewen",
+     "initials": "Z."
+    },
+    {
+     "family": "Ma",
+     "given": "Zhicheng",
+     "initials": "Z."
+    },
+    {
+     "family": "Yan",
+     "given": "Zhigang",
+     "initials": "Z."
+    },
+    {
+     "family": "Wu",
+     "given": "Zhiyu",
+     "initials": "Z."
+    },
+    {
+     "family": "Gu",
+     "given": "Zihui",
+     "initials": "Z."
+    },
+    {
+     "family": "Zhu",
+     "given": "Zijia",
+     "initials": "Z."
+    },
+    {
+     "family": "Liu",
+     "given": "Zijun",
+     "initials": "Z."
+    },
+    {
+     "family": "Li",
+     "given": "Zilin",
+     "initials": "Z."
+    },
+    {
+     "family": "Xie",
+     "given": "Ziwei",
+     "initials": "Z."
+    },
+    {
+     "family": "Song",
+     "given": "Ziyang",
+     "initials": "Z."
+    },
+    {
+     "family": "Pan",
+     "given": "Zizheng",
+     "initials": "Z."
+    },
+    {
+     "family": "Huang",
+     "given": "Zhen",
+     "initials": "Z."
+    },
+    {
+     "family": "Xu",
+     "given": "Zhipeng",
+     "initials": "Z."
+    },
+    {
+     "family": "Zhang",
+     "given": "Zhongyu",
+     "initials": "Z."
+    },
+    {
+     "family": "Zhang",
+     "given": "Zhen",
+     "initials": "Z."
+    }
+   ],
+   "year": 2025,
+   "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2501.12948",
+   "apa_md": "DeepSeek-AI, Guo, D., Yang, D., Zhang, H., Song, J., Wang, P., Zhu, Q., Xu, R., Zhang, R., Ma, S., Bi, X., Zhang, X., Yu, X., Wu, Y., Wu, Z. F., Gou, Z., Shao, Z., Li, Z., Gao, Z., . . . Zhang, Z. (2025). DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. *arXiv*. https://arxiv.org/abs/2501.12948",
+   "apa": "DeepSeek-AI, Guo, D., Yang, D., Zhang, H., Song, J., Wang, P., Zhu, Q., Xu, R., Zhang, R., Ma, S., Bi, X., Zhang, X., Yu, X., Wu, Y., Wu, Z. F., Gou, Z., Shao, Z., Li, Z., Gao, Z., . . . Zhang, Z. (2025). DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning. arXiv. https://arxiv.org/abs/2501.12948",
+   "cite_short": "DeepSeek-AI et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2501.12948"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:survey-on-llm-safety-and-guardrails",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Jalan",
+     "given": "Pratik",
+     "initials": "P."
+    },
+    {
+     "family": "Abishethvarman",
+     "given": "Vadivel",
+     "initials": "V."
+    },
+    {
+     "family": "Chandna",
+     "given": "Bhavik",
+     "initials": "B."
+    },
+    {
+     "family": "Naseem",
+     "given": "Usman",
+     "initials": "U."
+    }
+   ],
+   "year": 2026,
+   "title": "Survey on LLM safety: Attacks, defenses, alignment, metrics, and guardrails",
+   "container": {
+    "title": "Machine Learning"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": "10.1007/s10994-026-07060-8",
+   "url": null,
+   "apa_md": "Jalan, P., Abishethvarman, V., Chandna, B., & Naseem, U. (2026). Survey on LLM safety: Attacks, defenses, alignment, metrics, and guardrails. *Machine Learning*. https://doi.org/10.1007/s10994-026-07060-8",
+   "apa": "Jalan, P., Abishethvarman, V., Chandna, B., & Naseem, U. (2026). Survey on LLM safety: Attacks, defenses, alignment, metrics, and guardrails. Machine Learning. https://doi.org/10.1007/s10994-026-07060-8",
+   "cite_short": "Jalan et al., 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "survey-on-llm-safety-and-guardrails"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "from the first page; add volume 115, article 130 if wanted"
+    ]
+   }
+  },
+  {
+   "id": "ai:sutskever-s-list",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Richard Heimann"
+    }
+   ],
+   "year": 2026,
+   "title": "Sutskever's List",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Richard Heimann. (2026). Sutskever's List.",
+   "apa": "Richard Heimann. (2026). Sutskever's List.",
+   "cite_short": "Richard Heimann, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "sutskever-s-list"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year (year from the file date)"
+    ]
+   }
+  },
+  {
+   "id": "ai:the-annotated-transformer",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Alexander Rush"
+    }
+   ],
+   "year": 2018,
+   "title": "The Annotated Transformer",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Alexander Rush. (2018). The Annotated Transformer.",
+   "apa": "Alexander Rush. (2018). The Annotated Transformer.",
+   "cite_short": "Alexander Rush, 2018",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "the-annotated-transformer"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year"
+    ]
+   }
+  },
+  {
+   "id": "ai:the-future-worth-building-is-human",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Thinking Machines Lab"
+    }
+   ],
+   "year": 2026,
+   "title": "The Future Worth Building Is Human",
+   "container": {
+    "title": "Thinking Machines Lab"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Thinking Machines Lab. (2026). *The Future Worth Building Is Human*. Thinking Machines Lab.",
+   "apa": "Thinking Machines Lab. (2026). The Future Worth Building Is Human. Thinking Machines Lab.",
+   "cite_short": "Thinking Machines Lab, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "the-future-worth-building-is-human"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:tracing-the-thoughts-of-a-large-language-model",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Anthropic"
+    }
+   ],
+   "year": 2025,
+   "title": "Tracing the thoughts of a large language model",
+   "container": {
+    "title": "Anthropic"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Anthropic. (2025). *Tracing the thoughts of a large language model*. Anthropic.",
+   "apa": "Anthropic. (2025). Tracing the thoughts of a large language model. Anthropic.",
+   "cite_short": "Anthropic, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "tracing-the-thoughts-of-a-large-language-model"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:understanding-agentic-ai-benefits-applications-and",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Unknown"
+    }
+   ],
+   "year": 2025,
+   "title": "Understanding Agentic AI: Benefits, Applications, and Future Trends",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Unknown. (2025). Understanding Agentic AI: Benefits, Applications, and Future Trends.",
+   "apa": "Unknown. (2025). Understanding Agentic AI: Benefits, Applications, and Future Trends.",
+   "cite_short": "Unknown, 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "understanding-agentic-ai-benefits-applications-and"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:understanding-positional-embeddings-in-modern-llms",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Raschka",
+     "given": "Sebastian",
+     "initials": "S."
+    }
+   ],
+   "year": 2026,
+   "title": "Understanding Positional Embeddings in Modern LLMs",
+   "container": {
+    "title": "Ahead of AI"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Raschka, S. (2026). *Understanding Positional Embeddings in Modern LLMs*. Ahead of AI.",
+   "apa": "Raschka, S. (2026). Understanding Positional Embeddings in Modern LLMs. Ahead of AI.",
+   "cite_short": "Raschka, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "understanding-positional-embeddings-in-modern-llms"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "author and date from the e-mail; check site and URL"
+    ]
+   }
+  },
+  {
+   "id": "ai:understanding-and-coding-self-attention-multi-head",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Raschka",
+     "given": "Sebastian",
+     "initials": "S."
+    }
+   ],
+   "year": 2024,
+   "title": "Understanding and Coding Self-Attention, Multi-Head Attention, Causal-Attention, and Cross-Attention in LLMs",
+   "container": {
+    "title": "Ahead of AI"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Raschka, S. (2024). *Understanding and Coding Self-Attention, Multi-Head Attention, Causal-Attention, and Cross-Attention in LLMs*. Ahead of AI.",
+   "apa": "Raschka, S. (2024). Understanding and Coding Self-Attention, Multi-Head Attention, Causal-Attention, and Cross-Attention in LLMs. Ahead of AI.",
+   "cite_short": "Raschka, 2024",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "understanding-and-coding-self-attention-multi-head"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "author and date from the page; check site and URL"
+    ]
+   }
+  },
+  {
+   "id": "ai:verbalizable-representations-form-a-global-workspa",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Unknown"
+    }
+   ],
+   "year": 2026,
+   "title": "Verbalizable Representations Form a Global Workspace in Language Models",
+   "container": {
+    "title": "Transformer Circuits Thread"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Unknown. (2026). *Verbalizable Representations Form a Global Workspace in Language Models*. Transformer Circuits Thread.",
+   "apa": "Unknown. (2026). Verbalizable Representations Form a Global Workspace in Language Models. Transformer Circuits Thread.",
+   "cite_short": "Unknown, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "verbalizable-representations-form-a-global-workspa"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "authors, year and URL missing in the PDF; check"
+    ]
+   }
+  },
+  {
+   "id": "ai:when-ai-builds-itself",
+   "type": "web_page",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Anthropic"
+    }
+   ],
+   "year": 2026,
+   "title": "When AI builds itself",
+   "container": {
+    "title": "Anthropic"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Anthropic. (2026). *When AI builds itself*. Anthropic.",
+   "apa": "Anthropic. (2026). When AI builds itself. Anthropic.",
+   "cite_short": "Anthropic, 2026",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "when-ai-builds-itself"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2005.11401",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Lewis",
+     "given": "Patrick",
+     "initials": "P."
+    },
+    {
+     "family": "Perez",
+     "given": "Ethan",
+     "initials": "E."
+    },
+    {
+     "family": "Piktus",
+     "given": "Aleksandra",
+     "initials": "A."
+    },
+    {
+     "family": "Petroni",
+     "given": "Fabio",
+     "initials": "F."
+    },
+    {
+     "family": "Karpukhin",
+     "given": "Vladimir",
+     "initials": "V."
+    },
+    {
+     "family": "Goyal",
+     "given": "Naman",
+     "initials": "N."
+    },
+    {
+     "family": "Küttler",
+     "given": "Heinrich",
+     "initials": "H."
+    },
+    {
+     "family": "Lewis",
+     "given": "Mike",
+     "initials": "M."
+    },
+    {
+     "family": "Yih",
+     "given": "Wen-tau",
+     "initials": "W.-T."
+    },
+    {
+     "family": "Rocktäschel",
+     "given": "Tim",
+     "initials": "T."
+    },
+    {
+     "family": "Riedel",
+     "given": "Sebastian",
+     "initials": "S."
+    },
+    {
+     "family": "Kiela",
+     "given": "Douwe",
+     "initials": "D."
+    }
+   ],
+   "year": 2020,
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2005.11401",
+   "apa_md": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-T., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. *arXiv*. https://arxiv.org/abs/2005.11401",
+   "apa": "Lewis, P., Perez, E., Piktus, A., Petroni, F., Karpukhin, V., Goyal, N., Küttler, H., Lewis, M., Yih, W.-T., Rocktäschel, T., Riedel, S., & Kiela, D. (2020). Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. arXiv. https://arxiv.org/abs/2005.11401",
+   "cite_short": "Lewis et al., 2020",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2005.11401"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2106.09685",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Hu",
+     "given": "Edward J.",
+     "initials": "E. J."
+    },
+    {
+     "family": "Shen",
+     "given": "Yelong",
+     "initials": "Y."
+    },
+    {
+     "family": "Wallis",
+     "given": "Phillip",
+     "initials": "P."
+    },
+    {
+     "family": "Allen-Zhu",
+     "given": "Zeyuan",
+     "initials": "Z."
+    },
+    {
+     "family": "Li",
+     "given": "Yuanzhi",
+     "initials": "Y."
+    },
+    {
+     "family": "Wang",
+     "given": "Shean",
+     "initials": "S."
+    },
+    {
+     "family": "Wang",
+     "given": "Lu",
+     "initials": "L."
+    },
+    {
+     "family": "Chen",
+     "given": "Weizhu",
+     "initials": "W."
+    }
+   ],
+   "year": 2021,
+   "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2106.09685",
+   "apa_md": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. *arXiv*. https://arxiv.org/abs/2106.09685",
+   "apa": "Hu, E. J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., & Chen, W. (2021). LoRA: Low-Rank Adaptation of Large Language Models. arXiv. https://arxiv.org/abs/2106.09685",
+   "cite_short": "Hu et al., 2021",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2106.09685"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2201.11903",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Wei",
+     "given": "Jason",
+     "initials": "J."
+    },
+    {
+     "family": "Wang",
+     "given": "Xuezhi",
+     "initials": "X."
+    },
+    {
+     "family": "Schuurmans",
+     "given": "Dale",
+     "initials": "D."
+    },
+    {
+     "family": "Bosma",
+     "given": "Maarten",
+     "initials": "M."
+    },
+    {
+     "family": "Ichter",
+     "given": "Brian",
+     "initials": "B."
+    },
+    {
+     "family": "Xia",
+     "given": "Fei",
+     "initials": "F."
+    },
+    {
+     "family": "Chi",
+     "given": "Ed",
+     "initials": "E."
+    },
+    {
+     "family": "Le",
+     "given": "Quoc",
+     "initials": "Q."
+    },
+    {
+     "family": "Zhou",
+     "given": "Denny",
+     "initials": "D."
+    }
+   ],
+   "year": 2022,
+   "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2201.11903",
+   "apa_md": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. *arXiv*. https://arxiv.org/abs/2201.11903",
+   "apa": "Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., & Zhou, D. (2022). Chain-of-Thought Prompting Elicits Reasoning in Large Language Models. arXiv. https://arxiv.org/abs/2201.11903",
+   "cite_short": "Wei et al., 2022",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2201.11903"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2210.03629",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Yao",
+     "given": "Shunyu",
+     "initials": "S."
+    },
+    {
+     "family": "Zhao",
+     "given": "Jeffrey",
+     "initials": "J."
+    },
+    {
+     "family": "Yu",
+     "given": "Dian",
+     "initials": "D."
+    },
+    {
+     "family": "Du",
+     "given": "Nan",
+     "initials": "N."
+    },
+    {
+     "family": "Shafran",
+     "given": "Izhak",
+     "initials": "I."
+    },
+    {
+     "family": "Narasimhan",
+     "given": "Karthik",
+     "initials": "K."
+    },
+    {
+     "family": "Cao",
+     "given": "Yuan",
+     "initials": "Y."
+    }
+   ],
+   "year": 2022,
+   "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2210.03629",
+   "apa_md": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. *arXiv*. https://arxiv.org/abs/2210.03629",
+   "apa": "Yao, S., Zhao, J., Yu, D., Du, N., Shafran, I., Narasimhan, K., & Cao, Y. (2022). ReAct: Synergizing Reasoning and Acting in Language Models. arXiv. https://arxiv.org/abs/2210.03629",
+   "cite_short": "Yao et al., 2022",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2210.03629"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2302.02083",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Kosinski",
+     "given": "Michal",
+     "initials": "M."
+    }
+   ],
+   "year": 2023,
+   "title": "Evaluating Large Language Models in Theory of Mind Tasks",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2302.02083",
+   "apa_md": "Kosinski, M. (2023). Evaluating Large Language Models in Theory of Mind Tasks. *arXiv*. https://arxiv.org/abs/2302.02083",
+   "apa": "Kosinski, M. (2023). Evaluating Large Language Models in Theory of Mind Tasks. arXiv. https://arxiv.org/abs/2302.02083",
+   "cite_short": "Kosinski, 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2302.02083"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY-NC-ND 4.0",
+    "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2303.11366",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Shinn",
+     "given": "Noah",
+     "initials": "N."
+    },
+    {
+     "family": "Cassano",
+     "given": "Federico",
+     "initials": "F."
+    },
+    {
+     "family": "Berman",
+     "given": "Edward",
+     "initials": "E."
+    },
+    {
+     "family": "Gopinath",
+     "given": "Ashwin",
+     "initials": "A."
+    },
+    {
+     "family": "Narasimhan",
+     "given": "Karthik",
+     "initials": "K."
+    },
+    {
+     "family": "Yao",
+     "given": "Shunyu",
+     "initials": "S."
+    }
+   ],
+   "year": 2023,
+   "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2303.11366",
+   "apa_md": "Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. *arXiv*. https://arxiv.org/abs/2303.11366",
+   "apa": "Shinn, N., Cassano, F., Berman, E., Gopinath, A., Narasimhan, K., & Yao, S. (2023). Reflexion: Language Agents with Verbal Reinforcement Learning. arXiv. https://arxiv.org/abs/2303.11366",
+   "cite_short": "Shinn et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2303.11366"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2303.12712",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Bubeck",
+     "given": "Sébastien",
+     "initials": "S."
+    },
+    {
+     "family": "Chandrasekaran",
+     "given": "Varun",
+     "initials": "V."
+    },
+    {
+     "family": "Eldan",
+     "given": "Ronen",
+     "initials": "R."
+    },
+    {
+     "family": "Gehrke",
+     "given": "Johannes",
+     "initials": "J."
+    },
+    {
+     "family": "Horvitz",
+     "given": "Eric",
+     "initials": "E."
+    },
+    {
+     "family": "Kamar",
+     "given": "Ece",
+     "initials": "E."
+    },
+    {
+     "family": "Lee",
+     "given": "Peter",
+     "initials": "P."
+    },
+    {
+     "family": "Lee",
+     "given": "Yin Tat",
+     "initials": "Y. T."
+    },
+    {
+     "family": "Li",
+     "given": "Yuanzhi",
+     "initials": "Y."
+    },
+    {
+     "family": "Lundberg",
+     "given": "Scott",
+     "initials": "S."
+    },
+    {
+     "family": "Nori",
+     "given": "Harsha",
+     "initials": "H."
+    },
+    {
+     "family": "Palangi",
+     "given": "Hamid",
+     "initials": "H."
+    },
+    {
+     "family": "Ribeiro",
+     "given": "Marco Tulio",
+     "initials": "M. T."
+    },
+    {
+     "family": "Zhang",
+     "given": "Yi",
+     "initials": "Y."
+    }
+   ],
+   "year": 2023,
+   "title": "Sparks of Artificial General Intelligence: Early experiments with GPT-4",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2303.12712",
+   "apa_md": "Bubeck, S., Chandrasekaran, V., Eldan, R., Gehrke, J., Horvitz, E., Kamar, E., Lee, P., Lee, Y. T., Li, Y., Lundberg, S., Nori, H., Palangi, H., Ribeiro, M. T., & Zhang, Y. (2023). Sparks of Artificial General Intelligence: Early experiments with GPT-4. *arXiv*. https://arxiv.org/abs/2303.12712",
+   "apa": "Bubeck, S., Chandrasekaran, V., Eldan, R., Gehrke, J., Horvitz, E., Kamar, E., Lee, P., Lee, Y. T., Li, Y., Lundberg, S., Nori, H., Palangi, H., Ribeiro, M. T., & Zhang, Y. (2023). Sparks of Artificial General Intelligence: Early experiments with GPT-4. arXiv. https://arxiv.org/abs/2303.12712",
+   "cite_short": "Bubeck et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2303.12712"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2304.03442",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Park",
+     "given": "Joon Sung",
+     "initials": "J. S."
+    },
+    {
+     "family": "O'Brien",
+     "given": "Joseph C.",
+     "initials": "J. C."
+    },
+    {
+     "family": "Cai",
+     "given": "Carrie J.",
+     "initials": "C. J."
+    },
+    {
+     "family": "Morris",
+     "given": "Meredith Ringel",
+     "initials": "M. R."
+    },
+    {
+     "family": "Liang",
+     "given": "Percy",
+     "initials": "P."
+    },
+    {
+     "family": "Bernstein",
+     "given": "Michael S.",
+     "initials": "M. S."
+    }
+   ],
+   "year": 2023,
+   "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2304.03442",
+   "apa_md": "Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative Agents: Interactive Simulacra of Human Behavior. *arXiv*. https://arxiv.org/abs/2304.03442",
+   "apa": "Park, J. S., O'Brien, J. C., Cai, C. J., Morris, M. R., Liang, P., & Bernstein, M. S. (2023). Generative Agents: Interactive Simulacra of Human Behavior. arXiv. https://arxiv.org/abs/2304.03442",
+   "cite_short": "Park et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2304.03442"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2305.04388",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Turpin",
+     "given": "Miles",
+     "initials": "M."
+    },
+    {
+     "family": "Michael",
+     "given": "Julian",
+     "initials": "J."
+    },
+    {
+     "family": "Perez",
+     "given": "Ethan",
+     "initials": "E."
+    },
+    {
+     "family": "Bowman",
+     "given": "Samuel R.",
+     "initials": "S. R."
+    }
+   ],
+   "year": 2023,
+   "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2305.04388",
+   "apa_md": "Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. *arXiv*. https://arxiv.org/abs/2305.04388",
+   "apa": "Turpin, M., Michael, J., Perez, E., & Bowman, S. R. (2023). Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting. arXiv. https://arxiv.org/abs/2305.04388",
+   "cite_short": "Turpin et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2305.04388"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2305.14325",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Du",
+     "given": "Yilun",
+     "initials": "Y."
+    },
+    {
+     "family": "Li",
+     "given": "Shuang",
+     "initials": "S."
+    },
+    {
+     "family": "Torralba",
+     "given": "Antonio",
+     "initials": "A."
+    },
+    {
+     "family": "Tenenbaum",
+     "given": "Joshua B.",
+     "initials": "J. B."
+    },
+    {
+     "family": "Mordatch",
+     "given": "Igor",
+     "initials": "I."
+    }
+   ],
+   "year": 2023,
+   "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2305.14325",
+   "apa_md": "Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., & Mordatch, I. (2023). Improving Factuality and Reasoning in Language Models through Multiagent Debate. *arXiv*. https://arxiv.org/abs/2305.14325",
+   "apa": "Du, Y., Li, S., Torralba, A., Tenenbaum, J. B., & Mordatch, I. (2023). Improving Factuality and Reasoning in Language Models through Multiagent Debate. arXiv. https://arxiv.org/abs/2305.14325",
+   "cite_short": "Du et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2305.14325"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2305.17493",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Shumailov",
+     "given": "Ilia",
+     "initials": "I."
+    },
+    {
+     "family": "Shumaylov",
+     "given": "Zakhar",
+     "initials": "Z."
+    },
+    {
+     "family": "Zhao",
+     "given": "Yiren",
+     "initials": "Y."
+    },
+    {
+     "family": "Gal",
+     "given": "Yarin",
+     "initials": "Y."
+    },
+    {
+     "family": "Papernot",
+     "given": "Nicolas",
+     "initials": "N."
+    },
+    {
+     "family": "Anderson",
+     "given": "Ross",
+     "initials": "R."
+    }
+   ],
+   "year": 2023,
+   "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2305.17493",
+   "apa_md": "Shumailov, I., Shumaylov, Z., Zhao, Y., Gal, Y., Papernot, N., & Anderson, R. (2023). The Curse of Recursion: Training on Generated Data Makes Models Forget. *arXiv*. https://arxiv.org/abs/2305.17493",
+   "apa": "Shumailov, I., Shumaylov, Z., Zhao, Y., Gal, Y., Papernot, N., & Anderson, R. (2023). The Curse of Recursion: Training on Generated Data Makes Models Forget. arXiv. https://arxiv.org/abs/2305.17493",
+   "cite_short": "Shumailov et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2305.17493"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY-NC-SA 4.0",
+    "url": "http://creativecommons.org/licenses/by-nc-sa/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2307.13702",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Lanham",
+     "given": "Tamera",
+     "initials": "T."
+    },
+    {
+     "family": "Chen",
+     "given": "Anna",
+     "initials": "A."
+    },
+    {
+     "family": "Radhakrishnan",
+     "given": "Ansh",
+     "initials": "A."
+    },
+    {
+     "family": "Steiner",
+     "given": "Benoit",
+     "initials": "B."
+    },
+    {
+     "family": "Denison",
+     "given": "Carson",
+     "initials": "C."
+    },
+    {
+     "family": "Hernandez",
+     "given": "Danny",
+     "initials": "D."
+    },
+    {
+     "family": "Li",
+     "given": "Dustin",
+     "initials": "D."
+    },
+    {
+     "family": "Durmus",
+     "given": "Esin",
+     "initials": "E."
+    },
+    {
+     "family": "Hubinger",
+     "given": "Evan",
+     "initials": "E."
+    },
+    {
+     "family": "Kernion",
+     "given": "Jackson",
+     "initials": "J."
+    },
+    {
+     "family": "Lukošiūtė",
+     "given": "Kamilė",
+     "initials": "K."
+    },
+    {
+     "family": "Nguyen",
+     "given": "Karina",
+     "initials": "K."
+    },
+    {
+     "family": "Cheng",
+     "given": "Newton",
+     "initials": "N."
+    },
+    {
+     "family": "Joseph",
+     "given": "Nicholas",
+     "initials": "N."
+    },
+    {
+     "family": "Schiefer",
+     "given": "Nicholas",
+     "initials": "N."
+    },
+    {
+     "family": "Rausch",
+     "given": "Oliver",
+     "initials": "O."
+    },
+    {
+     "family": "Larson",
+     "given": "Robin",
+     "initials": "R."
+    },
+    {
+     "family": "McCandlish",
+     "given": "Sam",
+     "initials": "S."
+    },
+    {
+     "family": "Kundu",
+     "given": "Sandipan",
+     "initials": "S."
+    },
+    {
+     "family": "Kadavath",
+     "given": "Saurav",
+     "initials": "S."
+    },
+    {
+     "family": "Yang",
+     "given": "Shannon",
+     "initials": "S."
+    },
+    {
+     "family": "Henighan",
+     "given": "Thomas",
+     "initials": "T."
+    },
+    {
+     "family": "Maxwell",
+     "given": "Timothy",
+     "initials": "T."
+    },
+    {
+     "family": "Telleen-Lawton",
+     "given": "Timothy",
+     "initials": "T."
+    },
+    {
+     "family": "Hume",
+     "given": "Tristan",
+     "initials": "T."
+    },
+    {
+     "family": "Hatfield-Dodds",
+     "given": "Zac",
+     "initials": "Z."
+    },
+    {
+     "family": "Kaplan",
+     "given": "Jared",
+     "initials": "J."
+    },
+    {
+     "family": "Brauner",
+     "given": "Jan",
+     "initials": "J."
+    },
+    {
+     "family": "Bowman",
+     "given": "Samuel R.",
+     "initials": "S. R."
+    },
+    {
+     "family": "Perez",
+     "given": "Ethan",
+     "initials": "E."
+    }
+   ],
+   "year": 2023,
+   "title": "Measuring Faithfulness in Chain-of-Thought Reasoning",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2307.13702",
+   "apa_md": "Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C., Hernandez, D., Li, D., Durmus, E., Hubinger, E., Kernion, J., Lukošiūtė, K., Nguyen, K., Cheng, N., Joseph, N., Schiefer, N., Rausch, O., Larson, R., McCandlish, S., Kundu, S., . . . Perez, E. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. *arXiv*. https://arxiv.org/abs/2307.13702",
+   "apa": "Lanham, T., Chen, A., Radhakrishnan, A., Steiner, B., Denison, C., Hernandez, D., Li, D., Durmus, E., Hubinger, E., Kernion, J., Lukošiūtė, K., Nguyen, K., Cheng, N., Joseph, N., Schiefer, N., Rausch, O., Larson, R., McCandlish, S., Kundu, S., . . . Perez, E. (2023). Measuring Faithfulness in Chain-of-Thought Reasoning. arXiv. https://arxiv.org/abs/2307.13702",
+   "cite_short": "Lanham et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2307.13702"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2308.08155",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Wu",
+     "given": "Qingyun",
+     "initials": "Q."
+    },
+    {
+     "family": "Bansal",
+     "given": "Gagan",
+     "initials": "G."
+    },
+    {
+     "family": "Zhang",
+     "given": "Jieyu",
+     "initials": "J."
+    },
+    {
+     "family": "Wu",
+     "given": "Yiran",
+     "initials": "Y."
+    },
+    {
+     "family": "Li",
+     "given": "Beibin",
+     "initials": "B."
+    },
+    {
+     "family": "Zhu",
+     "given": "Erkang",
+     "initials": "E."
+    },
+    {
+     "family": "Jiang",
+     "given": "Li",
+     "initials": "L."
+    },
+    {
+     "family": "Zhang",
+     "given": "Xiaoyun",
+     "initials": "X."
+    },
+    {
+     "family": "Zhang",
+     "given": "Shaokun",
+     "initials": "S."
+    },
+    {
+     "family": "Liu",
+     "given": "Jiale",
+     "initials": "J."
+    },
+    {
+     "family": "Awadallah",
+     "given": "Ahmed Hassan",
+     "initials": "A. H."
+    },
+    {
+     "family": "White",
+     "given": "Ryen W",
+     "initials": "R. W."
+    },
+    {
+     "family": "Burger",
+     "given": "Doug",
+     "initials": "D."
+    },
+    {
+     "family": "Wang",
+     "given": "Chi",
+     "initials": "C."
+    }
+   ],
+   "year": 2023,
+   "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2308.08155",
+   "apa_md": "Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., Jiang, L., Zhang, X., Zhang, S., Liu, J., Awadallah, A. H., White, R. W., Burger, D., & Wang, C. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. *arXiv*. https://arxiv.org/abs/2308.08155",
+   "apa": "Wu, Q., Bansal, G., Zhang, J., Wu, Y., Li, B., Zhu, E., Jiang, L., Zhang, X., Zhang, S., Liu, J., Awadallah, A. H., White, R. W., Burger, D., & Wang, C. (2023). AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation. arXiv. https://arxiv.org/abs/2308.08155",
+   "cite_short": "Wu et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2308.08155"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2309.00667",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Berglund",
+     "given": "Lukas",
+     "initials": "L."
+    },
+    {
+     "family": "Stickland",
+     "given": "Asa Cooper",
+     "initials": "A. C."
+    },
+    {
+     "family": "Balesni",
+     "given": "Mikita",
+     "initials": "M."
+    },
+    {
+     "family": "Kaufmann",
+     "given": "Max",
+     "initials": "M."
+    },
+    {
+     "family": "Tong",
+     "given": "Meg",
+     "initials": "M."
+    },
+    {
+     "family": "Korbak",
+     "given": "Tomasz",
+     "initials": "T."
+    },
+    {
+     "family": "Kokotajlo",
+     "given": "Daniel",
+     "initials": "D."
+    },
+    {
+     "family": "Evans",
+     "given": "Owain",
+     "initials": "O."
+    }
+   ],
+   "year": 2023,
+   "title": "Taken out of context: On measuring situational awareness in LLMs",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2309.00667",
+   "apa_md": "Berglund, L., Stickland, A. C., Balesni, M., Kaufmann, M., Tong, M., Korbak, T., Kokotajlo, D., & Evans, O. (2023). Taken out of context: On measuring situational awareness in LLMs. *arXiv*. https://arxiv.org/abs/2309.00667",
+   "apa": "Berglund, L., Stickland, A. C., Balesni, M., Kaufmann, M., Tong, M., Korbak, T., Kokotajlo, D., & Evans, O. (2023). Taken out of context: On measuring situational awareness in LLMs. arXiv. https://arxiv.org/abs/2309.00667",
+   "cite_short": "Berglund et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2309.00667"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2309.02427",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Sumers",
+     "given": "Theodore R.",
+     "initials": "T. R."
+    },
+    {
+     "family": "Yao",
+     "given": "Shunyu",
+     "initials": "S."
+    },
+    {
+     "family": "Narasimhan",
+     "given": "Karthik",
+     "initials": "K."
+    },
+    {
+     "family": "Griffiths",
+     "given": "Thomas L.",
+     "initials": "T. L."
+    }
+   ],
+   "year": 2023,
+   "title": "Cognitive Architectures for Language Agents",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2309.02427",
+   "apa_md": "Sumers, T. R., Yao, S., Narasimhan, K., & Griffiths, T. L. (2023). Cognitive Architectures for Language Agents. *arXiv*. https://arxiv.org/abs/2309.02427",
+   "apa": "Sumers, T. R., Yao, S., Narasimhan, K., & Griffiths, T. L. (2023). Cognitive Architectures for Language Agents. arXiv. https://arxiv.org/abs/2309.02427",
+   "cite_short": "Sumers et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2309.02427"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2310.08560",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Packer",
+     "given": "Charles",
+     "initials": "C."
+    },
+    {
+     "family": "Wooders",
+     "given": "Sarah",
+     "initials": "S."
+    },
+    {
+     "family": "Lin",
+     "given": "Kevin",
+     "initials": "K."
+    },
+    {
+     "family": "Fang",
+     "given": "Vivian",
+     "initials": "V."
+    },
+    {
+     "family": "Patil",
+     "given": "Shishir G.",
+     "initials": "S. G."
+    },
+    {
+     "family": "Stoica",
+     "given": "Ion",
+     "initials": "I."
+    },
+    {
+     "family": "Gonzalez",
+     "given": "Joseph E.",
+     "initials": "J. E."
+    }
+   ],
+   "year": 2023,
+   "title": "MemGPT: Towards LLMs as Operating Systems",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2310.08560",
+   "apa_md": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., & Gonzalez, J. E. (2023). MemGPT: Towards LLMs as Operating Systems. *arXiv*. https://arxiv.org/abs/2310.08560",
+   "apa": "Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., & Gonzalez, J. E. (2023). MemGPT: Towards LLMs as Operating Systems. arXiv. https://arxiv.org/abs/2310.08560",
+   "cite_short": "Packer et al., 2023",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2310.08560"
+   },
+   "related": [],
+   "license": {
+    "name": "CC BY 4.0",
+    "url": "http://creativecommons.org/licenses/by/4.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2410.13787",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Binder",
+     "given": "Felix J",
+     "initials": "F. J."
+    },
+    {
+     "family": "Chua",
+     "given": "James",
+     "initials": "J."
+    },
+    {
+     "family": "Korbak",
+     "given": "Tomek",
+     "initials": "T."
+    },
+    {
+     "family": "Sleight",
+     "given": "Henry",
+     "initials": "H."
+    },
+    {
+     "family": "Hughes",
+     "given": "John",
+     "initials": "J."
+    },
+    {
+     "family": "Long",
+     "given": "Robert",
+     "initials": "R."
+    },
+    {
+     "family": "Perez",
+     "given": "Ethan",
+     "initials": "E."
+    },
+    {
+     "family": "Turpin",
+     "given": "Miles",
+     "initials": "M."
+    },
+    {
+     "family": "Evans",
+     "given": "Owain",
+     "initials": "O."
+    }
+   ],
+   "year": 2024,
+   "title": "Looking Inward: Language Models Can Learn About Themselves by Introspection",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2410.13787",
+   "apa_md": "Binder, F. J., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., & Evans, O. (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. *arXiv*. https://arxiv.org/abs/2410.13787",
+   "apa": "Binder, F. J., Chua, J., Korbak, T., Sleight, H., Hughes, J., Long, R., Perez, E., Turpin, M., & Evans, O. (2024). Looking Inward: Language Models Can Learn About Themselves by Introspection. arXiv. https://arxiv.org/abs/2410.13787",
+   "cite_short": "Binder et al., 2024",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2410.13787"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:arxiv-2505.05410",
+   "type": "preprint",
+   "in_corpus": true,
+   "authors": [
+    {
+     "family": "Chen",
+     "given": "Yanda",
+     "initials": "Y."
+    },
+    {
+     "family": "Benton",
+     "given": "Joe",
+     "initials": "J."
+    },
+    {
+     "family": "Radhakrishnan",
+     "given": "Ansh",
+     "initials": "A."
+    },
+    {
+     "family": "Uesato",
+     "given": "Jonathan",
+     "initials": "J."
+    },
+    {
+     "family": "Denison",
+     "given": "Carson",
+     "initials": "C."
+    },
+    {
+     "family": "Schulman",
+     "given": "John",
+     "initials": "J."
+    },
+    {
+     "family": "Somani",
+     "given": "Arushi",
+     "initials": "A."
+    },
+    {
+     "family": "Hase",
+     "given": "Peter",
+     "initials": "P."
+    },
+    {
+     "family": "Wagner",
+     "given": "Misha",
+     "initials": "M."
+    },
+    {
+     "family": "Roger",
+     "given": "Fabien",
+     "initials": "F."
+    },
+    {
+     "family": "Mikulik",
+     "given": "Vlad",
+     "initials": "V."
+    },
+    {
+     "family": "Bowman",
+     "given": "Samuel R.",
+     "initials": "S. R."
+    },
+    {
+     "family": "Leike",
+     "given": "Jan",
+     "initials": "J."
+    },
+    {
+     "family": "Kaplan",
+     "given": "Jared",
+     "initials": "J."
+    },
+    {
+     "family": "Perez",
+     "given": "Ethan",
+     "initials": "E."
+    }
+   ],
+   "year": 2025,
+   "title": "Reasoning Models Don't Always Say What They Think",
+   "container": {
+    "title": "arXiv"
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": "https://arxiv.org/abs/2505.05410",
+   "apa_md": "Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., Somani, A., Hase, P., Wagner, M., Roger, F., Mikulik, V., Bowman, S. R., Leike, J., Kaplan, J., & Perez, E. (2025). Reasoning Models Don't Always Say What They Think. *arXiv*. https://arxiv.org/abs/2505.05410",
+   "apa": "Chen, Y., Benton, J., Radhakrishnan, A., Uesato, J., Denison, C., Schulman, J., Somani, A., Hase, P., Wagner, M., Roger, F., Mikulik, V., Bowman, S. R., Leike, J., Kaplan, J., & Perez, E. (2025). Reasoning Models Don't Always Say What They Think. arXiv. https://arxiv.org/abs/2505.05410",
+   "cite_short": "Chen et al., 2025",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "arxiv-2505.05410"
+   },
+   "related": [],
+   "license": {
+    "name": "arXiv non-exclusive licence",
+    "url": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+   },
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "arXiv data; authors split into family/given automatically, check"
+    ]
+   }
+  },
+  {
+   "id": "ai:how-multiple-levels-of-metacognitive-awareness-ope",
+   "type": "article",
+   "in_corpus": true,
+   "authors": [
+    {
+     "literal": "Ahsen Çini"
+    }
+   ],
+   "year": 2022,
+   "title": "How multiple levels of metacognitive awareness operate in collaborative problem solving",
+   "container": {
+    "title": ""
+   },
+   "pages": null,
+   "article_number": null,
+   "doi": null,
+   "url": null,
+   "apa_md": "Ahsen Çini. (2022). How multiple levels of metacognitive awareness operate in collaborative problem solving.",
+   "apa": "Ahsen Çini. (2022). How multiple levels of metacognitive awareness operate in collaborative problem solving.",
+   "cite_short": "Ahsen Çini, 2022",
+   "corpus": {
+    "project": "ai-papers",
+    "record_id": "how-multiple-levels-of-metacognitive-awareness-ope"
+   },
+   "related": [],
+   "license": null,
+   "original_reference": null,
+   "review": {
+    "status": "review",
+    "issues": [
+     "auto-filled from the PDF; check type, authors, year"
+    ]
+   }
   }
  ]
 }

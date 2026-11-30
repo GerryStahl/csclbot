@@ -1,5 +1,7 @@
 # Reference data (APA 7)
 
+> **Where the references are now kept.** `data/references.json` is a generated copy. The source is `../elibrary/references/books.csv` and `documents.csv`; edit those and run `../elibrary/references/build_references.py`, which rewrites this file (and MYbot's copy). The text below describes the older pipeline (`build_references.py`, now retired) and the file format, which is unchanged except for the points in the elibrary README: a chapter's `year` is the year the essay was first published, `original_year` and the `#original` records no longer exist, and the volume appears in the reference as "In Stahl, G. (2010). *Volume* (pp. x–y)".
+
 [data/references.json](../data/references.json) holds one citable record per document the bot can return, so the app can print an APA reference with page numbers next to every answer. [reports/references.csv](../reports/references.csv) lists the same records in reference format for proofreading. Both are generated; edit the scripts, not the output.
 
 ## Rebuild

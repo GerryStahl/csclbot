@@ -28,7 +28,7 @@ The three copied files below are identical to the versions in Anniversary commit
 |---|---|---|
 | Page ranges, issue and full author lists for ijCSCL articles | [Crossref](https://api.crossref.org) | cached in `data/raw/crossref_ijcscl.json` (git-ignored, rebuilt by `src/fetch_crossref.py`) |
 | First/last page of each e-library chapter | scan of the volume PDFs | `data/raw/elibrary_chapter_pages.json` (git-ignored, rebuilt by `src/locate_chapter_pages.py`; needs `../elibrary`) |
-| APA references (output) | merged from the above | `data/references.json`, `reports/references.csv`; see [references_schema.md](references_schema.md) |
+| APA references | `../elibrary/references/books.csv` and `documents.csv` (the single source, edited by hand) | generated into `data/references.json` by `../elibrary/references/build_references.py`; see [references_schema.md](references_schema.md) |
 
 ## Keyword index of the journal articles (derived data)
 

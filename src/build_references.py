@@ -1,4 +1,8 @@
-"""Build data/references.json and reports/references.csv.
+"""RETIRED: references are now kept in ../elibrary/references (books.csv, documents.csv) and
+data/references.json is generated from there by ../elibrary/references/build_references.py.
+This older builder is kept for its history only and refuses to run.
+
+Build data/references.json and reports/references.csv.
 
 Merges, read-only:
   data/inputs/ijcscl.json                     ijCSCL article records (titles/authors hand-corrected)
@@ -467,6 +471,7 @@ def write_csv(docs: list[dict]) -> None:
 
 
 def main() -> None:
+    raise SystemExit("Retired: edit ../elibrary/references/*.csv and run ../elibrary/references/build_references.py")
     articles = json.loads(IJCSCL_JSON.read_text(encoding="utf-8"))
     crossref = json.loads(CROSSREF.read_text(encoding="utf-8"))
     cache = json.loads(ELIB_JSON.read_text(encoding="utf-8"))

@@ -64,7 +64,7 @@ The selected passages are numbered S1…Sn and given to Claude with strict rules
 
 1. replaces each `[S#]` tag with an APA in-text citation and that passage's page(s), adding year suffixes (2026a, 2026b) where needed;
 2. verifies every quotation against the passage text, with one revision pass, and flags any that remain unverified;
-3. builds the reference list from the sources actually cited, adding every alternate version from `data/references.json` (`reprint_of`, `reprinted_in`, `originally_published_as`, `original_of`, `same_text_as`) and the licence line for open-access articles.
+3. builds the reference list from the sources actually cited, adding every alternate version from `data/references.json` (`reprint_of`, `reprinted_in`, `same_text_as`) and the licence line for open-access articles.
 
 Follow-up questions are first rewritten into standalone questions (a short Haiku call, shown as "Searched for: …") so that the three rankings above work on a complete question; the last three turns are passed to Claude as context, but citations come only from the current turn's passages.
 
@@ -105,7 +105,7 @@ bash deploy/fetch_logs.sh                 # copies the live usage.csv to data/lo
 
 ## Reference data
 
-`data/references.json` and `reports/references.csv` hold one APA 7 reference with page numbers for every ijCSCL article and every e-library chapter, plus the original publications. Schema and decisions: [documentation/references_schema.md](documentation/references_schema.md). Rebuild with `src/fetch_crossref.py`, `src/locate_chapter_pages.py`, `src/build_references.py`.
+`data/references.json` holds one APA 7 reference with page numbers for every ijCSCL article and every e-library chapter. It is a generated copy: the single source, shared with the E-Library and MYbot projects, is `../elibrary/references/` (`books.csv`, `documents.csv`). To correct anything, edit those files and run `../elibrary/references/build_references.py`, which rewrites this file. A chapter is cited by the year the essay was first published, e.g. (Stahl, 1975, pp. 19, 22), and the reference names the volume it is printed in. File format and the older pipeline: [documentation/references_schema.md](documentation/references_schema.md) (`src/build_references.py` is retired).
 
 ## Paper analyses
 
@@ -117,7 +117,7 @@ Trend tests, the editorial-era comparison (Figure 1) and the full-text keyword s
 |---|---|
 | `src/` | search, answer, web app, limits, usage log and report; reference pipeline; paper analyses |
 | `data/inputs/` | small inputs copied from the Anniversary project (metadata, short summaries, trends dataset) |
-| `data/references.json` | the reference data |
+| `data/references.json` | the reference data (generated from `../elibrary/references/`) |
 | `deploy/`, `Dockerfile` | Azure deployment scripts and image definition |
 | `documentation/` | [sources](documentation/sources.md), [deployment](documentation/deployment.md), [paper analyses](documentation/paper_analyses.md), [reference schema](documentation/references_schema.md) |
 | `reports/` | reference list, analysis tables, figures, sample results and answers, paper drafts |

@@ -43892,25 +43892,27 @@
   },
   {
    "id": "ai:sutskever-s-list",
-   "type": "article",
+   "type": "book",
    "in_corpus": true,
    "authors": [
     {
-     "literal": "Richard Heimann"
+     "family": "Heimann",
+     "given": "Richard",
+     "initials": "R."
     }
    ],
    "year": 2026,
-   "title": "Sutskever's List",
+   "title": "Sutskever's list: Foundational ideas of modern AI",
    "container": {
-    "title": ""
+    "title": "Manning Publications"
    },
    "pages": null,
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Richard Heimann. (2026). Sutskever's List.",
-   "apa": "Richard Heimann. (2026). Sutskever's List.",
-   "cite_short": "Richard Heimann, 2026",
+   "apa_md": "Heimann, R. (2026). *Sutskever's list: Foundational ideas of modern AI*. Manning Publications.",
+   "apa": "Heimann, R. (2026). Sutskever's list: Foundational ideas of modern AI. Manning Publications.",
+   "cite_short": "Heimann, 2026",
    "corpus": {
     "project": "ai-papers",
     "record_id": "sutskever-s-list"
@@ -43921,7 +43923,7 @@
    "review": {
     "status": "review",
     "issues": [
-     "auto-filled from the PDF; check type, authors, year (year from the file date)"
+     "from the title and copyright pages; add the URL if you wish"
     ]
    }
   },

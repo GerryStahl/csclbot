@@ -1,0 +1,73 @@
+# Staging copy of CSCLbot: its own address and its own log files, the live app is not touched.
+# Rendered by deploy/stage.sh with envsubst.
+name: csclbot-staging
+location: ${LOCATION}
+properties:
+  managedEnvironmentId: ${ENV_ID}
+  configuration:
+    activeRevisionsMode: Single
+    ingress:
+      external: true
+      targetPort: 7860
+      transport: auto
+      allowInsecure: false
+    registries:
+      - server: ${ACR_SERVER}
+        username: ${ACR_USER}
+        passwordSecretRef: acr-password
+    secrets:
+      - name: acr-password
+        value: ${ACR_PASSWORD}
+      - name: anthropic-api-key
+        value: ${ANTHROPIC_API_KEY}
+      - name: hash-salt
+        value: ${HASH_SALT}
+      - name: turnstile-secret
+        value: ${TURNSTILE_SECRET}
+  template:
+    containers:
+      - name: csclbot
+        image: ${IMAGE}
+        resources:
+          cpu: 1.0
+          memory: 2Gi
+        env:
+          - name: ANTHROPIC_API_KEY
+            secretRef: anthropic-api-key
+          - name: CSCLBOT_HASH_SALT
+            secretRef: hash-salt
+          - name: CSCLBOT_TURNSTILE_SECRET
+            secretRef: turnstile-secret
+          - name: CSCLBOT_TURNSTILE_SITE_KEY
+            value: ${SITE_KEY}
+          - name: CSCLBOT_LOG_DIR
+            value: /mnt/state/staging/logs
+          - name: CSCLBOT_USAGE_FILE
+            value: /mnt/state/staging/usage.json
+          - name: CSCLBOT_DAILY_SPEND_CAP_USD
+            value: "2"
+          - name: CSCLBOT_HOURLY_LIMIT
+            value: "8"
+          - name: CSCLBOT_DAILY_LIMIT
+            value: "30"
+          - name: CSCLBOT_PROXY_HOPS
+            value: "1"
+        volumeMounts:
+          - volumeName: state
+            mountPath: /mnt/state
+        probes:
+          - type: Startup
+            httpGet:
+              path: /
+              port: 7860
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            failureThreshold: 18
+    scale:
+      minReplicas: 0
+      maxReplicas: 1
+    volumes:
+      - name: state
+        storageType: AzureFile
+        storageName: state
+        mountOptions: uid=1000,gid=1000,dir_mode=0777,file_mode=0666

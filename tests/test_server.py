@@ -133,6 +133,7 @@ def test_web_and_paper_results_are_numbered_cited_and_never_quoted_or_logged():
     assert [s["n"] for s in sources] == [1, 2]
     book = {"id": "b", "group": "book", "type": "book_chapter", "cite": "(S, 1)", "cite_short": "S, 1", "title": "t", "passages": [{"kind": "chunk", "text": "x", "cite": "(S, 1)", "pages": "1"}]}
     prompt = answer.format_sources(answer.build_sources([book, web, paper]))
+    assert "Today's date" in answer.user_message(answer.build_sources([web]), [web], "q", "q", []) and "Today's date" not in answer.user_message(answer.build_sources([paper]), [paper], "q", "q", [])
     assert "web result from https://www.example.org/a" in prompt and "paper record" in prompt and "book chapter, passage" in prompt
     text, cited, _ = answer.link_citations("Claim one [S1]. Claim two [S2].", sources)
     assert "(example.org, n.d.)" in text and "(Lee & Chen, 2020)" in text

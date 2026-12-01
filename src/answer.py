@@ -20,6 +20,7 @@ import argparse
 import os
 import re
 import sys
+from datetime import UTC, datetime
 from collections.abc import Callable
 
 import anthropic
@@ -269,6 +270,8 @@ def user_message(sources: list[dict], results: list[dict], question: str, standa
         parts.append(profile_block(profile))
     if history:
         parts.append(f"Conversation so far (context only):\n{format_history(history)}")
+    if any(x["kind"] == "web" for x in sources):  # lets the model tell past events from upcoming ones
+        parts.append(f"Today's date: {datetime.now(UTC).strftime('%d %B %Y')}. Judge words such as \"next\", \"upcoming\" or \"latest\" against it.")
     parts.append(f"Sources:\n\n{format_sources(sources)}{format_notes(results)}")
     parts.append(f"Question: {question}" + (f"\n(Searched for: {standalone})" if standalone != question else ""))
     return "\n\n".join(parts)

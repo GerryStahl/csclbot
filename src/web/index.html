@@ -277,7 +277,6 @@ function resultHtml(e) {
     const items = (e.retrieved || []).filter((r) => r.group === g);
     if ((e.sources || {})[key]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
   }
-  if ((e.sources || {}).web) h += '<div class="searched">Web results: <a href="https://brave.com/search/api/" target="_blank" rel="noopener">POWERED BY BRAVE</a></div>';
   return h;
 }
 function setLeft(left) {

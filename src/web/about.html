@@ -20,33 +20,44 @@
 
 <h2>1. What CSCLbot is</h2>
 <p>CSCLbot is an experimental research assistant for the field of computer-supported collaborative learning (CSCL). It
-searches Gerry Stahl's e-library and the <em>International Journal of Computer-Supported Collaborative Learning</em>
-(ijCSCL) and uses an AI language model to write a short answer with APA citations and page numbers. It is a research
+searches Gerry Stahl's e-library, the <em>International Journal of Computer-Supported Collaborative Learning</em>
+(ijCSCL) and, if you choose, the web and scholarly databases, and uses an AI language model to write a short answer with APA citations and page numbers. It is a research
 prototype built to study how researchers use this kind of support for knowledge building. It is for non-commercial
 research and teaching use. Answers are written by an AI model from the retrieved sources and can contain mistakes: check the
 cited sources before you rely on or quote them.</p>
 
-<h2>2. Copyright and hosting policy</h2>
+<h2>2. Sources of information</h2>
+<p>You choose the sources for each question in the panel at the left. CSCLbot answers only from what the chosen sources return.</p>
+<table>
+<tr><th>Source</th><th>What it is</th><th>Size</th></tr>
+<tr><td>ijCSCL articles</td><td>The <em>International Journal of Computer-Supported Collaborative Learning</em>, 2006&ndash;2025.</td><td>470 items: 381 articles, 78 editorials, 10 corrections and 1 book review; 94 of them open access</td></tr>
+<tr><td>Stahl eLibrary</td><td>Gerry Stahl's books and collected essays on group cognition, Virtual Math Teams and CSCL theory (<a href="https://gerrystahl.net/elibrary" target="_blank" rel="noopener">gerrystahl.net/elibrary</a>).</td><td>22 volumes with 337 chapters and essays</td></tr>
+<tr><td>AI papers <em>(coming soon)</em></td><td>Papers, preprints and web pages on large language models and AI, chosen for cognitive AI research.</td><td>58 documents</td></tr>
+<tr><td>Web search (when switched on)</td><td>The open web through the Brave Search API: up to 5 results with title, link and snippet. <a href="https://brave.com/search/api/" target="_blank" rel="noopener"><strong>POWERED BY BRAVE</strong></a></td><td>The public web; a daily limit applies to all visitors together</td></tr>
+<tr><td>Papers search (when switched on)</td><td>Scholarly databases searched together: OpenAlex (all fields), ERIC (education research), Crossref (publisher metadata) and arXiv (preprints). Authors, year, venue, link and abstract only.</td><td>Millions of records; the best 8 are used</td></tr>
+<tr><td>Past chat sessions <em>(not online)</em></td><td>Available in the private version of the tool only: CSCLbot saves nothing between visits.</td><td>&ndash;</td></tr>
+</table>
+
+<h2>3. Copyright and hosting policy</h2>
 <p>CSCLbot runs on the internet (Microsoft Azure), so it follows stricter rules than a program on a private computer.
 Only the following is stored in the application, sent to the language model or shown to you:</p>
 <table>
 <tr><th>Kind of text</th><th>What CSCLbot holds, uses and shows</th></tr>
-<tr><td>Gerry Stahl's own books and chapters (the e-library)</td><td>Full text, in short passages with page numbers. Gerry Stahl holds the copyright.</td></tr>
-<tr><td>ijCSCL articles with an open Creative Commons licence (CC BY 4.0, CC BY-NC 2.0)</td><td>Full-text passages with exact pages; the licence is shown with the reference. About a fifth of the articles.</td></tr>
+<tr><td>Stahl eLibrary</td><td>Full text, in short passages with page numbers. Gerry Stahl holds the copyright.</td></tr>
+<tr><td>ijCSCL articles with an open Creative Commons licence (CC BY 4.0, CC BY-NC 2.0)</td><td>Full-text passages with exact pages; the licence is shown with the reference.</td></tr>
 <tr><td>All other ijCSCL articles (Springer)</td><td>Only citation data, a short summary written once for the search, and an index of which words occur on which pages (no text). Answers about them are paraphrased from the summaries.</td></tr>
-<tr><td>Other works that may be added later (AI papers, web pages)</td><td>Full text only where the licence allows it; otherwise summaries, a keyword index, the reference and a link, so that you can obtain the work yourself.</td></tr>
+<tr><td>AI papers and other works that may be added later</td><td>Full text only where the licence allows it; otherwise summaries, a keyword index, the reference and a link, so that you can obtain the work yourself.</td></tr>
 </table>
 <ul>
 <li>Quotations from sources are limited to 25 consecutive words and are checked against the source passage.</li>
-<li>No copyrighted text of other works is stored, shown or sent to the language model. Web and paper searches, when
-offered, return only links, titles, snippets and abstracts that the search services allow to be reused.</li>
-<li><strong>Web search results</strong> (when offered) come from the Brave Search API. They are shown only for the current question: CSCLbot does not store them
-(its research log records only that a web search was made), and by using web search you agree not to store, copy, redistribute or sell the results or use them to train or
-improve AI models, as Brave's terms of use require. <a href="https://brave.com/search/api/" target="_blank" rel="noopener"><strong>POWERED BY BRAVE</strong></a>.</li>
+<li>No copyrighted text of other works is stored, shown or sent to the language model. Web and paper searches return only links, titles, snippets and abstracts that the
+search services allow to be reused.</li>
+<li><strong>Web search results</strong> are shown only for the current question: CSCLbot does not store them (its research log records only that a web search was made), and by
+using web search you agree not to store, copy, redistribute or sell the results or use them to train or improve AI models, as Brave's terms of use require.</li>
 <li>If you are a rights holder and want something removed, write to the contact address below.</li>
 </ul>
 
-<h2>3. Privacy: what is processed, and why</h2>
+<h2>4. Privacy: what is processed, and why</h2>
 <p><strong>Controller:</strong> Gerry Stahl, <a href="mailto:gerry@gerrystahl.net">gerry@gerrystahl.net</a>.
 <strong>Purposes:</strong> (a) to answer your questions; (b) research on how people use AI-supported literature search, including
 improving CSCLbot and publishing results in aggregate or as anonymised examples; (c) security: preventing abuse and controlling costs.</p>
@@ -68,20 +79,20 @@ You can withdraw consent at any time by closing CSCLbot and asking for your data
 the retrieved source passages are sent to it to write the answer; see Anthropic's API terms for how it handles such data); and, if the bot check is on, Cloudflare (Turnstile,
 which looks at your browser and network address to tell people from programs). These services run in the United States, outside the EU/EEA; their own terms describe the
 transfer safeguards they use.</li>
-<li><strong>Search services you switch on:</strong> if you tick Web search, your question (not your name or profile) is sent to Brave Search; if you tick Papers search, it is sent to
-OpenAlex, ERIC (US Department of Education), Crossref and arXiv. Their own privacy terms apply to what they receive. Your profile is never sent to them.</li>
+<li><strong>Search services you switch on:</strong> if you tick Web search or Papers search, your question (not your name or profile) is sent to the services named in section 2.
+Their own privacy terms apply to what they receive. Your profile is never sent to them.</li>
 <li><strong>Retention:</strong> the research log is kept for up to 24 months and then deleted or anonymised. Security counters are kept for the current day.</li>
 <li><strong>Your rights:</strong> to access, correct or delete the data about you, to restrict or object to processing, to data portability, and to complain to your
 supervisory authority. To use them, write to the contact address with the conversation id from the bottom of the page; because CSCLbot does not know who you are, the id is how your entries are found.</li>
 <li>CSCLbot makes no automated decisions about you. It is meant for adults.</li>
 </ul>
 
-<h2>4. Limits and bot protection</h2>
+<h2>5. Limits and bot protection</h2>
 <p>To keep the service available and its costs bounded, CSCLbot limits each visitor to 8 questions an hour and 30 a day, questions to 600 characters and conversations to 8 questions,
 limits the total number of questions per minute and the day's spending, and asks visitors to confirm that they agree before the first question (with an automatic check that you
 are a person). Automated use is not allowed.</p>
 
-<h2>5. Contact</h2>
+<h2>6. Contact</h2>
 <p>Questions, requests about your data and copyright concerns: <a href="mailto:gerry@gerrystahl.net">gerry@gerrystahl.net</a>. More CSCL resources:
 <a href="https://gerrystahl.net" target="_blank" rel="noopener">gerrystahl.net</a>.</p>
 </body>

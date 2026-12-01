@@ -266,12 +266,13 @@ function optionsLine(sources, usedProfile) {
   return `<div class="searched">Sources: ${on.join(", ") || "none"}${usedProfile ? " &middot; profile used" : ""}</div>`;
 }
 function resultHtml(e) {
-  let h = optionsLine(e.sources || {}, e.profile_used);
+  let h = "";
   if (e.searched_for) h += `<div class="searched">Searched for: ${esc(e.searched_for)}</div>`;
   h += `<div class="response">${markdown(e.answer)}</div>`;
   if (e.quote_problems) h += '<div class="searched">A quotation in this answer could not be verified against the source text. Please check the source before quoting it.</div>';
   if (e.references) h += `<div class="refs">${markdown(e.references)}</div>`;
   for (const note of e.notes || []) h += `<div class="searched">${esc(note)}</div>`;
+  h += optionsLine(e.sources || {}, e.profile_used);
   const groups = [["article", "ijCSCL articles", "ijcscl"], ["book", "Stahl eLibrary", "elibrary"], ["web", "Web search", "web"], ["paper", "Papers search", "papers"]];
   for (const [g, name, key] of groups) {
     const items = (e.retrieved || []).filter((r) => r.group === g);

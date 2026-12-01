@@ -39,9 +39,13 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
    Recommended in addition: a monthly spend limit at Anthropic, and Cloudflare's free proxy in front of the domain (also gives the visitor's country).
 6. **Sources in this release:** ijCSCL articles and Stahl eLibrary, each with a level (similarity cut-offs as in MYbot: Strict 0.86, Balanced 0.82, Off none).
    The other four rows are shown but disabled ("soon"), so you can see the final layout. Past chat sessions will stay unavailable online (nothing is saved).
-7. **Web search (not built yet):** Brave Search API (an official, paid API: about $5 per 1,000 searches; MYbot's SearXNG scrapes Bing/Google, which a public service
-   must not do). Results are links, titles and snippets only, scored 0-3 by Claude Haiku for the level. Only after the Turnstile check, with its own lower daily cap
-   (proposed: 100 searches a day) and counted in the spend cap.
+7. **Web search (not built yet): Brave Search API** (MYbot's SearXNG scrapes Bing/Google, which a public service must not do). Checked on Brave's site on 1 Dec 2026:
+   the "100 queries a day, no API key" offer is for Brave's **MCP server** (prototyping inside an agent), not for a public web application. The **Search API** costs $5 per
+   1,000 requests, is **prepaid** (spending cannot exceed what is loaded), needs a credit card, and gives **$5 of free credit every month** (about 1,000 searches, about
+   33 a day). Plan: a daily cap of 30 web searches at first (inside the free credit), raised only if needed. Results are links, titles and snippets, scored 0-3 by Claude
+   Haiku for the level; only after the Turnstile check. Brave's terms (updated 1 Sep 2026) require that **results are not stored or cached** beyond the request (so the research log
+   records only that a web search was made, and its result count), that **end users agree to similar restrictions** (added to the policy text, covered by the agree click),
+   no use of results to train AI models, and optionally "POWERED BY BRAVE" attribution. The API key goes in as an Azure secret.
 8. **Papers search (not built yet):** OpenAlex, ERIC and Crossref called directly (free; OpenAlex and Crossref ask for a contact e-mail in the request), plus the
    arXiv API; Semantic Scholar if you obtain a key. JSTOR is dropped (it only worked through scraped web search). Abstracts only where the service allows reuse.
 9. **AI papers (next):** `public` column in `~/AI/elibrary/references/documents.csv`: `full` (CC BY, CC BY-SA, CC0: 13 papers), `summary` (45: section summaries made tonight

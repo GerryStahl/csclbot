@@ -1,7 +1,8 @@
 # CSCLbot with the MYbot interface: decisions to review
 
-Status (1 Dec 2026): built on the branch `mybot-ui`, **not deployed**. The live site still runs the Gradio version (image `csclbot:20261130-1425`).
-To look at it: `CSCLBOT_PREVIEW=1 CSCLBOT_LOG_DIR=/tmp/csclbot-logs .venv/bin/uvicorn server:app --app-dir src --port 7861` (preview mode lists the
+Status (1 Dec 2026, end of day): **live** at https://csclbot.gerrystahl.net (image `csclbot:20261201-live5`; branch `mybot-ui` merged into `main`). Turnstile, Papers
+search and Web search are on; AI papers and Past chat sessions are not online. Rollback image: `csclbot:20261130-1425` (the Gradio version). The staging app was deleted.
+To look at it locally: `CSCLBOT_PREVIEW=1 CSCLBOT_LOG_DIR=/tmp/csclbot-logs .venv/bin/uvicorn server:app --app-dir src --port 7861` (preview mode lists the
 retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREVIEW` and set `ANTHROPIC_API_KEY`.
 
 ## What exists now
@@ -56,8 +57,10 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
 11. **Deployment:** the Dockerfile on this branch starts the new server and copies `src/web/`; `requirements-app.txt` adds FastAPI, uvicorn and httpx. Deploy first
     to a separate staging container app (scale to zero), check it with the key, then update `csclbot`. Rollback: one `az containerapp update --image` to the 20261130-1425 image.
 
-## Still open for you
+## Still open
 
-The Brave API key (web search stays off without it); the wording of the gate and the policy (not legal advice: have your institution check it); AI papers (needs the section summaries).
-
-**Live since 1 Dec 2026:** the new interface runs at csclbot.gerrystahl.net with Turnstile and Papers search (image 20261201-live2). Rollback: `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:20261130-1425`.
+- **AI papers online:** after the overnight run, review `~/AI/mybot/data/papers/summaries.jsonl`, build the CSCLbot passages and keyword index for the 58 public documents (full text for the 13 Creative Commons papers, section summaries for the other 45, never Heimann's book), enable the row and update the policy table and the count in About section 2.
+- **Policy wording:** not legal advice; have your institution check it. Change `POLICY_VERSION` when the text changes materially.
+- **Anthropic:** set a monthly spend limit in the console (the app's $5 daily cap is the first line of defence).
+- **Optional:** Cloudflare proxy in front of the domain (gives the visitor's country); `minReplicas: 1` to remove the 1-2 minute cold start; cleaner titles for web references; collaboration features (a later version).
+- **Decisions 7 and 8 above were built as described;** web results have no Strict/Balanced/Off level and no Haiku relevance scoring.

@@ -1,6 +1,6 @@
 # Deployment plan: CSCLbot on Azure Container Apps
 
-**Status: deployed on 5 Nov 2026**; current image `csclbot:20261130-1425` (revision csclbot--0000004; on 30 Nov 2026 the references were regenerated from the E-Library project's `references/` tables, so chapters are cited by the year the essay was first published; previous image `csclbot:20261110-1407`, revision csclbot--0000003; on 10 Nov 2026 the interface was renamed "CSCLbot" and the licence and prototype notices moved to the bottom of the page; the 8 Nov 2026 image `csclbot:20261108-1326` added the keyword index for journal articles, the full-text passages of the 89 Creative Commons articles, and conversation memory; the usage log header is upgraded in place with the columns conversation, turn and searched_for) at https://csclbot.bravemeadow-0908f7d2.eastus.azurecontainerapps.io (subscription "Azure subscription 1", resource group `rg-csclbot`, region eastus, scale to zero, one replica at most). Registry `acrcsclbotgs7k2`, storage account `stcsclbotgs7k2` (file share `state`), environment `cae-csclbot`, app `csclbot`. The image is built in the cloud and the country in the log comes from the bundled GeoLite2 database. The public address is **https://csclbot.gerrystahl.net** (bound 5 Nov 2026; free Azure-managed certificate, issued by DigiCert/GeoTrust, valid to May 2027 and renewed automatically as long as the DNS records stay). DNS at DreamHost:
+**Status: deployed on 5 Nov 2026; the MYbot-style interface went live on 1 Dec 2026**, current image `csclbot:20261201-live5` (earlier images: `20261130-1425` = the previous Gradio version, the one to roll back to; `20261110-1407`; `20261108-1326`). Address https://csclbot.bravemeadow-0908f7d2.eastus.azurecontainerapps.io (subscription "Azure subscription 1", resource group `rg-csclbot`, region eastus, scale to zero, one replica at most). Registry `acrcsclbotgs7k2`, storage account `stcsclbotgs7k2` (file share `state`), environment `cae-csclbot`, app `csclbot`. The image is built in the cloud and the country in the log comes from the bundled GeoLite2 database. The public address is **https://csclbot.gerrystahl.net** (bound 5 Nov 2026; free Azure-managed certificate, issued by DigiCert/GeoTrust, valid to May 2027 and renewed automatically as long as the DNS records stay). DNS at DreamHost:
 
 | Type | Name | Value |
 |---|---|---|
@@ -9,12 +9,12 @@
 
 ## What will run
 
-One container, built in Azure from the [Dockerfile](../Dockerfile), serving the CSCLbot page (FastAPI, `src/server.py`; the Gradio app `src/app.py` is for local use only) over HTTPS:
+One container, built in Azure from the [Dockerfile](../Dockerfile), serving the CSCLbot page (FastAPI, `src/server.py`; the Gradio app `src/app.py` is for local use only) over HTTPS. Endpoints: `/` (page), `/about`, `/api/state`, `/api/start` (agree + Turnstile), `/api/conversation`, `/api/chat`:
 
 - Python 3.12, CPU-only PyTorch, the `e5-base-v2` embedding model baked into the image (no download at run time).
 - The search index (83 MB: 18,239 items, with the text of Gerry's book chunks and the short article summaries) and `references.json`. No article text, no PDFs.
-- `ANTHROPIC_API_KEY` and the visitor-hash salt as Azure secrets, never in the image or the repo.
-- A persistent Azure Files share mounted at `/mnt/state` for the usage log (`logs/usage.csv`) and the daily spend counter (`usage.json`), so they survive restarts and new versions.
+- Azure secrets (never in the image or the repo): `anthropic-api-key`, `hash-salt`, `turnstile-secret` (Cloudflare Turnstile, site key in `CSCLBOT_TURNSTILE_SITE_KEY`) and `brave-api-key` (web search; without it the Web search row stays "soon").
+- A persistent Azure Files share mounted at `/mnt/state` for the usage log (`logs/usage.csv`), the research log (`logs/conversations.jsonl`, 24-month retention), the web-search counter (`logs/web_budget.json`) and the daily spend counter (`usage.json`), so they survive restarts and new versions.
 - Exactly one replica at most: rate limits are kept in memory per process, and one writer keeps the CSV intact.
 
 ## Azure resources that would be created (one resource group, `rg-csclbot`)
@@ -63,10 +63,22 @@ After changing the index (`src/build_index.py`, `src/build_keyword_index.py`), r
 - **Emergency stop:** `az containerapp update -g rg-csclbot -n csclbot --min-replicas 0 --max-replicas 0` (or delete the key at Anthropic).
 - **Delete everything:** `az group delete -n rg-csclbot`.
 
+## Operations (since 1 Dec 2026)
+
+- **Update:** `az acr build -r acrcsclbotgs7k2 -t csclbot:<tag> .`, then `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:<tag>`. The first visit after an update or idle period takes 1-2 minutes (the embedding model loads).
+- **Turnstile:** `deploy/set_turnstile.sh SITE_KEY` (asks for the secret; the hostname `csclbot.gerrystahl.net` must be listed in the Cloudflare widget).
+- **Web search:** `deploy/set_brave.sh` (asks for the Brave key and stores it as the secret `brave-api-key`; cap 30 a day).
+- **Logs:** `deploy/fetch_logs.sh` downloads `usage.csv` and `conversations.jsonl` to `data/logs/`. To delete one conversation (a data-subject request), remove its rows from both files on the share (`logs/`), for example with `research_log.prune(path, remove_conversation=ID)` on a downloaded copy, and upload them again.
+- **Staging:** `deploy/stage.sh` creates a throw-away second app `csclbot-staging` (own log folder, $2 daily cap); the one used for the 1 Dec 2026 release was deleted afterwards. Delete with `az containerapp delete -g rg-csclbot -n csclbot-staging --yes` and remove `staging/` on the share.
+- **Rollback to the Gradio version:** `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:20261130-1425` (its environment variables are not needed; the Turnstile and Brave variables are ignored).
+- **Policy text:** `src/web/about.html` (version in `src/server.py`, `POLICY_VERSION`). Change the version when the text changes materially.
+
 ## Safeguards
 
 - HTTPS only; secrets stored as Azure secrets; the container runs as a non-root user.
-- Per visitor: 8 questions per hour and 30 per day; over-long questions refused.
+- Entry: "I agree and continue" (GDPR consent), Cloudflare Turnstile, a signed 6-hour session token bound to the visitor, a honeypot field and a 2-second minimum before a question; globally 20 questions a minute.
+- Per visitor: 8 questions per hour and 30 per day; over-long questions refused; conversations end after 8 questions.
+- Web search: at most 30 Brave searches a day for everybody together (`BRAVE_DAILY_CAP`); Brave results are never logged.
 - Daily spend cap ($5 by default, `CSCLBOT_DAILY_SPEND_CAP_USD`), kept on the persistent share so a restart does not reset it.
 - The visitor's address is taken from the entry the Azure proxy appended to `X-Forwarded-For` (`CSCLBOT_PROXY_HOPS=1`), so a visitor cannot dodge the limit by forging the header. The address is stored only as a salted hash.
 
@@ -79,9 +91,12 @@ Container Apps bills per second of CPU and memory with monthly free allowances, 
 - The cloud build works (3.5 minutes), including the optional MaxMind copy line. A live question was answered in about 6 seconds; the usage log and spend counter persist on the Azure share; the country was recorded.
 - `deploy.sh` needed fixes on the first run: register the Container Registry and Storage providers, name the resource group when creating the share. `fetch_logs.sh` needed the storage key instead of OAuth.
 
+## Verified on 1 Dec 2026 (live)
+
+- Turnstile passes on csclbot.gerrystahl.net; questions with ijCSCL, eLibrary, Papers search and Web search return cited answers (about 10 s after the cold start); web results are absent from both logs; the page and About pop-up render at desktop and narrow widths.
+- `tests/test_server.py` (10 tests) covers the gate, limits, logging, citations of outside sources and the web budget.
+
 ## Not yet verified
 
-- The Docker build itself (including the optional MaxMind copy line) and the `az` commands. They are written from memory and will be corrected on the first run.
-- That the Azure Files mount options let the non-root user append to the CSV. If not, the container can run as root, or the mount options will be adjusted.
-- Scale-to-zero resets the in-memory per-visitor counters (the spend counter persists).
-- Cold-start time with the model baked in; a `minReplicas: 1` fallback is available.
+- Scale-to-zero resets the in-memory per-visitor and global counters (the spend counter and web-search counter persist).
+- Always-on (`minReplicas: 1`) would remove the cold start; not needed so far.

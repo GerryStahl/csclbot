@@ -2,9 +2,9 @@
 
 **Live at https://csclbot.gerrystahl.net**
 
-CSCLbot answers questions about computer-supported collaborative learning (CSCL). It searches Gerry Stahl's 22 e-library volumes (337 chapters) and the *International Journal of Computer-Supported Collaborative Learning* (ijCSCL, 2006–2025), then writes a short answer with APA citations, page numbers and full references. Where the same work exists in several places (a journal article and its book-chapter reprint, or a chapter's original publication) every reference is shown, so users can pick a source they can access.
+CSCLbot answers questions about computer-supported collaborative learning (CSCL). It searches Gerry Stahl's 22 e-library volumes (337 chapters) and the *International Journal of Computer-Supported Collaborative Learning* (ijCSCL, 2006–2025), then, if the visitor chooses, the web (Brave Search) and scholarly databases (OpenAlex, ERIC, Crossref, arXiv), and writes a short answer with APA citations, page numbers and full references. Where the same work exists in several places (a journal article and its book-chapter reprint, or a chapter's original publication) every reference is shown, so users can pick a source they can access.
 
-CSCLbot is designed to support the work of CSCL researchers. It is a preliminary research prototype for a CSCL environment where researchers could collaboratively explore and analyze existing publications. The page tells visitors that usage, questions and answers are logged to inform the developers about usage.
+CSCLbot is designed to support the work of CSCL researchers. It is a preliminary research prototype for a CSCL environment where researchers could collaboratively explore and analyze existing publications. The page is the MYbot interface (see `~/AI/mybot`): a source panel with a Strict/Balanced/Off level for each source, an optional profile ("About you", never saved), and an About pop-up with the sources, the copyright and hosting policy, the privacy information and the limits. Visitors must press "I agree and continue" (GDPR consent for the research log) and pass a Cloudflare Turnstile check before the first question.
 
 The repository also holds the data and analyses of all the journal articles from 2006-2025. This analysis is presented in Gerry Stahl's paper for the 20th anniversary of ijCSCL, "ijCSCL In Evolving Times".
 
@@ -21,8 +21,9 @@ question ─► search ─► numbered passages ─► Claude answer ─► APA 
 2. **Grounded answer.** Claude (default `claude-haiku-4-5-20251001`) answers from the numbered passages only and tags each claim `[S#]`. Summaries and keyword matches are paraphrased, never quoted; quotations from passages are checked against the passages, with one revision pass if any cannot be verified.
 3. **Citations.** The program turns each tag into an APA in-text citation with the page(s) of that passage (2026a/2026b when one author has several works in a year) and appends the references of the sources actually cited, with their alternatives. Book pages are located by matching chunk text in the volume PDFs. Article citations give the article's whole page range.
 4. **Follow-up questions.** The page is a conversation. A follow-up such as "How do they support regulation?" is first rewritten into a standalone question by a short Haiku call (shown as "Searched for: …"), then answered with the last three turns as context. Citations always come from the current turn's sources. The memory lives in the visitor's session on the server; a conversation is limited to 8 questions and "New conversation" clears it.
-5. **Safeguards.** Per visitor 8 questions/hour and 30/day (each turn counts); a daily spend cap ($5 by default) kept on persistent storage; questions limited to 600 characters; Claude only.
-6. **Usage log.** Every event is appended to `usage.csv` (Excel-readable): time, event, country, anonymous visitor id (a salted hash; the IP address is never stored), question, answer, retrieved and cited documents, tokens, estimated cost, seconds, unverified quotations, conversation id, turn number and the rewritten search question. Country comes from a local MaxMind GeoLite2 database.
+5. **Safeguards.** Agree click, Turnstile check, a signed 6-hour session token, a honeypot field and a 2-second minimum before a question; globally 20 questions a minute; per visitor 8 questions/hour and 30/day (each turn counts); a daily spend cap ($5 by default) kept on persistent storage; questions limited to 600 characters, conversations to 8 questions; Claude only.
+6. **Outside sources (`src/external.py`).** Papers search (OpenAlex, ERIC, Crossref, arXiv: citation data and abstracts, best 8) and Web search (Brave Search API: 5 results, at most 30 searches a day for all visitors, needs `BRAVE_API_KEY`) are numbered `[S#]` with the library passages. They are never quoted, and web results are never logged or stored (Brave's terms). AI papers are not online yet (see `documentation/porting_decisions.md`).
+7. **Usage log.** Every event is appended to `usage.csv` (Excel-readable): time, event, country, anonymous visitor id (a salted hash; the IP address is never stored), question, answer, retrieved and cited documents, tokens, estimated cost, seconds, unverified quotations, conversation id, turn number and the rewritten search question. Country comes from a local MaxMind GeoLite2 database. A second, research log `conversations.jsonl` (one JSON line per answered question: policy version, sources and levels, the visitor's profile, question, answer, retrieved and cited documents, tokens, cost) is kept for 24 months; `src/research_log.py` prunes it and removes one conversation by id on request.
 
 ## How the search works
 
@@ -98,7 +99,7 @@ The app runs on Azure Container Apps (scale to zero, one replica), built in the 
 
 ```bash
 az login                                  # only if the Azure sign-in has expired
-bash deploy/fetch_logs.sh                 # copies the live usage.csv to data/logs/
+bash deploy/fetch_logs.sh                 # copies the live usage.csv and conversations.jsonl to data/logs/
 .venv/bin/python src/usage_report.py      # summary (options: --days 30, --questions 15)
 ```
 
@@ -116,11 +117,12 @@ Trend tests, the editorial-era comparison (Figure 1) and the full-text keyword s
 
 | Path | Contents |
 |---|---|
-| `src/` | search, answer, web app, limits, usage log and report; reference pipeline; paper analyses |
+| `src/` | search, answer, server (`server.py`, `gate.py`, `external.py`, `research_log.py`) and page (`web/index.html`, `web/about.html`), limits, usage log and report; reference pipeline; paper analyses |
+| `tests/` | `test_server.py` (gate, limits, logging, outside sources) |
 | `data/inputs/` | small inputs copied from the Anniversary project (metadata, short summaries, trends dataset) |
 | `data/references.json` | the reference data (generated from `../elibrary/references/`) |
-| `deploy/`, `Dockerfile` | Azure deployment scripts and image definition |
-| `documentation/` | [sources](documentation/sources.md), [deployment](documentation/deployment.md), [paper analyses](documentation/paper_analyses.md), [reference schema](documentation/references_schema.md) |
+| `deploy/`, `Dockerfile` | Azure deployment scripts (`deploy.sh`, `set_turnstile.sh`, `set_brave.sh`, `fetch_logs.sh`, `stage.sh` for a throw-away staging copy) and image definition |
+| `documentation/` | [sources](documentation/sources.md), [deployment](documentation/deployment.md), [porting decisions](documentation/porting_decisions.md), [paper analyses](documentation/paper_analyses.md), [reference schema](documentation/references_schema.md) |
 | `reports/` | reference list, analysis tables, figures, sample results and answers, paper drafts |
 
 Git-ignored and rebuilt or supplied locally: `data/index/` (search index), `data/raw/` (Crossref cache, chapter pages), `data/logs/` and `data/usage.json`, `data/GeoLite2-Country.mmdb` (MaxMind, free account), `.venv/`.

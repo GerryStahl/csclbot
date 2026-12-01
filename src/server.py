@@ -1,0 +1,261 @@
+"""CSCLbot server: the MYbot-style page (src/web/) on top of the existing search and Claude answers.
+
+Endpoints
+  GET  /              the page            GET /about   the policy text (also shown in the page)
+  GET  /api/state     what the page needs: sources, limits, gate type, policy version
+  POST /api/start     the entry gate: "I agree and continue" (+ Turnstile) -> session token, conversation id
+  POST /api/chat      one question (newline-delimited JSON events: status, result, done | error)
+
+Guards on /api/chat, in order: session token (src/gate.py), empty honeypot field, question length and
+conversation length, per-visitor limits and spend cap (src/limits.py), global questions-per-minute limit.
+Every question is logged to usage.csv (src/usage_log.py) and conversations.jsonl (src/research_log.py).
+
+Run: ANTHROPIC_API_KEY=... .venv/bin/uvicorn server:app --app-dir src --port 7860
+Preview without a language model (lists the retrieved passages): CSCLBOT_PREVIEW=1 (no key needed).
+Environment: see gate.py, limits.py, usage_log.py; CSCLBOT_PROXY_HOPS (1 behind the Azure ingress).
+"""
+from __future__ import annotations
+
+import json
+import os
+import secrets
+import threading
+import time
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse, StreamingResponse
+from pydantic import BaseModel
+
+import gate
+from answer import DEFAULT_MODEL, ask, build_sources, LEVELS
+from limits import Limiter, cost_usd
+from research_log import log_turn
+from usage_log import country_for, log_event, visitor_id
+
+WEB = Path(__file__).resolve().parent / "web"
+POLICY_VERSION = "2026-12-01"
+PREVIEW = os.environ.get("CSCLBOT_PREVIEW") == "1"
+PROXY_HOPS = int(os.environ.get("CSCLBOT_PROXY_HOPS", "1"))
+MAX_QUESTION_CHARS = 600
+MAX_TURNS = 8
+CONVERSATION_TTL = 2 * 3600
+MAX_CONVERSATIONS = 2000
+Level = Literal["off", "balanced", "strict"]
+
+app = FastAPI(title="CSCLbot")
+limiter = Limiter()
+global_limit = gate.GlobalLimit()
+searcher = None
+searcher_lock = threading.Lock()
+conversations: dict[str, dict] = {}  # id -> {history, turns, visitor, last}; in memory only
+
+
+def client_ip(request: Request) -> str:
+    """Visitor address: the entry the trusted proxy appended to X-Forwarded-For (earlier ones can be forged)."""
+    forwarded = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
+    if forwarded:
+        return forwarded[-PROXY_HOPS] if len(forwarded) >= PROXY_HOPS else forwarded[0]
+    return request.client.host if request.client else "unknown"
+
+
+def get_searcher():
+    global searcher
+    with searcher_lock:
+        if searcher is None:
+            from search import Searcher
+
+            searcher = Searcher()
+    return searcher
+
+
+class Start(BaseModel):
+    agree: bool = False
+    turnstile: str = ""
+
+
+class Chat(BaseModel):
+    message: str
+    conversation: str
+    ijcscl: bool = False
+    elibrary: bool = False
+    ijcscl_level: Level = "balanced"
+    elibrary_level: Level = "balanced"
+    profile: dict[str, str] = {}
+    website: str = ""  # honeypot: people never see this field
+
+
+def event(kind: str, **data) -> bytes:
+    return (json.dumps({"type": kind, **data}, ensure_ascii=False) + "\n").encode()
+
+
+def forget_old_conversations() -> None:
+    now = time.time()
+    for key in [k for k, v in conversations.items() if now - v["last"] > CONVERSATION_TTL]:
+        del conversations[key]
+    while len(conversations) > MAX_CONVERSATIONS:
+        del conversations[min(conversations, key=lambda k: conversations[k]["last"])]
+
+
+@app.get("/")
+def index() -> FileResponse:
+    return FileResponse(WEB / "index.html")
+
+
+@app.get("/about")
+def about() -> FileResponse:
+    return FileResponse(WEB / "about.html")
+
+
+@app.get("/api/state")
+def state() -> dict:
+    return {
+        "title": "CSCLbot",
+        "model": "preview (no language model)" if PREVIEW else DEFAULT_MODEL,
+        "policy_version": POLICY_VERSION,
+        "gate": {"type": "turnstile" if gate.TURNSTILE_SECRET else "none", "site_key": gate.TURNSTILE_SITE_KEY},
+        "sources": {
+            "recall": {"available": False, "note": "Not available online: nothing is saved between visits."},
+            "ijcscl": {"available": True},
+            "elibrary": {"available": True},
+            "ai_papers": {"available": False, "note": "Coming soon."},
+            "web": {"available": False, "note": "Coming soon."},
+            "papers": {"available": False, "note": "Coming soon."},
+        },
+        "limits": {"max_question_chars": MAX_QUESTION_CHARS, "max_turns": MAX_TURNS, "hourly": limiter.hourly, "daily": limiter.daily},
+    }
+
+
+@app.post("/api/start")
+def start(body: Start, request: Request) -> dict:
+    ip = client_ip(request)
+    who = {"country": country_for(ip, dict(request.headers)), "visitor": visitor_id(ip)}
+    if not body.agree:
+        return {"ok": False, "message": "Please read the information and press the agree button to continue."}
+    if not gate.verify_turnstile(body.turnstile, ip):
+        log_event(event="blocked", note="turnstile failed", **who)
+        return {"ok": False, "message": "The check could not be completed. Please reload the page and try again."}
+    conversation = new_conversation(who["visitor"])
+    log_event(event="agreed", note=f"policy {POLICY_VERSION}", conversation=conversation, **who)
+    return {"ok": True, "token": gate.issue_token(who["visitor"]), "conversation": conversation}
+
+
+def new_conversation(visitor: str) -> str:
+    forget_old_conversations()
+    conversation = secrets.token_hex(4)
+    conversations[conversation] = {"history": [], "turns": 0, "visitor": visitor, "last": time.time()}
+    return conversation
+
+
+@app.post("/api/conversation")
+def conversation(request: Request) -> dict:
+    """A fresh conversation for a visitor who already passed the gate (New conversation, page reload)."""
+    visitor = visitor_id(client_ip(request))
+    token = request.headers.get("x-session-token", "")
+    # the minimum-age rule only applies to questions, so a reload right after the gate is fine
+    refused = gate.check_token(token, visitor, now=time.time() + gate.MIN_SECONDS)
+    if refused:
+        return {"ok": False, "message": refused}
+    return {"ok": True, "conversation": new_conversation(visitor)}
+
+
+def preview_ask(question: str, profile: dict, levels: dict, books: int, articles: int) -> dict:
+    """Stand-in for ask() without a language model: the retrieved passages are the answer."""
+    from answer import clean_profile
+
+    results = get_searcher().search(question, books=books, articles=articles, per_doc=2, min_similarity={g: LEVELS[v] for g, v in levels.items()})
+    build_sources(results)
+    lines = [f"**{r['cite']}** {r['title']}" for r in results] or ["No passages were close enough to your question."]
+    return {
+        "standalone": question, "answer": "*Preview mode: no language model is connected. The sources found for your question:*\n\n"
+        + "\n\n".join(f"- {line}" for line in lines),
+        "references": "\n\n".join(dict.fromkeys(r["reference"] for r in results)), "cited_docs": [], "n_sources": len(results),
+        "retrieved_docs": [r["id"] for r in results], "quote_problems": [], "usage": {"input": 0, "output": 0}, "profile": clean_profile(profile),
+        "retrieved": [
+            {"group": r["group"], "id": r["id"], "cite": r["cite"], "title": r["title"], "reference": r["reference"], "similarity": r.get("similarity"),
+             "license": (r.get("license") or {}).get("name"), "passages": [{"kind": p["kind"], "text": p["text"], "cite": p["cite"]} for p in r["passages"]]}
+            for r in results
+        ],
+    }
+
+
+@app.post("/api/chat")
+def chat(body: Chat, request: Request) -> StreamingResponse:
+    return StreamingResponse(answer_stream(body, request), media_type="application/x-ndjson")
+
+
+def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
+    ip = client_ip(request)
+    who = {"country": country_for(ip, dict(request.headers)), "visitor": visitor_id(ip), "conversation": body.conversation}
+    question = body.message.strip()
+    sources = {"ijcscl": body.ijcscl_level if body.ijcscl else None, "elibrary": body.elibrary_level if body.elibrary else None}
+
+    def refuse(note: str, message: str, **extra) -> Iterator[bytes]:
+        log_event(event="blocked", note=note, question=question, **who, **extra)
+        yield event("error", message=message)
+
+    refused = gate.check_token(request.headers.get("x-session-token", ""), who["visitor"])
+    if refused or body.website:
+        yield from refuse(f"gate: {refused or 'honeypot'}", "Your session has expired or could not be verified. Please reload the page and press the agree button again.")
+        return
+    conv = conversations.get(body.conversation)
+    if conv is None or conv["visitor"] != who["visitor"]:
+        yield from refuse("unknown conversation", "This conversation is no longer available. Please reload the page.")
+        return
+    conv["last"] = time.time()
+    turn = conv["turns"] + 1
+    who["turn"] = turn
+    if not question:
+        return
+    if turn > MAX_TURNS:
+        yield from refuse("conversation too long", f"This conversation has reached {MAX_TURNS} questions. Please start a new conversation.")
+        return
+    if len(question) > MAX_QUESTION_CHARS:
+        yield from refuse("question too long", f"Please shorten your question to {MAX_QUESTION_CHARS} characters or fewer.")
+        return
+    if not (body.ijcscl or body.elibrary):
+        yield from refuse("no source", "Please tick at least one source (ijCSCL articles or Stahl eLibrary).")
+        return
+    blocked = limiter.check(ip)
+    if blocked or not global_limit.allow():
+        yield from refuse(blocked or "global limit", blocked or "CSCLbot is very busy at the moment. Please try again in a minute.")
+        return
+
+    yield event("status", text="Searching…")
+    start_time = time.time()
+    levels = {"book": body.elibrary_level, "article": body.ijcscl_level}
+    books, articles = (4 if body.elibrary else 0), (3 if body.ijcscl else 0)
+    try:
+        if PREVIEW:
+            res = preview_ask(question, body.profile, levels, books, articles)
+        else:
+            res = ask(question, get_searcher(), books=books, articles=articles, history=conv["history"], profile=body.profile, levels=levels)
+    except Exception as exc:  # Anthropic errors, missing key, index problems
+        log_event(event="error", note=f"{type(exc).__name__}: {exc}"[:300], question=question, seconds=round(time.time() - start_time, 1), **who)
+        busy = "RateLimit" in type(exc).__name__
+        yield event("error", message="The language model is busy right now. Please try again in a minute." if busy else "Sorry, the answer service is not available right now. Please try again later.")
+        return
+    conv["turns"] = turn
+    conv["history"].append({"q": question, "a": res["answer"]})
+    limiter.record(res["usage"]["input"], res["usage"]["output"])
+    seconds = round(time.time() - start_time, 1)
+    cost = round(cost_usd(res["usage"]["input"], res["usage"]["output"]), 5)
+    searched = res["standalone"] if res["standalone"] != question else ""
+    log_event(
+        event="answered", answer=res["answer"], retrieved_docs=res["retrieved_docs"], cited_docs=res["cited_docs"], n_passages=res["n_sources"],
+        model="preview" if PREVIEW else DEFAULT_MODEL, input_tokens=res["usage"]["input"], output_tokens=res["usage"]["output"],
+        est_cost_usd=cost, seconds=seconds, quote_problems=res["quote_problems"], searched_for=searched, question=question, **who,
+    )
+    log_turn(
+        event="answered", policy_version=POLICY_VERSION, sources=sources, profile=res["profile"], question=question, searched_for=searched, answer=res["answer"],
+        retrieved=[{"id": r["id"], "group": r["group"], "similarity": r["similarity"]} for r in res["retrieved"]], cited_docs=res["cited_docs"],
+        quote_problems=res["quote_problems"], model="preview" if PREVIEW else DEFAULT_MODEL, input_tokens=res["usage"]["input"],
+        output_tokens=res["usage"]["output"], est_cost_usd=cost, seconds=seconds, **who,
+    )
+    yield event(
+        "result", answer=res["answer"], references=res["references"], searched_for=searched, retrieved=res["retrieved"], cited_docs=res["cited_docs"],
+        quote_problems=bool(res["quote_problems"]), turn=turn, left=MAX_TURNS - turn, sources=sources, profile_used=bool(res["profile"]),
+    )
+    yield event("done")

@@ -21,7 +21,8 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 ENV HF_HUB_OFFLINE=1
 
 # Only what the running app needs
-COPY src/app.py src/answer.py src/search.py src/limits.py src/usage_log.py src/index_common.py ./src/
+COPY src/server.py src/gate.py src/research_log.py src/answer.py src/search.py src/limits.py src/usage_log.py src/index_common.py ./src/
+COPY src/web ./src/web
 # GeoLite2-Country.mmdb is optional: the glob copies it only if it exists next to references.json
 COPY data/references.json data/GeoLite2-Country.mm[d]b ./data/
 COPY data/index ./data/index
@@ -32,4 +33,4 @@ USER app
 EXPOSE 7860
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s \
   CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/', timeout=4)"
-CMD ["python", "src/app.py"]
+CMD ["uvicorn", "server:app", "--app-dir", "src", "--host", "0.0.0.0", "--port", "7860"]

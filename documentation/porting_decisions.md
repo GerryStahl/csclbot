@@ -39,15 +39,16 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
    Recommended in addition: a monthly spend limit at Anthropic, and Cloudflare's free proxy in front of the domain (also gives the visitor's country).
 6. **Sources in this release:** ijCSCL articles and Stahl eLibrary, each with a level (similarity cut-offs as in MYbot: Strict 0.86, Balanced 0.82, Off none).
    The other four rows are shown but disabled ("soon"), so you can see the final layout. Past chat sessions will stay unavailable online (nothing is saved).
-7. **Web search (not built yet): Brave Search API** (MYbot's SearXNG scrapes Bing/Google, which a public service must not do). Checked on Brave's site on 1 Dec 2026:
-   the "100 queries a day, no API key" offer is for Brave's **MCP server** (prototyping inside an agent), not for a public web application. The **Search API** costs $5 per
-   1,000 requests, is **prepaid** (spending cannot exceed what is loaded), needs a credit card, and gives **$5 of free credit every month** (about 1,000 searches, about
-   33 a day). Plan: a daily cap of 30 web searches at first (inside the free credit), raised only if needed. Results are links, titles and snippets, scored 0-3 by Claude
-   Haiku for the level; only after the Turnstile check. Brave's terms (updated 1 Sep 2026) require that **results are not stored or cached** beyond the request (so the research log
-   records only that a web search was made, and its result count), that **end users agree to similar restrictions** (added to the policy text, covered by the agree click),
-   no use of results to train AI models, and optionally "POWERED BY BRAVE" attribution. The API key goes in as an Azure secret.
-8. **Papers search (not built yet):** OpenAlex, ERIC and Crossref called directly (free; OpenAlex and Crossref ask for a contact e-mail in the request), plus the
-   arXiv API; Semantic Scholar if you obtain a key. JSTOR is dropped (it only worked through scraped web search). Abstracts only where the service allows reuse.
+7. **Web search (built, off until the key is added): Brave Search API** (MYbot's SearXNG scrapes Bing/Google, which a public service must not do). The "100 queries a day, no
+   API key" offer is Brave's **MCP server**, not the Search API for a public web application. The Search API costs $5 per 1,000 requests, is prepaid, needs a credit card and gives
+   $5 of free credit a month. `src/external.py` calls it only when `BRAVE_API_KEY` is set (`deploy/set_brave.sh` stores the key as an Azure secret), takes at most 5 results,
+   and stops at **30 searches a day for all visitors together** (`BRAVE_DAILY_CAP`, counted in `web_budget.json`). Brave's terms: **results are not stored** (the research log
+   records only that web search was on; web ids and URLs are filtered out of every log), end users accept the same restrictions (policy text), and "POWERED BY BRAVE" is shown
+   with web results. Web and paper results have no Strict/Balanced/Off level and no Haiku relevance scoring (that was MYbot's extra step): Claude is told they are snippets, may not
+   quote them, and must say when a claim rests on a web page.
+8. **Papers search (built, live):** OpenAlex, ERIC, Crossref and the arXiv API, called in parallel, de-duplicated, at most 8 records (title, authors, year, venue, link, abstract).
+   JSTOR and Semantic Scholar are dropped (they only worked through scraped search). A source that fails is skipped and the page says so. Records are cited like other sources,
+   as (Author, year), and may not be quoted.
 9. **AI papers (next):** `public` column in `~/AI/elibrary/references/documents.csv`: `full` (CC BY, CC BY-SA, CC0: 13 papers), `summary` (45: section summaries made tonight
    with qwen2.5:14b, keyword index, reference and link) and `none` (**Heimann's *Sutskever's List*: excluded from CSCLbot completely**). The build already writes CSCLbot's
    `references.json` without `none` documents (865 of 866 documents; verified).
@@ -57,5 +58,6 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
 
 ## Still open for you
 
-Contact address and retention period; whether the bot check (Turnstile) should be on from the first release; the Brave Search budget; the wording of the gate and
-the policy; whether the live site should keep the Gradio page at a second address for a while.
+The Brave API key (web search stays off without it); the wording of the gate and the policy (not legal advice: have your institution check it); AI papers (needs the section summaries).
+
+**Live since 1 Dec 2026:** the new interface runs at csclbot.gerrystahl.net with Turnstile and Papers search (image 20261201-live2). Rollback: `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:20261130-1425`.

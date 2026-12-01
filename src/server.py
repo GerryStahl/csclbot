@@ -29,6 +29,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
+import external
 import gate
 from answer import DEFAULT_MODEL, ask, build_sources, LEVELS
 from limits import Limiter, cost_usd
@@ -81,6 +82,8 @@ class Chat(BaseModel):
     conversation: str
     ijcscl: bool = False
     elibrary: bool = False
+    web: bool = False
+    papers: bool = False
     ijcscl_level: Level = "balanced"
     elibrary_level: Level = "balanced"
     profile: dict[str, str] = {}
@@ -121,8 +124,8 @@ def state() -> dict:
             "ijcscl": {"available": True},
             "elibrary": {"available": True},
             "ai_papers": {"available": False, "note": "Coming soon."},
-            "web": {"available": False, "note": "Coming soon."},
-            "papers": {"available": False, "note": "Coming soon."},
+            "web": {"available": external.web_available(), "note": "" if external.web_available() else "Coming soon."},
+            "papers": {"available": True},
         },
         "limits": {"max_question_chars": MAX_QUESTION_CHARS, "max_turns": MAX_TURNS, "hourly": limiter.hourly, "daily": limiter.daily},
     }
@@ -161,18 +164,19 @@ def conversation(request: Request) -> dict:
     return {"ok": True, "conversation": new_conversation(visitor)}
 
 
-def preview_ask(question: str, profile: dict, levels: dict, books: int, articles: int) -> dict:
+def preview_ask(question: str, profile: dict, levels: dict, books: int, articles: int, outside=None) -> dict:
     """Stand-in for ask() without a language model: the retrieved passages are the answer."""
     from answer import clean_profile
 
     results = get_searcher().search(question, books=books, articles=articles, per_doc=2, min_similarity={g: LEVELS[v] for g, v in levels.items()})
+    results = results + (outside(question) if outside else [])
     build_sources(results)
-    lines = [f"**{r['cite']}** {r['title']}" for r in results] or ["No passages were close enough to your question."]
+    lines = [f"**{r['cite']}** {r['title']}" for r in results if r["group"] != "web"] + [f"{n} web results (not listed)" for n in [sum(r["group"] == "web" for r in results)] if n] or ["No passages were close enough to your question."]
     return {
         "standalone": question, "answer": "*Preview mode: no language model is connected. The sources found for your question:*\n\n"
         + "\n\n".join(f"- {line}" for line in lines),
         "references": "\n\n".join(dict.fromkeys(r["reference"] for r in results)), "cited_docs": [], "n_sources": len(results),
-        "retrieved_docs": [r["id"] for r in results], "quote_problems": [], "usage": {"input": 0, "output": 0}, "profile": clean_profile(profile),
+        "retrieved_docs": [r["id"] for r in results if r["group"] != "web"], "quote_problems": [], "usage": {"input": 0, "output": 0}, "profile": clean_profile(profile),
         "retrieved": [
             {"group": r["group"], "id": r["id"], "cite": r["cite"], "title": r["title"], "reference": r["reference"], "similarity": r.get("similarity"),
              "license": (r.get("license") or {}).get("name"), "passages": [{"kind": p["kind"], "text": p["text"], "cite": p["cite"]} for p in r["passages"]]}
@@ -190,7 +194,10 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     ip = client_ip(request)
     who = {"country": country_for(ip, dict(request.headers)), "visitor": visitor_id(ip), "conversation": body.conversation}
     question = body.message.strip()
-    sources = {"ijcscl": body.ijcscl_level if body.ijcscl else None, "elibrary": body.elibrary_level if body.elibrary else None}
+    sources = {
+        "ijcscl": body.ijcscl_level if body.ijcscl else None, "elibrary": body.elibrary_level if body.elibrary else None,
+        "web": "on" if body.web else None, "papers": "on" if body.papers else None,
+    }
 
     def refuse(note: str, message: str, **extra) -> Iterator[bytes]:
         log_event(event="blocked", note=note, question=question, **who, **extra)
@@ -215,8 +222,10 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     if len(question) > MAX_QUESTION_CHARS:
         yield from refuse("question too long", f"Please shorten your question to {MAX_QUESTION_CHARS} characters or fewer.")
         return
-    if not (body.ijcscl or body.elibrary):
-        yield from refuse("no source", "Please tick at least one source (ijCSCL articles or Stahl eLibrary).")
+    if body.web and not external.web_available():
+        body.web = False
+    if not (body.ijcscl or body.elibrary or body.web or body.papers):
+        yield from refuse("no source", "Please tick at least one source.")
         return
     blocked = limiter.check(ip)
     if blocked or not global_limit.allow():
@@ -227,11 +236,30 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     start_time = time.time()
     levels = {"book": body.elibrary_level, "article": body.ijcscl_level}
     books, articles = (4 if body.elibrary else 0), (3 if body.ijcscl else 0)
+    notes: list[str] = []
+
+    def outside(standalone: str) -> list[dict]:
+        found: list[dict] = []
+        if body.web:
+            try:
+                found += external.search_web(standalone)
+            except Exception as exc:
+                notes.append("Web search was not used: today's web-search allowance is used up." if "cap" in str(exc) else "Web search was not available for this question.")
+        if body.papers:
+            try:
+                papers, failed = external.search_papers(standalone)
+                found += papers
+                if failed:
+                    notes.append("Some paper sources did not answer: " + ", ".join(failed) + ".")
+            except Exception:
+                notes.append("Paper search was not available for this question.")
+        return found
+
     try:
         if PREVIEW:
-            res = preview_ask(question, body.profile, levels, books, articles)
+            res = preview_ask(question, body.profile, levels, books, articles, outside)
         else:
-            res = ask(question, get_searcher(), books=books, articles=articles, history=conv["history"], profile=body.profile, levels=levels)
+            res = ask(question, get_searcher(), books=books, articles=articles, history=conv["history"], profile=body.profile, levels=levels, outside=outside)
     except Exception as exc:  # Anthropic errors, missing key, index problems
         log_event(event="error", note=f"{type(exc).__name__}: {exc}"[:300], question=question, seconds=round(time.time() - start_time, 1), **who)
         busy = "RateLimit" in type(exc).__name__
@@ -250,12 +278,12 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     )
     log_turn(
         event="answered", policy_version=POLICY_VERSION, sources=sources, profile=res["profile"], question=question, searched_for=searched, answer=res["answer"],
-        retrieved=[{"id": r["id"], "group": r["group"], "similarity": r["similarity"]} for r in res["retrieved"]], cited_docs=res["cited_docs"],
+        retrieved=[{"id": r["id"], "group": r["group"], "similarity": r.get("similarity")} for r in res["retrieved"] if r["group"] != "web"], cited_docs=res["cited_docs"],
         quote_problems=res["quote_problems"], model="preview" if PREVIEW else DEFAULT_MODEL, input_tokens=res["usage"]["input"],
         output_tokens=res["usage"]["output"], est_cost_usd=cost, seconds=seconds, **who,
     )
     yield event(
         "result", answer=res["answer"], references=res["references"], searched_for=searched, retrieved=res["retrieved"], cited_docs=res["cited_docs"],
-        quote_problems=bool(res["quote_problems"]), turn=turn, left=MAX_TURNS - turn, sources=sources, profile_used=bool(res["profile"]),
+        quote_problems=bool(res["quote_problems"]), notes=notes, turn=turn, left=MAX_TURNS - turn, sources=sources, profile_used=bool(res["profile"]),
     )
     yield event("done")

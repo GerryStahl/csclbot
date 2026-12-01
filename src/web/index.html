@@ -202,8 +202,8 @@ const SOURCES = [
   { id: "ijcscl", label: "ijCSCL articles", level: "balanced", help: "The 470 articles, editorials and corrections of the International Journal of Computer-Supported Collaborative Learning (2006-2025). CSCLbot has a short summary of every article, the full text of the open-access ones (Creative Commons) and a page-level keyword index for rare words. Cited with APA references and page numbers. <b>Level:</b> how close a passage must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best few, however distant." },
   { id: "elibrary", label: "Stahl eLibrary", level: "balanced", help: "Gerry Stahl's 22 e-library volumes (337 chapters): the text in short passages with book page numbers, and a summary of each chapter. A chapter is cited by the year the essay was first published, and the reference names its volume. <b>Level:</b> as for the ijCSCL articles." },
   { id: "ai_papers", label: "AI papers", level: "balanced", help: "Coming soon." },
-  { id: "web", label: "Web search", level: "strict", help: "Coming soon." },
-  { id: "papers", label: "Papers search", level: "strict", help: "Coming soon." },
+  { id: "web", label: "Web search", level: "balanced", noLevel: true, help: "Up to five results from the open web (Brave Search): title, link and a short snippet, never the page itself. Reliability varies, so the answer says when a claim rests on a web page. Your question is sent to Brave Search without your name or profile. Results are shown only for this question and are not stored; a daily allowance applies to all visitors together." },
+  { id: "papers", label: "Papers search", level: "balanced", noLevel: true, help: "Scholarly papers on any topic from OpenAlex, ERIC, Crossref and arXiv: authors, year, venue, link and abstract (not the paper). The answer can point you to them and cites them as (Author, year). Your question is sent to those services without your name or profile." },
 ];
 const LEVELS = [["strict", "Strict"], ["balanced", "Balanced"], ["off", "Off"]];
 const EXAMPLES = [
@@ -222,7 +222,7 @@ function buildSources(state) {
     const row = document.createElement("div");
     row.className = "opt" + (on ? "" : " off");
     row.innerHTML = `<label><input type="checkbox" id="src_${s.id}" ${on ? "" : "disabled"}>${esc(s.label)}${on ? "" : ' <i class="soon">soon</i>'}</label>
-      <select id="lvl_${s.id}" title="Level" disabled>${LEVELS.map(([v, t]) => `<option value="${v}"${v === s.level ? " selected" : ""}>${t}</option>`).join("")}</select>
+      <select id="lvl_${s.id}" title="Level" disabled${s.noLevel ? ' style="visibility:hidden"' : ""}>${LEVELS.map(([v, t]) => `<option value="${v}"${v === s.level ? " selected" : ""}>${t}</option>`).join("")}</select>
       <button type="button" class="help" aria-label="About ${esc(s.label)}">?</button><div class="tipbox">${on ? s.help : esc(info.note || s.help)}</div>`;
     box.appendChild(row);
     const checkbox = row.querySelector("input"), level = row.querySelector("select");
@@ -251,7 +251,7 @@ function bubble(role) {
 function section(title, body, open = false) {
   return `<details class="slot"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`;
 }
-const KIND = { article_summary: "summary of the article", chapter_summary: "summary of the chapter", article_pages: "pages where the search words occur", chunk: "passage" };
+const KIND = { article_summary: "summary of the article", chapter_summary: "summary of the chapter", article_pages: "pages where the search words occur", chunk: "passage", web: "web snippet", paper: "abstract or title" };
 function foundHtml(items) {
   if (!items.length) return '<div class="muted">Nothing close enough.</div>';
   return "<ol>" + items.map((r) => `<li><strong>${esc(r.cite)}</strong> ${esc(r.title || "")}`
@@ -261,8 +261,8 @@ function foundHtml(items) {
     + (r.passages || []).map((p) => `<blockquote><small class="kind">${esc(KIND[p.kind] || "passage")}</small><br>${esc(p.text)}</blockquote>`).join("") + "</li>").join("") + "</ol>";
 }
 function optionsLine(sources, usedProfile) {
-  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary" };
-  const on = Object.keys(names).filter((k) => sources[k]).map((k) => `${names[k]} (${sources[k]})`);
+  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", web: "Web search", papers: "Papers search" };
+  const on = Object.keys(names).filter((k) => sources[k]).map((k) => `${names[k]}${["web", "papers"].includes(k) ? "" : ` (${sources[k]})`}`);
   return `<div class="searched">Sources: ${on.join(", ") || "none"}${usedProfile ? " &middot; profile used" : ""}</div>`;
 }
 function resultHtml(e) {
@@ -271,11 +271,13 @@ function resultHtml(e) {
   h += `<div class="response">${markdown(e.answer)}</div>`;
   if (e.quote_problems) h += '<div class="searched">A quotation in this answer could not be verified against the source text. Please check the source before quoting it.</div>';
   if (e.references) h += `<div class="refs">${markdown(e.references)}</div>`;
-  const groups = [["article", "ijCSCL articles"], ["book", "Stahl eLibrary"]];
-  for (const [g, name] of groups) {
+  for (const note of e.notes || []) h += `<div class="searched">${esc(note)}</div>`;
+  const groups = [["article", "ijCSCL articles", "ijcscl"], ["book", "Stahl eLibrary", "elibrary"], ["web", "Web search", "web"], ["paper", "Papers search", "papers"]];
+  for (const [g, name, key] of groups) {
     const items = (e.retrieved || []).filter((r) => r.group === g);
-    if ((e.sources || {})[g === "book" ? "elibrary" : "ijcscl"]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
+    if ((e.sources || {})[key]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
   }
+  if ((e.sources || {}).web) h += '<div class="searched">Web results: <a href="https://brave.com/search/api/" target="_blank" rel="noopener">POWERED BY BRAVE</a></div>';
   return h;
 }
 function setLeft(left) {
@@ -353,7 +355,8 @@ $("p_save").onclick = () => {
 async function send() {
   const text = $("input").value.trim();
   if (!text || busy || questionsLeft <= 0 || !conversation) return;
-  if (!$("src_ijcscl").checked && !$("src_elibrary").checked) { alert("Please tick at least one source (ijCSCL articles or Stahl eLibrary)."); return; }
+  const ticked = ["ijcscl", "elibrary", "web", "papers"].some((id) => $("src_" + id).checked);
+  if (!ticked) { alert("Please tick at least one source."); return; }
   busy = true; $("send").disabled = true; $("input").value = "";
   const ex = $("examples"); if (ex) ex.closest(".msg").remove();
   bubble("user").textContent = text;
@@ -363,7 +366,8 @@ async function send() {
     const response = await api("/api/chat", { method: "POST", body: JSON.stringify({
       message: text, conversation, profile, website: $("website").value,
       ijcscl: $("src_ijcscl").checked, ijcscl_level: $("lvl_ijcscl").value,
-      elibrary: $("src_elibrary").checked, elibrary_level: $("lvl_elibrary").value }) });
+      elibrary: $("src_elibrary").checked, elibrary_level: $("lvl_elibrary").value,
+      web: $("src_web").checked, papers: $("src_papers").checked }) });
     if (!response.ok) { reply.innerHTML = `<span class="error">Could not send the question (${response.status}).</span>`; }
     else {
       const reader = response.body.getReader(), decoder = new TextDecoder();

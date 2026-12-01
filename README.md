@@ -86,7 +86,8 @@ export ANTHROPIC_API_KEY=...        # in your shell profile; never in the repo o
 .venv/bin/python src/build_index.py                  # needs ../elibrary; writes data/index/ (git-ignored)
 .venv/bin/python src/search.py "How is group cognition different from individual cognition?"
 .venv/bin/python src/answer.py "How can teachers be supported in orchestrating CSCL?"
-.venv/bin/python src/app.py                          # http://127.0.0.1:7860
+.venv/bin/python src/app.py                          # http://127.0.0.1:7860 (Gradio, local use)
+CSCLBOT_PREVIEW=1 .venv/bin/uvicorn server:app --app-dir src --port 7861   # the hosted page, without the language model
 ```
 
 Test sets: `src/sample_results.py` (15 questions, retrieval only → `reports/sample_results.md`), `src/sample_answers.py` (8 questions with Claude → `reports/sample_answers.md`) and `src/sample_conversations.py` (scripted follow-up conversations → `reports/sample_conversations.md`; `src/answer.py --chat` starts a conversation in the terminal). Limits and prices can be overridden with `CSCLBOT_*` environment variables (see `src/limits.py`).

@@ -11,7 +11,6 @@ RETENTION_MONTHS are to be deleted or anonymised (see the policy in web/about.ht
 from __future__ import annotations
 
 import json
-import os
 import threading
 from datetime import UTC, datetime, timedelta
 from pathlib import Path

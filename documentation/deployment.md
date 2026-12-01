@@ -9,7 +9,7 @@
 
 ## What will run
 
-One container, built in Azure from the [Dockerfile](../Dockerfile), serving the Gradio page over HTTPS:
+One container, built in Azure from the [Dockerfile](../Dockerfile), serving the CSCLbot page (FastAPI, `src/server.py`; the Gradio app `src/app.py` is for local use only) over HTTPS:
 
 - Python 3.12, CPU-only PyTorch, the `e5-base-v2` embedding model baked into the image (no download at run time).
 - The search index (83 MB: 18,239 items, with the text of Gerry's book chunks and the short article summaries) and `references.json`. No article text, no PDFs.

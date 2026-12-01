@@ -10,4 +10,6 @@ KEY=$(az storage account keys list -g "$RG" -n "$SA" --query "[0].value" -o tsv)
 mkdir -p data/logs
 az storage file download --account-name "$SA" --share-name state --path logs/usage.csv \
   --dest data/logs/usage.csv --account-key "$KEY" >/dev/null
-echo "Saved data/logs/usage.csv; run: .venv/bin/python src/usage_report.py"
+az storage file download --account-name "$SA" --share-name state --path logs/conversations.jsonl \
+  --dest data/logs/conversations.jsonl --account-key "$KEY" >/dev/null 2>&1 || echo "(no conversations.jsonl yet)"
+echo "Saved data/logs/usage.csv (and conversations.jsonl); run: .venv/bin/python src/usage_report.py"

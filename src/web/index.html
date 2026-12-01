@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSCLbot</title>
+<style>
+  :root {
+    --bg: #eaf5e4;          /* page */
+    --panel: #d5ebcc;       /* sidebar */
+    --card: #f6fbf2;        /* message bubbles, inputs */
+    --accent: #2e7d32;      /* buttons, links */
+    --accent-dark: #1f5a23;
+    --text: #1f2d1f;
+    --muted: #55705a;
+    --line: #b9d8ae;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: flex; background: var(--bg); color: var(--text);
+         font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  aside { width: 330px; flex: none; background: var(--panel); border-right: 1px solid var(--line);
+          padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+  aside h1 { margin: 0; font-size: 1.6rem; }
+  .muted { color: var(--muted); font-size: .85rem; }
+  button { font: inherit; cursor: pointer; border: 1px solid var(--accent); border-radius: 8px;
+           background: var(--accent); color: #fff; padding: 7px 12px; }
+  button:hover { background: var(--accent-dark); }
+  button.plain { background: var(--card); color: var(--text); border-color: var(--line); text-align: left;
+                 white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+  button.plain:hover { background: #fff; }
+  button:disabled { opacity: .5; cursor: default; }
+  select, input[type=text], textarea { font: inherit; width: 100%; padding: 7px 9px; color: var(--text);
+           background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+  .row { display: flex; gap: 6px; }
+  .options { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+  .options h2, aside h2 { margin: 0 0 6px; font-size: .95rem; white-space: nowrap; }
+  .options label { display: block; font-weight: 600; }
+  .options .hint { margin: 0 0 8px 26px; font-size: .8rem; line-height: 1.35; }
+  .options select { margin: 2px 0; }
+  .opt { position: relative; display: grid; grid-template-columns: 1fr auto auto; gap: 6px; align-items: center; padding: 2px 0; }
+  .opt label { font-size: .9rem; white-space: nowrap; }
+  .opt select { width: 5.6em; padding: 1px 2px; font-size: .78rem; }
+  .opt select:disabled { opacity: .45; }
+  .help { width: 20px; height: 20px; padding: 0; border-radius: 50%; font-size: .75rem; line-height: 1; background: var(--card); color: var(--accent-dark); border: 1px solid var(--line); cursor: pointer; }
+  .tipbox { display: none; position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin-top: 2px; padding: 8px 10px; background: var(--card); border: 1px solid var(--accent); border-radius: 8px; font-size: .8rem; line-height: 1.4; font-weight: 400; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  .opt.open .tipbox { display: block; }
+  .help:hover { background: var(--accent); color: #fff; }
+  .options input { accent-color: var(--accent); width: 17px; height: 17px; margin-right: 8px; vertical-align: -3px; }
+  main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  header { padding: 12px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between;
+           align-items: baseline; gap: 12px; }
+  header h2 { margin: 0; font-size: 1.15rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #messages { flex: 1; overflow-y: auto; padding: 18px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .msg { max-width: 860px; padding: 10px 14px; border-radius: 12px; background: var(--card);
+         border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .msg.user { align-self: flex-end; background: #c9e6bd; white-space: pre-wrap; }
+  .msg p { margin: .4em 0; } .msg ul, .msg ol { margin: .4em 0; padding-left: 1.4em; }
+  .msg pre { background: #e3f0dc; padding: 8px 10px; border-radius: 8px; overflow-x: auto; }
+  .msg code { background: #e3f0dc; padding: 1px 4px; border-radius: 4px; }
+  .msg pre code { padding: 0; background: none; }
+  details { margin: 4px 0; color: var(--muted); font-size: .9rem; }
+  details details { margin: 2px 0; }
+  .msg blockquote { margin: .3em 0; padding: 2px 10px; border-left: 3px solid var(--line); color: var(--text); font-size: .88rem; }
+  .msg li { margin: .3em 0; }
+  .response { margin: 6px 0; }
+  details summary { cursor: pointer; }
+  .searched { color: var(--muted); font-size: .85rem; font-style: italic; }
+  .error { color: #a12; }
+  a { color: var(--accent-dark); }
+  .composer { padding: 12px 24px 18px; border-top: 1px solid var(--line); display: flex; gap: 10px; align-items: flex-end; }
+  .composer textarea { resize: none; max-height: 200px; }
+  .hidden { display: none; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(20,40,20,.55); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 16px; }
+  .overlay.hidden { display: none; }
+  .dialog { background: var(--bg); border: 1px solid var(--accent); border-radius: 12px; max-width: 760px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px 22px; box-shadow: 0 10px 40px rgba(0,0,0,.3); }
+  .dialog h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .dialog label { display: block; font-weight: 600; margin-top: 10px; font-size: .9rem; }
+  .dialog iframe { width: 100%; height: 52vh; border: 1px solid var(--line); border-radius: 8px; background: #fff; margin: 8px 0; }
+  .buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; flex-wrap: wrap; }
+  button.secondary { background: var(--card); color: var(--text); border-color: var(--line); }
+  button.secondary:hover { background: #fff; }
+  .soon { color: var(--muted); font-size: .72rem; font-style: normal; }
+  .opt.off label { color: var(--muted); }
+  .examples { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+  .examples button { text-align: left; }
+  .refs { font-size: .88rem; color: var(--muted); margin-top: 6px; }
+  .refs p { margin: .25em 0; }
+  .foot { font-size: .75rem; color: var(--muted); padding: 0 24px 10px; }
+  .opt { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .opt label { white-space: normal; line-height: 1.2; }
+  @media (max-width: 800px) {
+    body { flex-direction: column; height: auto; min-height: 100vh; }
+    aside { width: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+    #messages { min-height: 50vh; }
+  }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  small.kind { color: var(--muted); }
+</style>
+</head>
+<body>
+<aside>
+  <div><h1>CSCLbot</h1><div class="muted" id="model"></div></div>
+  <button id="new">New conversation</button>
+
+  <div class="options">
+    <h2>About you</h2>
+    <div class="muted" id="profilesummary" style="margin-bottom:6px">No profile. Answers use a general level.</div>
+    <button id="profilebtn" class="secondary" style="width:100%">Add your profile</button>
+    <div class="muted" style="font-size:.78rem;margin-top:6px">Not saved: enter it again in future conversations.</div>
+  </div>
+
+  <div class="options" id="sources">
+    <h2>Sources for your next question</h2>
+    <div class="muted" style="font-size:.78rem">The level of a source decides how closely a result must match your question.</div>
+  </div>
+
+  <button id="aboutbtn" class="secondary">About, copyright and privacy</button>
+</aside>
+
+<main>
+  <header><h2 id="title">New conversation</h2><span class="muted" id="left"></span></header>
+  <div id="messages"></div>
+  <form class="composer" id="form" autocomplete="off">
+    <textarea id="input" rows="2" maxlength="600" placeholder="Ask about computer-supported collaborative learning (Enter to send, Shift+Enter for a new line)"></textarea>
+    <div class="hp" aria-hidden="true"><label>Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+    <button id="send">Ask</button>
+  </form>
+  <div class="foot" id="foot"></div>
+</main>
+
+<div class="overlay" id="entry">
+  <div class="dialog">
+    <h2>Welcome to CSCLbot</h2>
+    <p>CSCLbot is a <b>research prototype</b>. It searches Gerry Stahl's e-library and the ijCSCL journal and writes answers with an AI model; answers can contain mistakes. It runs on the internet, so it can use and show only text that the copyright and licences allow (see below).</p>
+    <p><b>What is stored:</b> your questions, the answers, the profile you type, the sources you choose, the approximate country and an anonymous visitor id, in a research log kept for up to 24 months. Your question, profile and retrieved passages are sent to the language model provider (Anthropic) and the service is hosted on Microsoft Azure in the United States. Nothing is saved for you: your profile and conversation disappear when you close the page.</p>
+    <p>By pressing <b>I agree and continue</b> you consent to this processing for research, as described in the full information below. You can ask for your data to be deleted at any time.</p>
+    <iframe src="/about" title="Research, copyright and privacy information"></iframe>
+    <div id="turnstile"></div>
+    <div class="error" id="entryerror"></div>
+    <div class="buttons"><button id="agree">I agree and continue</button></div>
+  </div>
+</div>
+
+<div class="overlay hidden" id="about">
+  <div class="dialog"><h2>About CSCLbot</h2><iframe src="/about" title="About" style="height:66vh"></iframe>
+    <div class="buttons"><button class="secondary" id="aboutclose">Close</button></div></div>
+</div>
+
+<div class="overlay hidden" id="profile">
+  <div class="dialog">
+    <h2>About you</h2>
+    <p class="muted">This helps CSCLbot choose the depth, vocabulary and emphasis of its answers. It does not change what is searched. <b>It is not saved</b>: it stays in this page and is lost when you close or reload it, so enter it again in future conversations. It is processed as described in the privacy information. Please do not enter sensitive personal data.</p>
+    <label for="p_name">Name or pseudonym (optional)</label><input type="text" id="p_name" maxlength="60">
+    <label for="p_role">Role</label><input type="text" id="p_role" maxlength="120" placeholder="e.g. doctoral student, teacher, researcher, designer">
+    <label for="p_experience">Experience with CSCL</label>
+    <select id="p_experience"><option value="">(not stated)</option><option>New to CSCL</option><option>Some experience</option><option>Experienced researcher or practitioner</option></select>
+    <label for="p_interests">Interests</label><textarea id="p_interests" rows="2" maxlength="400" placeholder="e.g. group cognition, scripts, learning analytics, teacher orchestration"></textarea>
+    <label for="p_focus">Focus of this conversation</label><textarea id="p_focus" rows="2" maxlength="400" placeholder="e.g. preparing a literature review on AI in collaborative learning"></textarea>
+    <div class="buttons"><button class="secondary" id="p_clear">Clear</button><button class="secondary" id="p_copy">Copy as text</button><button class="secondary" id="p_cancel">Cancel</button><button id="p_save">Use this profile</button></div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+// --- minimal, safe Markdown: everything is escaped first, then a few patterns are turned into tags
+function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+function linkify(escaped) {  // URLs in already-escaped text become links that open in a new tab
+  return escaped.replace(/https?:\/\/[^\s<]*[^\s<.,;)]/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+}
+function inline(t) {
+  return linkify(esc(t).replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>"));
+}
+function markdown(src) {
+  const out = [], lines = src.split("\n");
+  let list = null, code = null;
+  const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const line of lines) {
+    if (line.startsWith("```")) {
+      if (code === null) { close(); code = []; } else { out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`); code = null; }
+      continue;
+    }
+    if (code !== null) { code.push(line); continue; }
+    let m;
+    if ((m = line.match(/^\s*[-*]\s+(.*)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if ((m = line.match(/^#{1,6}\s+(.*)/))) { close(); out.push(`<p><strong>${inline(m[1])}</strong></p>`); }
+    else if (line.trim() === "") close();
+    else { close(); out.push(`<p>${inline(line)}</p>`); }
+  }
+  if (code !== null) out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);
+  close();
+  return out.join("");
+}
+
+
+// --- state
+let token = null, conversation = null, busy = false, questionsLeft = 8, profile = {}, policyVersion = "";
+const SOURCES = [
+  { id: "recall", label: "Past chat sessions", level: "balanced", help: "Not available online: CSCLbot saves nothing between visits." },
+  { id: "ijcscl", label: "ijCSCL articles", level: "balanced", help: "The 470 articles, editorials and corrections of the International Journal of Computer-Supported Collaborative Learning (2006-2025). CSCLbot has a short summary of every article, the full text of the open-access ones (Creative Commons) and a page-level keyword index for rare words. Cited with APA references and page numbers. <b>Level:</b> how close a passage must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best few, however distant." },
+  { id: "elibrary", label: "Stahl eLibrary", level: "balanced", help: "Gerry Stahl's 22 e-library volumes (337 chapters): the text in short passages with book page numbers, and a summary of each chapter. A chapter is cited by the year the essay was first published, and the reference names its volume. <b>Level:</b> as for the ijCSCL articles." },
+  { id: "ai_papers", label: "AI papers", level: "balanced", help: "Coming soon." },
+  { id: "web", label: "Web search", level: "balanced", noLevel: true, help: "Up to five results from the open web (Brave Search): title, link and a short snippet, never the page itself. Reliability varies, so the answer says when a claim rests on a web page. Your question is sent to Brave Search without your name or profile. Results are shown only for this question and are not stored; a daily allowance applies to all visitors together." },
+  { id: "papers", label: "Papers search", level: "balanced", noLevel: true, help: "Scholarly papers on any topic from OpenAlex, ERIC, Crossref and arXiv: authors, year, venue, link and abstract (not the paper). The answer can point you to them and cites them as (Author, year). Your question is sent to those services without your name or profile." },
+];
+const LEVELS = [["strict", "Strict"], ["balanced", "Balanced"], ["off", "Off"]];
+const EXAMPLES = [
+  "How is group cognition different from individual cognition?",
+  "What did the Virtual Math Teams project find about how groups do mathematics together?",
+  "How can teachers be supported in orchestrating computer-supported collaborative learning?",
+  "What are collaboration scripts and how do they support learner regulation?",
+  "Can AI agents or chatbots take part in collaborative learning?",
+];
+
+function buildSources(state) {
+  const box = $("sources");
+  for (const s of SOURCES) {
+    const info = (state.sources || {})[s.id] || {};
+    const on = info.available !== false;
+    const row = document.createElement("div");
+    row.className = "opt" + (on ? "" : " off");
+    row.innerHTML = `<label><input type="checkbox" id="src_${s.id}" ${on ? "" : "disabled"}>${esc(s.label)}${on ? "" : ' <i class="soon">soon</i>'}</label>
+      <select id="lvl_${s.id}" title="Level" disabled${s.noLevel ? ' style="visibility:hidden"' : ""}>${LEVELS.map(([v, t]) => `<option value="${v}"${v === s.level ? " selected" : ""}>${t}</option>`).join("")}</select>
+      <button type="button" class="help" aria-label="About ${esc(s.label)}">?</button><div class="tipbox">${on ? s.help : esc(info.note || s.help)}</div>`;
+    box.appendChild(row);
+    const checkbox = row.querySelector("input"), level = row.querySelector("select");
+    checkbox.addEventListener("change", () => { level.disabled = !checkbox.checked; });
+    row.querySelector(".help").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = row.classList.contains("open");
+      document.querySelectorAll(".opt.open").forEach((r) => r.classList.remove("open"));
+      if (!open) row.classList.add("open");
+    });
+  }
+  const first = $("src_ijcscl"), second = $("src_elibrary");
+  for (const c of [first, second]) { c.checked = true; c.dispatchEvent(new Event("change")); }
+}
+document.addEventListener("click", (e) => { if (!e.target.closest(".tipbox")) document.querySelectorAll(".opt.open").forEach((r) => r.classList.remove("open")); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".opt.open").forEach((r) => r.classList.remove("open")); });
+
+// --- rendering of messages
+function bubble(role) {
+  const div = document.createElement("div");
+  div.className = "msg " + role;
+  $("messages").appendChild(div);
+  $("messages").scrollTop = $("messages").scrollHeight;
+  return div;
+}
+function section(title, body, open = false) {
+  return `<details class="slot"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`;
+}
+const KIND = { article_summary: "summary of the article", chapter_summary: "summary of the chapter", article_pages: "pages where the search words occur", chunk: "passage", web: "web snippet", paper: "abstract or title" };
+function foundHtml(items) {
+  if (!items.length) return '<div class="muted">Nothing close enough.</div>';
+  return "<ol>" + items.map((r) => `<li><strong>${esc(r.cite)}</strong> ${esc(r.title || "")}`
+    + (r.similarity != null ? ` <span class="muted">(similarity ${r.similarity})</span>` : "")
+    + (r.license ? ` <span class="muted">(open access, ${esc(r.license)})</span>` : "")
+    + `<br><span class="muted">${linkify(esc(r.reference || ""))}</span>`
+    + (r.passages || []).map((p) => `<blockquote><small class="kind">${esc(KIND[p.kind] || "passage")}</small><br>${esc(p.text)}</blockquote>`).join("") + "</li>").join("") + "</ol>";
+}
+function optionsLine(sources, usedProfile) {
+  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", web: "Web search", papers: "Papers search" };
+  const on = Object.keys(names).filter((k) => sources[k]).map((k) => `${names[k]}${["web", "papers"].includes(k) ? "" : ` (${sources[k]})`}`);
+  return `<div class="searched">Sources: ${on.join(", ") || "none"}${usedProfile ? " &middot; profile used" : ""}</div>`;
+}
+function resultHtml(e) {
+  let h = optionsLine(e.sources || {}, e.profile_used);
+  if (e.searched_for) h += `<div class="searched">Searched for: ${esc(e.searched_for)}</div>`;
+  h += `<div class="response">${markdown(e.answer)}</div>`;
+  if (e.quote_problems) h += '<div class="searched">A quotation in this answer could not be verified against the source text. Please check the source before quoting it.</div>';
+  if (e.references) h += `<div class="refs">${markdown(e.references)}</div>`;
+  for (const note of e.notes || []) h += `<div class="searched">${esc(note)}</div>`;
+  const groups = [["article", "ijCSCL articles", "ijcscl"], ["book", "Stahl eLibrary", "elibrary"], ["web", "Web search", "web"], ["paper", "Papers search", "papers"]];
+  for (const [g, name, key] of groups) {
+    const items = (e.retrieved || []).filter((r) => r.group === g);
+    if ((e.sources || {})[key]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
+  }
+  if ((e.sources || {}).web) h += '<div class="searched">Web results: <a href="https://brave.com/search/api/" target="_blank" rel="noopener">POWERED BY BRAVE</a></div>';
+  return h;
+}
+function setLeft(left) {
+  questionsLeft = left;
+  $("left").textContent = left > 0 ? `${left} question${left === 1 ? "" : "s"} left in this conversation` : "This conversation is full. Start a new one.";
+  $("send").disabled = busy || left <= 0;
+}
+function showExamples() {
+  const box = bubble("assistant");
+  box.innerHTML = '<div class="muted">Ask a question about computer-supported collaborative learning, or try one of these:</div><div class="examples" id="examples"></div>';
+  for (const q of EXAMPLES) {
+    const b = document.createElement("button"); b.className = "secondary"; b.textContent = q;
+    b.onclick = () => { $("input").value = q; $("input").focus(); };
+    box.querySelector("#examples").appendChild(b);
+  }
+}
+
+// --- the entry gate, conversations and questions
+async function api(path, options = {}) {
+  const headers = { "Content-Type": "application/json", ...(token ? { "X-Session-Token": token } : {}) };
+  return fetch(path, { ...options, headers });
+}
+async function newConversation() {
+  const r = await (await api("/api/conversation", { method: "POST" })).json();
+  if (!r.ok) { sessionStorage.removeItem("csclbot_token"); location.reload(); return; }
+  conversation = r.conversation;
+  $("messages").innerHTML = ""; $("title").textContent = "New conversation";
+  $("foot").textContent = `Conversation id: ${conversation} (quote it if you ask for your data to be removed). Answers are written by an AI model (${modelName}) from the retrieved sources and can contain mistakes. Check the cited sources before relying on them.`;
+  setLeft(maxTurns); showExamples();
+}
+let modelName = "", maxTurns = 8, turnstileToken = "";
+async function boot() {
+  const s = await (await fetch("/api/state")).json();
+  $("model").textContent = "Research prototype";
+  modelName = s.model; maxTurns = s.limits.max_turns; policyVersion = s.policy_version;
+  buildSources(s);
+  token = sessionStorage.getItem("csclbot_token");
+  if (token) { $("entry").classList.add("hidden"); await newConversation(); return; }
+  if (s.gate.type === "turnstile") {
+    $("agree").disabled = true;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; script.async = true;
+    script.onload = () => window.turnstile.render("#turnstile", { sitekey: s.gate.site_key, callback: (t) => { turnstileToken = t; $("agree").disabled = false; } });
+    document.head.appendChild(script);
+  }
+}
+$("agree").onclick = async () => {
+  $("agree").disabled = true;
+  const r = await (await fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ agree: true, turnstile: turnstileToken }) })).json();
+  if (!r.ok) { $("entryerror").textContent = r.message; $("agree").disabled = false; return; }
+  token = r.token; sessionStorage.setItem("csclbot_token", token);
+  $("entry").classList.add("hidden"); await newConversation();
+};
+$("new").onclick = () => { if (token) newConversation(); };
+$("aboutbtn").onclick = () => $("about").classList.remove("hidden");
+$("aboutclose").onclick = () => $("about").classList.add("hidden");
+
+// --- profile (kept only in this page)
+const PF = { name: "p_name", role: "p_role", experience: "p_experience", interests: "p_interests", focus: "p_focus" };
+function profileText() { return Object.entries(profile).map(([k, v]) => `${k}: ${v}`).join("\n"); }
+function showProfileSummary() {
+  const parts = [profile.role, profile.experience, profile.focus && "focus: " + profile.focus].filter(Boolean);
+  $("profilesummary").textContent = parts.length || profile.name || profile.interests ? [profile.name, ...parts].filter(Boolean).join(" · ") : "No profile. Answers use a general level.";
+  $("profilebtn").textContent = Object.keys(profile).length ? "Edit your profile" : "Add your profile";
+}
+$("profilebtn").onclick = () => { for (const [k, id] of Object.entries(PF)) $(id).value = profile[k] || ""; $("profile").classList.remove("hidden"); };
+$("p_cancel").onclick = () => $("profile").classList.add("hidden");
+$("p_clear").onclick = () => { profile = {}; for (const id of Object.values(PF)) $(id).value = ""; showProfileSummary(); };
+$("p_copy").onclick = () => navigator.clipboard && navigator.clipboard.writeText(Object.entries(PF).map(([k, id]) => `${k}: ${$(id).value.trim()}`).filter((l) => !l.endsWith(": ")).join("\n"));
+$("p_save").onclick = () => {
+  profile = {}; for (const [k, id] of Object.entries(PF)) if ($(id).value.trim()) profile[k] = $(id).value.trim();
+  showProfileSummary(); $("profile").classList.add("hidden");
+};
+
+async function send() {
+  const text = $("input").value.trim();
+  if (!text || busy || questionsLeft <= 0 || !conversation) return;
+  const ticked = ["ijcscl", "elibrary", "web", "papers"].some((id) => $("src_" + id).checked);
+  if (!ticked) { alert("Please tick at least one source."); return; }
+  busy = true; $("send").disabled = true; $("input").value = "";
+  const ex = $("examples"); if (ex) ex.closest(".msg").remove();
+  bubble("user").textContent = text;
+  const reply = bubble("assistant");
+  reply.innerHTML = '<span class="muted">Searching...</span>';
+  try {
+    const response = await api("/api/chat", { method: "POST", body: JSON.stringify({
+      message: text, conversation, profile, website: $("website").value,
+      ijcscl: $("src_ijcscl").checked, ijcscl_level: $("lvl_ijcscl").value,
+      elibrary: $("src_elibrary").checked, elibrary_level: $("lvl_elibrary").value,
+      web: $("src_web").checked, papers: $("src_papers").checked }) });
+    if (!response.ok) { reply.innerHTML = `<span class="error">Could not send the question (${response.status}).</span>`; }
+    else {
+      const reader = response.body.getReader(), decoder = new TextDecoder();
+      let buffer = "";
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n"); buffer = lines.pop();
+        for (const line of lines.filter(Boolean)) {
+          const e = JSON.parse(line);
+          if (e.type === "status") reply.innerHTML = `<span class="muted">${esc(e.text)}</span>`;
+          else if (e.type === "error") reply.innerHTML = `<span class="error">${esc(e.message)}</span>`;
+          else if (e.type === "result") {
+            reply.innerHTML = resultHtml(e); setLeft(e.left);
+            if ($("title").textContent === "New conversation") $("title").textContent = text.slice(0, 60);
+          }
+          $("messages").scrollTop = $("messages").scrollHeight;
+        }
+      }
+    }
+  } catch (error) { reply.innerHTML = `<span class="error">Could not reach the server: ${esc(String(error))}</span>`; }
+  busy = false; setLeft(questionsLeft);
+}
+$("form").onsubmit = (e) => { e.preventDefault(); send(); };
+$("input").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } };
+boot();
+
+</script>
+</body>
+</html>

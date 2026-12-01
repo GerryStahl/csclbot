@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About CSCLbot: research, copyright and privacy</title>
+<style>
+  body { margin: 0; padding: 18px 22px 40px; background: #f6fbf2; color: #1f2d1f; max-width: 820px;
+         font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; } h2 { font-size: 1.05rem; margin: 22px 0 4px; color: #1f5a23; }
+  .version { color: #55705a; font-size: .85rem; margin-bottom: 10px; }
+  ul { padding-left: 1.3em; } li { margin: .25em 0; }
+  a { color: #1f5a23; } table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  td, th { border: 1px solid #b9d8ae; padding: 5px 8px; text-align: left; vertical-align: top; } th { background: #e3f0dc; }
+</style>
+</head>
+<body>
+<h1>About CSCLbot: research, copyright and privacy</h1>
+<div class="version">Version 2026-12-01 &middot; a research prototype, subject to change</div>
+
+<h2>1. What CSCLbot is</h2>
+<p>CSCLbot is an experimental research assistant for the field of computer-supported collaborative learning (CSCL). It
+searches Gerry Stahl's e-library and the <em>International Journal of Computer-Supported Collaborative Learning</em>
+(ijCSCL) and uses an AI language model to write a short answer with APA citations and page numbers. It is a research
+prototype built to study how researchers use this kind of support for knowledge building. It is for non-commercial
+research and teaching use. Answers are written by an AI model from the retrieved sources and can contain mistakes: check the
+cited sources before you rely on or quote them.</p>
+
+<h2>2. Copyright and hosting policy</h2>
+<p>CSCLbot runs on the internet (Microsoft Azure), so it follows stricter rules than a program on a private computer.
+Only the following is stored in the application, sent to the language model or shown to you:</p>
+<table>
+<tr><th>Kind of text</th><th>What CSCLbot holds, uses and shows</th></tr>
+<tr><td>Gerry Stahl's own books and chapters (the e-library)</td><td>Full text, in short passages with page numbers. Gerry Stahl holds the copyright.</td></tr>
+<tr><td>ijCSCL articles with an open Creative Commons licence (CC BY 4.0, CC BY-NC 2.0)</td><td>Full-text passages with exact pages; the licence is shown with the reference. About a fifth of the articles.</td></tr>
+<tr><td>All other ijCSCL articles (Springer)</td><td>Only citation data, a short summary written once for the search, and an index of which words occur on which pages (no text). Answers about them are paraphrased from the summaries.</td></tr>
+<tr><td>Other works that may be added later (AI papers, web pages)</td><td>Full text only where the licence allows it; otherwise summaries, a keyword index, the reference and a link, so that you can obtain the work yourself.</td></tr>
+</table>
+<ul>
+<li>Quotations from sources are limited to 25 consecutive words and are checked against the source passage.</li>
+<li>No copyrighted text of other works is stored, shown or sent to the language model. Web and paper searches, when
+offered, return only links, titles, snippets and abstracts that the search services allow to be reused.</li>
+<li><strong>Web search results</strong> (when offered) come from the Brave Search API. They are shown only for the current question: CSCLbot does not store them
+(its research log records only that a web search was made), and by using web search you agree not to store, copy, redistribute or sell the results or use them to train or
+improve AI models, as Brave's terms of use require.</li>
+<li>If you are a rights holder and want something removed, write to the contact address below.</li>
+</ul>
+
+<h2>3. Privacy: what is processed, and why</h2>
+<p><strong>Controller:</strong> Gerry Stahl, <a href="mailto:gerry@gerrystahl.net">gerry@gerrystahl.net</a>.
+<strong>Purposes:</strong> (a) to answer your questions; (b) research on how people use AI-supported literature search, including
+improving CSCLbot and publishing results in aggregate or as anonymised examples; (c) security: preventing abuse and controlling costs.</p>
+<table>
+<tr><th>Data</th><th>Details</th></tr>
+<tr><td>What you type</td><td>Your questions, the profile and conversation focus you choose to enter, and the sources and levels you select. Please do not enter sensitive personal data (health, beliefs, and so on) or the data of other people.</td></tr>
+<tr><td>What CSCLbot produces</td><td>The search that was run, the sources found and cited, the answer, tokens used, response time.</td></tr>
+<tr><td>Technical data</td><td>Time of the question, approximate country, and a pseudonymous visitor id: a salted hash of your network address. The address itself is not stored by CSCLbot. A random conversation id (shown at the bottom of the page) groups the questions of one conversation.</td></tr>
+<tr><td>Not collected</td><td>Your name or e-mail address (unless you type them), cookies, advertising or tracking identifiers. The page keeps a short-lived session token in your browser only while the tab is open.</td></tr>
+</table>
+<ul>
+<li><strong>Your profile and conversation are not saved for you.</strong> They exist in the open page and are lost when you close or
+reload it; enter them again in future conversations. CSCLbot keeps no personal accounts or histories that you can come back to.
+For research, the operator keeps a log of the data above (see Retention).</li>
+<li><strong>Legal basis:</strong> your consent (Article 6(1)(a) GDPR), given by pressing "I agree and continue" before using CSCLbot, for
+purposes (a) and (b); and the operator's legitimate interest in security and cost control (Article 6(1)(f)) for the technical data in purpose (c).
+You can withdraw consent at any time by closing CSCLbot and asking for your data to be deleted; this does not affect earlier processing.</li>
+<li><strong>Who receives data (processors):</strong> Microsoft Azure (hosting; region East US); Anthropic (the language model: your question, your profile text and
+the retrieved source passages are sent to it to write the answer; see Anthropic's API terms for how it handles such data); and, if the bot check is on, Cloudflare (Turnstile,
+which looks at your browser and network address to tell people from programs). These services run in the United States, outside the EU/EEA; their own terms describe the
+transfer safeguards they use.</li>
+<li><strong>Search services you switch on:</strong> if you tick Web search, your question (not your name or profile) is sent to Brave Search; if you tick Papers search, it is sent to
+OpenAlex, ERIC (US Department of Education), Crossref and arXiv. Their own privacy terms apply to what they receive. Your profile is never sent to them.</li>
+<li><strong>Retention:</strong> the research log is kept for up to 24 months and then deleted or anonymised. Security counters are kept for the current day.</li>
+<li><strong>Your rights:</strong> to access, correct or delete the data about you, to restrict or object to processing, to data portability, and to complain to your
+supervisory authority. To use them, write to the contact address with the conversation id from the bottom of the page; because CSCLbot does not know who you are, the id is how your entries are found.</li>
+<li>CSCLbot makes no automated decisions about you. It is meant for adults.</li>
+</ul>
+
+<h2>4. Limits and bot protection</h2>
+<p>To keep the service available and its costs bounded, CSCLbot limits each visitor to 8 questions an hour and 30 a day, questions to 600 characters and conversations to 8 questions,
+limits the total number of questions per minute and the day's spending, and asks visitors to confirm that they agree before the first question (with an automatic check that you
+are a person). Automated use is not allowed.</p>
+
+<h2>5. Contact</h2>
+<p>Questions, requests about your data and copyright concerns: <a href="mailto:gerry@gerrystahl.net">gerry@gerrystahl.net</a>. More CSCL resources:
+<a href="https://gerrystahl.net" target="_blank" rel="noopener">gerrystahl.net</a>.</p>
+</body>
+</html>

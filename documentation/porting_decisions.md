@@ -1,0 +1,63 @@
+# CSCLbot with the MYbot interface: decisions to review
+
+Status (1 Dec 2026): built on the branch `mybot-ui`, **not deployed**. The live site still runs the Gradio version (image `csclbot:20261130-1425`).
+To look at it: `CSCLBOT_PREVIEW=1 CSCLBOT_LOG_DIR=/tmp/csclbot-logs .venv/bin/uvicorn server:app --app-dir src --port 7861` (preview mode lists the
+retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREVIEW` and set `ANTHROPIC_API_KEY`.
+
+## What exists now
+
+| Piece | File |
+|---|---|
+| Server (FastAPI): `/api/state`, `/api/start` (entry gate), `/api/conversation`, `/api/chat` | `src/server.py` |
+| The page (MYbot layout, six sources with levels, profile dialog, entry dialog, policy pop-up) | `src/web/index.html`, `src/web/about.html` |
+| Bot protection and session tokens | `src/gate.py` |
+| Research log (JSON Lines, one entry per question; `prune()` for retention and deletion on request) | `src/research_log.py` |
+| Search with similarity levels and per-source switches; answers with a profile | `src/search.py`, `src/answer.py` |
+| Tests (7) | `tests/test_server.py` |
+
+## Decisions (change any of them)
+
+1. **Entry gate instead of "use signifies consent".** Under the GDPR, consent has to be a clear affirmative act; merely using a site does not count, and
+   consent by continued use is the kind regulators reject. The gate is a single dialog with the short information, the full policy and one button,
+   **"I agree and continue"** (not pre-ticked, nothing optional to tick). It also serves as the first bot check. Legal bases stated: consent
+   (Art. 6(1)(a)) for answering and research, legitimate interest (Art. 6(1)(f)) for security and cost control. *Have your institution check the text.*
+2. **Policy pop-up** (`about.html`, also shown inside the entry dialog and under "About, copyright and privacy"): what CSCLbot is, a copyright and hosting
+   policy (table by kind of text), what is processed, controller and contact, processors (Azure East US, Anthropic, Cloudflare Turnstile), US transfer,
+   retention (24 months), rights, how to ask for removal (by the conversation id shown at the bottom of the page), limits and bot protection.
+   *Check:* the contact address (gerry@gerrystahl.net), the 24 months, and the wording about transfers.
+3. **Profile: not saved anywhere**, not even in the browser. It lives in the open page, is sent with each question, is cleaned (known fields only, plain text,
+   length-limited) and given to Claude as information about the person asking, never as an instruction. It is **part of the research log** (pseudonymous)
+   because the visitor has agreed at the gate. Fields: name or pseudonym (optional), role, experience with CSCL, interests, focus of this conversation.
+   Today it only shapes the answers; it does not change what is searched.
+4. **Research log:** `conversations.jsonl` beside `usage.csv`: time, conversation, turn, country, visitor hash, the sources and levels, profile, question, the
+   search run, retrieved documents with similarity, cited documents, answer, quote check, model, tokens, cost, seconds. No IP address, no cookies.
+   `python src/research_log.py [conversation-id]` deletes entries older than 24 months and, if an id is given, that conversation.
+5. **Bots:** (a) the agree click; (b) Cloudflare Turnstile in the same dialog when `CSCLBOT_TURNSTILE_SITE_KEY` and `CSCLBOT_TURNSTILE_SECRET` are set (free,
+   usually invisible; create the widget in the Cloudflare dashboard for csclbot.gerrystahl.net); (c) a signed session token tied to the visitor's address,
+   valid 6 hours, required for every question; (d) a hidden honeypot field; (e) questions arriving within 2 seconds of the token are refused;
+   (f) a global limit of 20 questions per minute on top of the existing 8 per hour and 30 per day per visitor and the $5 daily spend cap.
+   Recommended in addition: a monthly spend limit at Anthropic, and Cloudflare's free proxy in front of the domain (also gives the visitor's country).
+6. **Sources in this release:** ijCSCL articles and Stahl eLibrary, each with a level (similarity cut-offs as in MYbot: Strict 0.86, Balanced 0.82, Off none).
+   The other four rows are shown but disabled ("soon"), so you can see the final layout. Past chat sessions will stay unavailable online (nothing is saved).
+7. **Web search (built, off until the key is added): Brave Search API** (MYbot's SearXNG scrapes Bing/Google, which a public service must not do). The "100 queries a day, no
+   API key" offer is Brave's **MCP server**, not the Search API for a public web application. The Search API costs $5 per 1,000 requests, is prepaid, needs a credit card and gives
+   $5 of free credit a month. `src/external.py` calls it only when `BRAVE_API_KEY` is set (`deploy/set_brave.sh` stores the key as an Azure secret), takes at most 5 results,
+   and stops at **30 searches a day for all visitors together** (`BRAVE_DAILY_CAP`, counted in `web_budget.json`). Brave's terms: **results are not stored** (the research log
+   records only that web search was on; web ids and URLs are filtered out of every log), end users accept the same restrictions (policy text), and "POWERED BY BRAVE" is shown
+   with web results. Web and paper results have no Strict/Balanced/Off level and no Haiku relevance scoring (that was MYbot's extra step): Claude is told they are snippets, may not
+   quote them, and must say when a claim rests on a web page.
+8. **Papers search (built, live):** OpenAlex, ERIC, Crossref and the arXiv API, called in parallel, de-duplicated, at most 8 records (title, authors, year, venue, link, abstract).
+   JSTOR and Semantic Scholar are dropped (they only worked through scraped search). A source that fails is skipped and the page says so. Records are cited like other sources,
+   as (Author, year), and may not be quoted.
+9. **AI papers (next):** `public` column in `~/AI/elibrary/references/documents.csv`: `full` (CC BY, CC BY-SA, CC0: 13 papers), `summary` (45: section summaries made tonight
+   with qwen2.5:14b, keyword index, reference and link) and `none` (**Heimann's *Sutskever's List*: excluded from CSCLbot completely**). The build already writes CSCLbot's
+   `references.json` without `none` documents (865 of 866 documents; verified).
+10. **Model:** still Claude Haiku 4.5 for answers; one more Haiku call for the 0-3 scoring when web or papers search are ticked.
+11. **Deployment:** the Dockerfile on this branch starts the new server and copies `src/web/`; `requirements-app.txt` adds FastAPI, uvicorn and httpx. Deploy first
+    to a separate staging container app (scale to zero), check it with the key, then update `csclbot`. Rollback: one `az containerapp update --image` to the 20261130-1425 image.
+
+## Still open for you
+
+The Brave API key (web search stays off without it); the wording of the gate and the policy (not legal advice: have your institution check it); AI papers (needs the section summaries).
+
+**Live since 1 Dec 2026:** the new interface runs at csclbot.gerrystahl.net with Turnstile and Papers search (image 20261201-live2). Rollback: `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:20261130-1425`.

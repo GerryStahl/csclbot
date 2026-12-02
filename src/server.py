@@ -31,7 +31,7 @@ from pydantic import BaseModel
 
 import external
 import gate
-from answer import DEFAULT_MODEL, ask, build_sources, LEVELS
+from answer import DEFAULT_MODEL, ask, build_sources, floors
 from limits import Limiter, cost_usd
 from research_log import log_turn
 from usage_log import country_for, log_event, visitor_id
@@ -82,9 +82,11 @@ class Chat(BaseModel):
     conversation: str
     ijcscl: bool = False
     elibrary: bool = False
+    ai_papers: bool = False
     web: bool = False
     papers: bool = False
     ijcscl_level: Level = "balanced"
+    ai_papers_level: Level = "balanced"
     elibrary_level: Level = "balanced"
     profile: dict[str, str] = {}
     website: str = ""  # honeypot: people never see this field
@@ -123,7 +125,7 @@ def state() -> dict:
             "recall": {"available": False, "note": "Not available online: nothing is saved between visits."},
             "ijcscl": {"available": True},
             "elibrary": {"available": True},
-            "ai_papers": {"available": False, "note": "Coming soon."},
+            "ai_papers": {"available": True},
             "web": {"available": external.web_available(), "note": "" if external.web_available() else "Coming soon."},
             "papers": {"available": True},
         },
@@ -164,11 +166,11 @@ def conversation(request: Request) -> dict:
     return {"ok": True, "conversation": new_conversation(visitor)}
 
 
-def preview_ask(question: str, profile: dict, levels: dict, books: int, articles: int, outside=None) -> dict:
+def preview_ask(question: str, profile: dict, levels: dict, books: int, articles: int, ai: int = 0, outside=None) -> dict:
     """Stand-in for ask() without a language model: the retrieved passages are the answer."""
     from answer import clean_profile
 
-    results = get_searcher().search(question, books=books, articles=articles, per_doc=2, min_similarity={g: LEVELS[v] for g, v in levels.items()})
+    results = get_searcher().search(question, books=books, articles=articles, ai=ai, per_doc=2, min_similarity=floors(levels))
     results = results + (outside(question) if outside else [])
     build_sources(results)
     lines = [f"**{r['cite']}** {r['title']}" for r in results if r["group"] != "web"] + [f"{n} web results (not listed)" for n in [sum(r["group"] == "web" for r in results)] if n] or ["No passages were close enough to your question."]
@@ -196,6 +198,7 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     question = body.message.strip()
     sources = {
         "ijcscl": body.ijcscl_level if body.ijcscl else None, "elibrary": body.elibrary_level if body.elibrary else None,
+        "ai_papers": body.ai_papers_level if body.ai_papers else None,
         "web": "on" if body.web else None, "papers": "on" if body.papers else None,
     }
 
@@ -224,7 +227,7 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
         return
     if body.web and not external.web_available():
         body.web = False
-    if not (body.ijcscl or body.elibrary or body.web or body.papers):
+    if not (body.ijcscl or body.elibrary or body.ai_papers or body.web or body.papers):
         yield from refuse("no source", "Please tick at least one source.")
         return
     blocked = limiter.check(ip)
@@ -234,8 +237,8 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
 
     yield event("status", text="Searching…")
     start_time = time.time()
-    levels = {"book": body.elibrary_level, "article": body.ijcscl_level}
-    books, articles = (4 if body.elibrary else 0), (3 if body.ijcscl else 0)
+    levels = {"book": body.elibrary_level, "article": body.ijcscl_level, "ai": body.ai_papers_level}
+    books, articles, ai = (4 if body.elibrary else 0), (3 if body.ijcscl else 0), (3 if body.ai_papers else 0)
     notes: list[str] = []
 
     def outside(standalone: str) -> list[dict]:
@@ -257,9 +260,9 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
 
     try:
         if PREVIEW:
-            res = preview_ask(question, body.profile, levels, books, articles, outside)
+            res = preview_ask(question, body.profile, levels, books, articles, ai, outside)
         else:
-            res = ask(question, get_searcher(), books=books, articles=articles, history=conv["history"], profile=body.profile, levels=levels, outside=outside)
+            res = ask(question, get_searcher(), books=books, articles=articles, ai=ai, history=conv["history"], profile=body.profile, levels=levels, outside=outside)
     except Exception as exc:  # Anthropic errors, missing key, index problems
         log_event(event="error", note=f"{type(exc).__name__}: {exc}"[:300], question=question, seconds=round(time.time() - start_time, 1), **who)
         busy = "RateLimit" in type(exc).__name__

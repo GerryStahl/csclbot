@@ -1,7 +1,7 @@
 # CSCLbot with the MYbot interface: decisions to review
 
 Status (1 Dec 2026, end of day): **live** at https://csclbot.gerrystahl.net (image `csclbot:20261201-live5`; branch `mybot-ui` merged into `main`). Turnstile, Papers
-search and Web search are on; AI papers and Past chat sessions are not online. Rollback image: `csclbot:20261130-1425` (the Gradio version). The staging app was deleted.
+search, Web search and AI papers are on; Past chat sessions are not online. Rollback image: `csclbot:20261130-1425` (the Gradio version). The staging app was deleted.
 To look at it locally: `CSCLBOT_PREVIEW=1 CSCLBOT_LOG_DIR=/tmp/csclbot-logs .venv/bin/uvicorn server:app --app-dir src --port 7861` (preview mode lists the
 retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREVIEW` and set `ANTHROPIC_API_KEY`.
 
@@ -50,7 +50,7 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
 8. **Papers search (built, live):** OpenAlex, ERIC, Crossref and the arXiv API, called in parallel, de-duplicated, at most 8 records (title, authors, year, venue, link, abstract).
    JSTOR and Semantic Scholar are dropped (they only worked through scraped search). A source that fails is skipped and the page says so. Records are cited like other sources,
    as (Author, year), and may not be quoted.
-9. **AI papers (next):** `public` column in `~/AI/elibrary/references/documents.csv`: `full` (CC BY, CC BY-SA, CC0: 13 papers), `summary` (45: section summaries made tonight
+9. **AI papers (built 2 Dec 2026, live):** `public` column in `~/AI/elibrary/references/documents.csv`: `full` (CC BY, CC BY-SA, CC0: 13 papers), `summary` (45: section summaries made tonight
    with qwen2.5:14b, keyword index, reference and link) and `none` (**Heimann's *Sutskever's List*: excluded from CSCLbot completely**). The build already writes CSCLbot's
    `references.json` without `none` documents (865 of 866 documents; verified).
 10. **Model:** still Claude Haiku 4.5 for answers; one more Haiku call for the 0-3 scoring when web or papers search are ticked.
@@ -59,7 +59,7 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
 
 ## Still open
 
-- **AI papers online:** after the overnight run, review `~/AI/mybot/data/papers/summaries.jsonl`, build the CSCLbot passages and keyword index for the 58 public documents (full text for the 13 Creative Commons papers, section summaries for the other 45, never Heimann's book), enable the row and update the policy table and the count in About section 2.
+- **AI papers (done 2 Dec 2026):** `src/build_ai_index.py` added 1,682 full-text passages (13 papers), 1,379 section summaries and 1,400 keyword pages (45 papers); the row is on, the About page lists 58 documents. Known weak spots: some section summaries describe a reference list (the section split follows the PDF), and a few papers still have `Unknown` authors in `documents.csv` (your review notes there). To refresh after changing papers or summaries: rebuild in MYbot, run `build_ai_index.py`, rebuild the image.
 - **Policy wording:** not legal advice; have your institution check it. Change `POLICY_VERSION` when the text changes materially.
 - **Anthropic:** set a monthly spend limit in the console (the app's $5 daily cap is the first line of defence).
 - **Optional:** Cloudflare proxy in front of the domain (gives the visitor's country); `minReplicas: 1` to remove the 1-2 minute cold start; cleaner titles for web references; collaboration features (a later version).

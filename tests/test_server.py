@@ -25,8 +25,8 @@ class FakeSearcher:
     def __init__(self):
         self.calls = []
 
-    def search(self, query, books=5, articles=4, per_doc=2, min_similarity=None):
-        self.calls.append((query, books, articles, min_similarity))
+    def search(self, query, books=5, articles=4, per_doc=2, min_similarity=None, ai=0):
+        self.calls.append((query, books, articles, min_similarity, ai))
         result = {
             "id": "elibrary:1.1", "group": "book", "cite": "(Stahl, 1975, p. 19)", "title": "The Alternative", "reference": "Stahl, G. (1975). The Alternative.",
             "similarity": 0.9, "license": None, "passages": [{"kind": "chunk", "text": "text of the book", "cite": "(Stahl, 1975, p. 19)"}],
@@ -91,10 +91,10 @@ def test_a_question_is_answered_logged_and_uses_the_chosen_sources(client):
     result = events[-2]
     assert result["type"] == "result" and result["left"] == server.MAX_TURNS - 1 and result["profile_used"]
     assert result["retrieved"][0]["cite"] == "(Stahl, 1975, p. 19)"
-    query, books, articles, floors = client.fake.calls[-1]
-    assert (books, articles) == (4, 0) and floors == {"book": answer.LEVELS["strict"], "article": answer.LEVELS["balanced"]}
+    query, books, articles, floors, ai = client.fake.calls[-1]
+    assert (books, articles, ai) == (4, 0, 0) and floors == {"book": answer.LEVELS["strict"], "article": answer.LEVELS["balanced"], "ai": answer.AI_LEVELS["balanced"]}
     row = json.loads(research_log.LOG_FILE.read_text(encoding="utf-8").splitlines()[-1])
-    assert row["conversation"] == conversation and row["sources"] == {"ijcscl": None, "elibrary": "strict", "web": None, "papers": None}
+    assert row["conversation"] == conversation and row["sources"] == {"ijcscl": None, "elibrary": "strict", "ai_papers": None, "web": None, "papers": None}
     assert row["profile"] == {"role": "teacher", "interests": "scripts b and /b scaffolding"}
     assert "country" in row and "visitor" in row and "ip" not in row
 
@@ -162,3 +162,14 @@ def test_web_is_offered_only_with_a_key_and_paper_results_reach_the_answer(clien
     assert {r["group"] for r in result["retrieved"]} == {"paper", "web"} and result["notes"] == ["Some paper sources did not answer: arXiv."]
     logged = [json.loads(x) for x in (research_log.LOG_FILE).read_text().splitlines()][-1]
     assert logged["sources"]["web"] == "on" and all(r["group"] != "web" for r in logged["retrieved"]) and "x.org" not in json.dumps(logged)
+
+
+def test_ai_papers_are_searched_with_their_own_level_and_section_summaries_are_not_quotable(client):
+    token, conversation = enter(client)
+    ask(client, token, conversation, elibrary=False, ai_papers=True, ai_papers_level="strict")
+    query, books, articles, floors, ai = client.fake.calls[-1]
+    assert (books, articles, ai) == (0, 0, 3) and floors["ai"] == answer.AI_LEVELS["strict"] == 0.85
+    doc = {"id": "ai:x", "group": "ai", "type": "preprint", "cite": "(Lee, 2024, pp. 3–4)", "cite_short": "Lee, 2024", "title": "t", "passages": [{"kind": "section_summary", "text": "this section shows several interesting findings", "cite": "(Lee, 2024, pp. 3–4)", "pages": "3–4"}]}
+    sources = answer.build_sources([doc])
+    assert "section summary (do not quote)" in answer.format_sources(sources)
+    assert answer.check_quotes('It says "this section shows several interesting findings".', sources) == ['quotes an article summary: "this section shows several interesting findings"']

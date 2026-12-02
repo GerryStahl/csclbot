@@ -201,7 +201,7 @@ const SOURCES = [
   { id: "recall", label: "Past chat sessions", level: "balanced", help: "Not available online: CSCLbot saves nothing between visits." },
   { id: "ijcscl", label: "ijCSCL articles", level: "balanced", help: "The 470 articles, editorials and corrections of the International Journal of Computer-Supported Collaborative Learning (2006-2025). CSCLbot has a short summary of every article, the full text of the open-access ones (Creative Commons) and a page-level keyword index for rare words. Cited with APA references and page numbers. <b>Level:</b> how close a passage must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best few, however distant." },
   { id: "elibrary", label: "Stahl eLibrary", level: "balanced", help: "Gerry Stahl's 22 e-library volumes (337 chapters): the text in short passages with book page numbers, and a summary of each chapter. A chapter is cited by the year the essay was first published, and the reference names its volume. <b>Level:</b> as for the ijCSCL articles." },
-  { id: "ai_papers", label: "AI papers", level: "balanced", help: "Coming soon." },
+  { id: "ai_papers", label: "AI papers", level: "balanced", help: "58 papers, preprints and web pages on large language models and AI (interpretability, reasoning, memory, alignment, cognitive architectures). Open-licence papers are searched in full text, with page numbers; for the others CSCLbot has short summaries of each section and a page-level keyword index, never the text. Cited as (Author, year, pages). <b>Level:</b> as for the ijCSCL articles." },
   { id: "web", label: "Web search", level: "balanced", noLevel: true, help: "Up to five results from the open web (Brave Search): title, link and a short snippet, never the page itself. Reliability varies, so the answer says when a claim rests on a web page. Your question is sent to Brave Search without your name or profile. Results are shown only for this question and are not stored; a daily allowance applies to all visitors together." },
   { id: "papers", label: "Papers search", level: "balanced", noLevel: true, help: "Scholarly papers on any topic from OpenAlex, ERIC, Crossref and arXiv: authors, year, venue, link and abstract (not the paper). The answer can point you to them and cites them as (Author, year). Your question is sent to those services without your name or profile." },
 ];
@@ -251,7 +251,7 @@ function bubble(role) {
 function section(title, body, open = false) {
   return `<details class="slot"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`;
 }
-const KIND = { article_summary: "summary of the article", chapter_summary: "summary of the chapter", article_pages: "pages where the search words occur", chunk: "passage", web: "web snippet", paper: "abstract or title" };
+const KIND = { article_summary: "summary of the article", chapter_summary: "summary of the chapter", article_pages: "pages where the search words occur", chunk: "passage", section_summary: "summary of a section", web: "web snippet", paper: "abstract or title" };
 function foundHtml(items) {
   if (!items.length) return '<div class="muted">Nothing close enough.</div>';
   return "<ol>" + items.map((r) => `<li><strong>${esc(r.cite)}</strong> ${esc(r.title || "")}`
@@ -261,7 +261,7 @@ function foundHtml(items) {
     + (r.passages || []).map((p) => `<blockquote><small class="kind">${esc(KIND[p.kind] || "passage")}</small><br>${esc(p.text)}</blockquote>`).join("") + "</li>").join("") + "</ol>";
 }
 function optionsLine(sources, usedProfile) {
-  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", web: "Web search", papers: "Papers search" };
+  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", ai_papers: "AI papers", web: "Web search", papers: "Papers search" };
   const on = Object.keys(names).filter((k) => sources[k]).map((k) => `${names[k]}${["web", "papers"].includes(k) ? "" : ` (${sources[k]})`}`);
   return `<div class="searched">Sources: ${on.join(", ") || "none"}${usedProfile ? " &middot; profile used" : ""}</div>`;
 }
@@ -273,7 +273,7 @@ function resultHtml(e) {
   if (e.references) h += `<div class="refs">${markdown(e.references)}</div>`;
   for (const note of e.notes || []) h += `<div class="searched">${esc(note)}</div>`;
   h += optionsLine(e.sources || {}, e.profile_used);
-  const groups = [["article", "ijCSCL articles", "ijcscl"], ["book", "Stahl eLibrary", "elibrary"], ["web", "Web search", "web"], ["paper", "Papers search", "papers"]];
+  const groups = [["article", "ijCSCL articles", "ijcscl"], ["book", "Stahl eLibrary", "elibrary"], ["ai", "AI papers", "ai_papers"], ["web", "Web search", "web"], ["paper", "Papers search", "papers"]];
   for (const [g, name, key] of groups) {
     const items = (e.retrieved || []).filter((r) => r.group === g);
     if ((e.sources || {})[key]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
@@ -355,7 +355,7 @@ $("p_save").onclick = () => {
 async function send() {
   const text = $("input").value.trim();
   if (!text || busy || questionsLeft <= 0 || !conversation) return;
-  const ticked = ["ijcscl", "elibrary", "web", "papers"].some((id) => $("src_" + id).checked);
+  const ticked = ["ijcscl", "elibrary", "ai_papers", "web", "papers"].some((id) => $("src_" + id).checked);
   if (!ticked) { alert("Please tick at least one source."); return; }
   busy = true; $("send").disabled = true; $("input").value = "";
   const ex = $("examples"); if (ex) ex.closest(".msg").remove();
@@ -367,6 +367,7 @@ async function send() {
       message: text, conversation, profile, website: $("website").value,
       ijcscl: $("src_ijcscl").checked, ijcscl_level: $("lvl_ijcscl").value,
       elibrary: $("src_elibrary").checked, elibrary_level: $("lvl_elibrary").value,
+      ai_papers: $("src_ai_papers").checked, ai_papers_level: $("lvl_ai_papers").value,
       web: $("src_web").checked, papers: $("src_papers").checked }) });
     if (!response.ok) { reply.innerHTML = `<span class="error">Could not send the question (${response.status}).</span>`; }
     else {

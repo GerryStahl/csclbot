@@ -33,6 +33,7 @@ SNIPPET_CHARS = 380
 KW_MAX_PAGES = 2000      # pages retrieved from the keyword index (all matches for a rare term)
 KW_TOP_DOCS = 12         # articles with a keyword item when the term is common
 KW_RARE_DOCS = 60        # at most this many matching articles = a rare term: list the earliest too
+KW_RARE_AI_DOCS = 5      # the same for the 45 AI papers known only by summaries (a word in 6 of 45 is common)
 KW_WEIGHT = 1.5          # the keyword index is the only view of the article bodies, so it counts a little more
 RELATION_LABELS = {
     "reprint_of": "Also published as",
@@ -54,38 +55,45 @@ class Searcher:
         self.model = SentenceTransformer(MODEL_NAME)
         self.refs = {d["id"]: d for d in json.loads(REFS.read_text(encoding="utf-8"))["documents"]}
         self.summary_by_doc = {i["doc_id"]: i for i in self.items if i["kind"] == "article_summary"}
-        self.kw = self.kw_pages = None
-        if (INDEX_DIR / "kw_bm25").exists():  # page-level keyword index of the articles (no text)
-            self.kw = bm25s.BM25.load(str(INDEX_DIR / "kw_bm25"))
-            self.kw_pages = [json.loads(line) for line in (INDEX_DIR / "kw_pages.jsonl").open(encoding="utf-8")]
+        for i in self.items:  # AI papers known only by section summaries: the first section says what the paper is about
+            if i["kind"] == "section_summary":
+                self.summary_by_doc.setdefault(i["doc_id"], i)
+        self.kw: dict[str, tuple] = {}  # index name -> (BM25 over pages, [{doc_id, page}]); no page text
+        for name, prefix in (("ijcscl", "kw"), ("ai", "kw_ai")):
+            if (INDEX_DIR / f"{prefix}_bm25").exists():  # page-level keyword indexes (no text)
+                pages = [json.loads(line) for line in (INDEX_DIR / f"{prefix}_pages.jsonl").open(encoding="utf-8")]
+                self.kw[name] = (bm25s.BM25.load(str(INDEX_DIR / f"{prefix}_bm25")), pages)
 
-    def page_scores(self, tokens: list[str]) -> dict[str, list[tuple[float, int]]]:
+    def page_scores(self, tokens: list[str], which: str = "ijcscl") -> dict[str, list[tuple[float, int]]]:
         """doc_id -> [(score, printed page)] for the pages that match at least one of the (stemmed) tokens."""
-        k = min(KW_MAX_PAGES, len(self.kw_pages))
+        kw, kw_pages = self.kw[which]
+        k = min(KW_MAX_PAGES, len(kw_pages))
         try:
-            hits, scores = self.kw.retrieve([tokens], k=k, show_progress=False)
+            hits, scores = kw.retrieve([tokens], k=k, show_progress=False)
         except Exception:  # none of the tokens is in the index
             return {}
         per_doc: dict[str, list[tuple[float, int]]] = defaultdict(list)
         for i, score in zip(hits[0], scores[0]):
             if score > 0:
-                page = self.kw_pages[int(i)]
+                page = kw_pages[int(i)]
                 per_doc[page["doc_id"]].append((float(score), page["page"]))
         return per_doc
 
-    def keyword_items(self, query: str) -> tuple[list[dict], dict | None]:
+    def keyword_items(self, query: str, which: str = "ijcscl") -> tuple[list[dict], dict | None]:
         """One item per article with the pages where the query words occur, best first. If the rarest query
         word occurs in only a few articles (e.g. "squib"), those articles are listed and an overview with
-        the years is returned, so "when" questions can be answered. Only page numbers are known, never text."""
-        if self.kw is None:
+        the years is returned, so "when" questions can be answered. Only page numbers are known, never text.
+        `which` is "ijcscl" (journal articles) or "ai" (AI papers known only by summaries)."""
+        if which not in self.kw:
             return [], None
+        what = "article" if which == "ijcscl" else "paper"
         words = bm25s.tokenize(query, stopwords="en", stemmer=self.stemmer, return_ids=False, show_progress=False)[0]
         words = list(dict.fromkeys(words))
         original = {self.stemmer.stemWord(w): w for w in re.findall(r"[A-Za-z0-9]+", query.lower())}  # stem -> word as typed
-        per_word = {w: self.page_scores([w]) for w in words}
+        per_word = {w: self.page_scores([w], which) for w in words}
         rare_word = min((w for w in words if per_word[w]), key=lambda w: len(per_word[w]), default=None)
-        rare = rare_word is not None and len(per_word[rare_word]) <= KW_RARE_DOCS
-        per_doc = per_word[rare_word] if rare else self.page_scores(words)
+        rare = rare_word is not None and len(per_word[rare_word]) <= (KW_RARE_DOCS if which == "ijcscl" else KW_RARE_AI_DOCS)
+        per_doc = per_word[rare_word] if rare else self.page_scores(words, which)
         ranked = sorted(per_doc, key=lambda d: -max(sc for sc, _ in per_doc[d]))
         if not ranked:
             return [], None
@@ -95,8 +103,8 @@ class Searcher:
         for doc_id in ranked if rare else ranked[:KW_TOP_DOCS]:
             pages = sorted(p for _, p in sorted(per_doc[doc_id], reverse=True)[:6])
             shown = f"the word \"{original.get(rare_word, rare_word)}\"" if rare else "words from the question (" + ", ".join(original.get(w, w) for w in words) + ")"
-            text = f"Keyword match: {shown} occurs on page(s) {format_runs(pages)} of this article. Its text is not available here, only this summary."
-            if overview:
+            text = f"Keyword match: {shown} occurs on page(s) {format_runs(pages)} of this {what}. Its text is not available here, only this summary."
+            if overview and which == "ijcscl":
                 text += f" The word occurs in {overview['n']} article(s) in all, published {overview['first']}-{overview['last']}."
             # pages are shown (and cited) only when a distinctive word drives the match; for common words
             # the keyword index only helps the ranking
@@ -117,19 +125,20 @@ class Searcher:
                 fused[n] += 1.0 / (RRF_K + rank)
                 items[n] = {**self.items[n], "similarity": float(cosine[n])}
         kw_items, overview = self.keyword_items(query)
-        for rank, item in enumerate(kw_items, 1):
+        for rank, item in enumerate(kw_items + self.keyword_items(query, "ai")[0], 1):
             key = ("kw", item["doc_id"])
             fused[key] += KW_WEIGHT / (RRF_K + rank)
             items[key] = item
         return [(fused[k], items[k]) for k in fused], overview
 
-    def search(self, query: str, books: int = 5, articles: int = 4, per_doc: int = 2, min_similarity: dict[str, float] | None = None) -> list[dict]:
+    def search(self, query: str, books: int = 5, articles: int = 4, per_doc: int = 2, min_similarity: dict[str, float] | None = None, ai: int = 0) -> list[dict]:
         """Best book/chapter documents and best ijCSCL articles, ranked separately (17,000 book chunks
         would otherwise crowd out the 460 article summaries). Results carry group 'book' or 'article'.
         For a rare term the two earliest matching articles are added, so "when" questions can be answered.
         `min_similarity` ({"book": x, "article": y}, cosine of a document's best passage) drops results that are
-        not close to the question; a document found by a rare keyword is kept anyway; books=0 or articles=0
-        leaves a group out."""
+        not close to the question; a document found by a rare keyword is kept anyway; books=0, articles=0 or ai=0
+        leaves a group out. `ai` = number of AI-paper results (group 'ai': passages of the open-licence papers,
+        section summaries and keyword pages of the others)."""
         min_similarity = min_similarity or {}
         ranked_items, overview = self.rank_items(query)
         by_doc: dict[str, list[tuple[float, dict]]] = defaultdict(list)
@@ -146,17 +155,18 @@ class Searcher:
         if overview:
             earliest = sorted(overview["ranked"], key=lambda d: (self.refs[d]["year"], self.refs[d]["pages"]["first"] if self.refs[d].get("pages") else "0"))
         out = []
-        for group, limit in (("book", books), ("article", articles)):
+        for group, limit in (("book", books), ("article", articles), ("ai", ai)):
             floor = min_similarity.get(group, 0.0)
             picked = [
                 t for t in scored
-                if t[1].startswith("ijcscl:") == (group == "article")
-                and (max((i.get("similarity", 1.0) for _, i in t[2]), default=1.0) >= floor or any(i["kind"] == "article_pages" for _, i in t[2]))
+                if doc_group(t[1]) == group
+                and (max((i.get("similarity", 0.0 if group == "ai" else 1.0) for _, i in t[2]), default=1.0) >= floor or any(i["kind"] == "article_pages" and (group == "article" or i.get("show")) for _, i in t[2]))
             ][:limit]
-            if group == "article" and overview:
+            if group == "article" and overview and limit:
                 picked += [by_id[d] for d in earliest[:2] if d in by_id and by_id[d] not in picked]
             for score, doc_id, hits in picked:
-                if group == "article" and doc_id in self.summary_by_doc and not any(i["kind"] == "article_summary" for _, i in hits):
+                said = {"article": ("article_summary",), "ai": ("section_summary", "chunk")}.get(group, ())
+                if said and doc_id in self.summary_by_doc and not any(i["kind"] in said for _, i in hits):
                     hits = hits + [(0.0, self.summary_by_doc[doc_id])]  # say what the article is about
                 out.append({**self.result(doc_id, hits, score, per_doc), "group": group})
         if overview:
@@ -182,7 +192,7 @@ class Searcher:
             "cite_short": doc["cite_short"],
             "title": doc["title"],
             "reference": doc["apa"],
-            "license": doc.get("license"),
+            "license": None if doc.get("public") == "summary" else doc.get("license"),  # AI papers held only as summaries are not shown as open access
             "pages": pages,
             "snippets": snippets,
             "passages": [
@@ -195,6 +205,10 @@ class Searcher:
                 if r["relation"] in RELATION_LABELS
             ],
         }
+
+
+def doc_group(doc_id: str) -> str:
+    return "article" if doc_id.startswith("ijcscl:") else "ai" if doc_id.startswith("ai:") else "book"
 
 
 def snippet(item: dict) -> str:
@@ -210,6 +224,7 @@ def cited_pages(doc: dict, items: list[dict]) -> str | None:
     """Pages of the displayed chunks for book chapters; the whole page range for articles and summaries."""
     pages = {p for i in items if i["kind"] == "chunk" for p in range(i["page"], i["page_end"] + 1)}
     pages |= {p for i in items if i["kind"] == "article_pages" for p in i["pages_list"]}
+    pages |= {p for i in items if i["kind"] == "section_summary" and i.get("page") for p in range(i["page"], i["page_end"] + 1)}
     return format_runs(sorted(pages), limit=4) if pages else whole_pages(doc)
 
 
@@ -233,9 +248,9 @@ def in_text(doc: dict, pages: str | None) -> str:
 
 def format_results(query: str, results: list[dict]) -> str:
     lines = [f"## {query}", ""]
-    headings = {"book": "Book chapters (Stahl e-library)", "article": "ijCSCL articles (full-text passages for open-access articles, summaries for the rest)"}
+    headings = {"book": "Book chapters (Stahl e-library)", "article": "ijCSCL articles (full-text passages for open-access articles, summaries for the rest)", "ai": "AI papers (full text for open-licence papers, section summaries for the rest)"}
     n = 0
-    for group in ("book", "article"):
+    for group in ("book", "article", "ai"):
         part = [r for r in results if r["group"] == group]
         if not part:
             continue
@@ -256,8 +271,9 @@ def main() -> None:
     parser.add_argument("query")
     parser.add_argument("-b", "--books", type=int, default=5, help="number of book-chapter results")
     parser.add_argument("-a", "--articles", type=int, default=4, help="number of ijCSCL article results")
+    parser.add_argument("-p", "--ai", type=int, default=0, help="number of AI-paper results")
     args = parser.parse_args()
-    print(format_results(args.query, Searcher().search(args.query, books=args.books, articles=args.articles)))
+    print(format_results(args.query, Searcher().search(args.query, books=args.books, articles=args.articles, ai=args.ai)))
 
 
 if __name__ == "__main__":

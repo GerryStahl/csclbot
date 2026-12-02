@@ -42278,11 +42278,7 @@
    "id": "ai:chatgpt-personalization-guide-memory-personality-a",
    "type": "article",
    "in_corpus": true,
-   "authors": [
-    {
-     "literal": "Unknown"
-    }
-   ],
+   "authors": [],
    "year": 2025,
    "title": "ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs",
    "container": {
@@ -42292,9 +42288,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Unknown. (2025). ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs.",
-   "apa": "Unknown. (2025). ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs.",
-   "cite_short": "Unknown, 2025",
+   "apa_md": "ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs. (2025).",
+   "apa": "ChatGPT Personalization Guide: Memory, Personality, and Custom GPTs. (2025).",
+   "cite_short": "\"ChatGPT Personalization Guide: Memory, Personality…\", 2025",
    "corpus": {
     "project": "ai-papers",
     "record_id": "chatgpt-personalization-guide-memory-personality-a"
@@ -43052,11 +43048,7 @@
    "id": "ai:how-llms-think-understanding-the-power-of-attentio",
    "type": "article",
    "in_corpus": true,
-   "authors": [
-    {
-     "literal": "Unknown"
-    }
-   ],
+   "authors": [],
    "year": 2025,
    "title": "How LLMs Think: Understanding the Power of Attention Mechanisms",
    "container": {
@@ -43066,9 +43058,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Unknown. (2025). How LLMs Think: Understanding the Power of Attention Mechanisms.",
-   "apa": "Unknown. (2025). How LLMs Think: Understanding the Power of Attention Mechanisms.",
-   "cite_short": "Unknown, 2025",
+   "apa_md": "How LLMs Think: Understanding the Power of Attention Mechanisms. (2025).",
+   "apa": "How LLMs Think: Understanding the Power of Attention Mechanisms. (2025).",
+   "cite_short": "\"How LLMs Think: Understanding the…\", 2025",
    "corpus": {
     "project": "ai-papers",
     "record_id": "how-llms-think-understanding-the-power-of-attentio"
@@ -44782,11 +44774,7 @@
    "id": "ai:understanding-agentic-ai-benefits-applications-and",
    "type": "article",
    "in_corpus": true,
-   "authors": [
-    {
-     "literal": "Unknown"
-    }
-   ],
+   "authors": [],
    "year": 2025,
    "title": "Understanding Agentic AI: Benefits, Applications, and Future Trends",
    "container": {
@@ -44796,9 +44784,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Unknown. (2025). Understanding Agentic AI: Benefits, Applications, and Future Trends.",
-   "apa": "Unknown. (2025). Understanding Agentic AI: Benefits, Applications, and Future Trends.",
-   "cite_short": "Unknown, 2025",
+   "apa_md": "Understanding Agentic AI: Benefits, Applications, and Future Trends. (2025).",
+   "apa": "Understanding Agentic AI: Benefits, Applications, and Future Trends. (2025).",
+   "cite_short": "\"Understanding Agentic AI: Benefits, Applications…\", 2025",
    "corpus": {
     "project": "ai-papers",
     "record_id": "understanding-agentic-ai-benefits-applications-and"
@@ -44888,11 +44876,7 @@
    "id": "ai:verbalizable-representations-form-a-global-workspa",
    "type": "web_page",
    "in_corpus": true,
-   "authors": [
-    {
-     "literal": "Unknown"
-    }
-   ],
+   "authors": [],
    "year": 2026,
    "title": "Verbalizable Representations Form a Global Workspace in Language Models",
    "container": {
@@ -44902,9 +44886,9 @@
    "article_number": null,
    "doi": null,
    "url": null,
-   "apa_md": "Unknown. (2026). *Verbalizable Representations Form a Global Workspace in Language Models*. Transformer Circuits Thread.",
-   "apa": "Unknown. (2026). Verbalizable Representations Form a Global Workspace in Language Models. Transformer Circuits Thread.",
-   "cite_short": "Unknown, 2026",
+   "apa_md": "*Verbalizable Representations Form a Global Workspace in Language Models*. (2026). Transformer Circuits Thread.",
+   "apa": "Verbalizable Representations Form a Global Workspace in Language Models. (2026). Transformer Circuits Thread.",
+   "cite_short": "\"Verbalizable Representations Form a Global…\", 2026",
    "corpus": {
     "project": "ai-papers",
     "record_id": "verbalizable-representations-form-a-global-workspa"

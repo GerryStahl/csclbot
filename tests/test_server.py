@@ -3,6 +3,7 @@ import os
 import sys
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 os.environ["CSCLBOT_LOG_DIR"] = tempfile.mkdtemp()
@@ -11,6 +12,7 @@ os.environ["CSCLBOT_HASH_SALT"] = "test-salt"
 os.environ["CSCLBOT_MIN_SECONDS"] = "0"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
@@ -21,9 +23,20 @@ import research_log  # noqa: E402
 import server  # noqa: E402
 
 
+class FakeModel:
+    """Bag-of-words vectors, so that texts sharing words are similar."""
+
+    def encode(self, text, normalize_embeddings=True):
+        vector = np.zeros(64)
+        for word in text.lower().split():
+            vector[zlib.crc32(word.strip("?.,:").encode()) % 64] += 1
+        return vector / (np.linalg.norm(vector) or 1)
+
+
 class FakeSearcher:
     def __init__(self):
         self.calls = []
+        self.model = FakeModel()
 
     def search(self, query, books=5, articles=4, per_doc=2, min_similarity=None, ai=0):
         self.calls.append((query, books, articles, min_similarity, ai))
@@ -38,6 +51,7 @@ class FakeSearcher:
 def client(monkeypatch):
     fake = FakeSearcher()
     monkeypatch.setattr(server, "get_searcher", lambda: fake)
+    monkeypatch.setattr(server, "memory", None)
     monkeypatch.setattr(server, "limiter", server.Limiter(usage_file=Path(tempfile.mkdtemp()) / "usage.json"))
     monkeypatch.setattr(server, "global_limit", gate.GlobalLimit(per_minute=100))
     c = TestClient(server.app)
@@ -94,7 +108,7 @@ def test_a_question_is_answered_logged_and_uses_the_chosen_sources(client):
     query, books, articles, floors, ai = client.fake.calls[-1]
     assert (books, articles, ai) == (4, 0, 0) and floors == {"book": answer.LEVELS["strict"], "article": answer.LEVELS["balanced"], "ai": answer.AI_LEVELS["balanced"]}
     row = json.loads(research_log.LOG_FILE.read_text(encoding="utf-8").splitlines()[-1])
-    assert row["conversation"] == conversation and row["sources"] == {"ijcscl": None, "elibrary": "strict", "ai_papers": None, "web": None, "papers": None}
+    assert row["conversation"] == conversation and row["sources"] == {"recall": None, "ijcscl": None, "elibrary": "strict", "ai_papers": None, "web": None, "papers": None}
     assert row["profile"] == {"role": "teacher", "interests": "scripts b and /b scaffolding"}
     assert "country" in row and "visitor" in row and "ip" not in row
 
@@ -186,3 +200,24 @@ def test_cloudflare_headers_are_trusted_only_when_the_app_is_behind_cloudflare(m
     monkeypatch.setattr(server, "BEHIND_CLOUDFLARE", True)
     assert server.client_ip(Req(headers)) == "203.0.113.7"
     assert server.client_ip(Req({**headers, "cf-connecting-ip": "not an address"})) == "172.64.0.1"
+
+
+def test_past_chat_sessions_recall_only_other_conversations_of_the_same_session(client):
+    token, first = enter(client)
+    ask(client, token, first, **{"message": "What is group cognition and shared meaning?"})
+    second = client.post("/api/conversation", headers={"X-Session-Token": token}).json()["conversation"]
+    events = ask(client, token, second, **{"message": "Tell me more about group cognition and shared meaning", "recall": True, "recall_level": "off"})
+    result = next(e for e in events if e["type"] == "result")
+    assert [r["q"] for r in result["recalled"]] == ["What is group cognition and shared meaning?"] and result["sources"]["recall"] == "off"
+    # the same conversation is not recalled (its last turns are already in the history), an unrelated question finds nothing
+    same = next(e for e in ask(client, token, second, **{"message": "Tell me more about group cognition and shared meaning", "recall": True, "recall_level": "off"}) if e["type"] == "result")
+    assert [r["q"] for r in same["recalled"]] == ["What is group cognition and shared meaning?"]
+    unrelated = next(e for e in ask(client, token, second, **{"message": "zebra quantum banana", "recall": True, "recall_level": "strict"}) if e["type"] == "result")
+    assert unrelated["recalled"] == []
+    # another browser session has its own, empty memory
+    other_token, other = enter(client)
+    other_result = next(e for e in ask(client, other_token, other, **{"message": "group cognition and shared meaning", "recall": True, "recall_level": "off"}) if e["type"] == "result")
+    assert other_result["recalled"] == []
+    # recall alone is not a source
+    alone = ask(client, token, second, **{"message": "group cognition", "recall": True, "elibrary": False})
+    assert "another source" in alone[-1]["message"]

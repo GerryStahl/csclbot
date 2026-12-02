@@ -21,7 +21,7 @@ RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTr
 ENV HF_HUB_OFFLINE=1
 
 # Only what the running app needs
-COPY src/server.py src/external.py src/gate.py src/research_log.py src/answer.py src/search.py src/limits.py src/usage_log.py src/index_common.py ./src/
+COPY src/server.py src/external.py src/recall.py src/gate.py src/research_log.py src/answer.py src/search.py src/limits.py src/usage_log.py src/index_common.py ./src/
 COPY src/web ./src/web
 # GeoLite2-Country.mmdb is optional: the glob copies it only if it exists next to references.json
 COPY data/references.json data/GeoLite2-Country.mm[d]b ./data/

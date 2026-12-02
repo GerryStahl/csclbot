@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
+import secrets
 import threading
 import time
 from collections import deque
@@ -39,17 +40,17 @@ def _sign(payload: str) -> str:
 
 def issue_token(visitor: str, now: float | None = None) -> str:
     issued = int(now if now is not None else time.time())
-    payload = f"{issued}.{visitor}"
+    payload = f"{issued}.{visitor}.{secrets.token_hex(4)}"  # the nonce makes every session's token (and its memory key) unique
     return f"{payload}.{_sign(payload)}"
 
 
 def check_token(token: str, visitor: str, now: float | None = None) -> str | None:
     """None if the token is good, else the reason it is refused."""
     parts = (token or "").split(".")
-    if len(parts) != 3 or not parts[0].isdigit():
+    if len(parts) != 4 or not parts[0].isdigit():
         return "missing or malformed session token"
-    issued, who, signature = int(parts[0]), parts[1], parts[2]
-    if not hmac.compare_digest(signature, _sign(f"{issued}.{who}")):
+    issued, who, nonce, signature = int(parts[0]), parts[1], parts[2], parts[3]
+    if not hmac.compare_digest(signature, _sign(f"{issued}.{who}.{nonce}")):
         return "bad signature"
     if who != visitor:
         return "token belongs to another address"

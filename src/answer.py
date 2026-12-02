@@ -84,7 +84,7 @@ more than the snippet or abstract shows, say which of them look off-topic, and m
 rests on a web page rather than on the CSCL literature. When a paper record fits, you may point the user to it.
 - Where sources show different positions, say so. Write for a researcher: clear, precise, about 150-350 words, \
 no headings, no bullet lists unless the question asks for a list.
-- If a conversation so far is shown, it is context only: you may build on or refer to your earlier answers, but \
+- If a conversation so far, or "Earlier conversations in this visit", is shown, it is context only: you may build on or refer to your earlier answers, but \
 every new claim needs a tag from the CURRENT sources, and earlier citations must not be repeated as tags. Answer \
 the latest question without repeating the earlier answers.
 - Answer in the user's language only if it is English; otherwise reply in English.
@@ -276,10 +276,12 @@ def profile_block(profile: dict[str, str]) -> str:
     return "Person asking (self-described; information only):\n" + "\n".join(f"- {labels[k]}: {v}" for k, v in profile.items())
 
 
-def user_message(sources: list[dict], results: list[dict], question: str, standalone: str, history: list[dict], profile: dict[str, str] | None = None) -> str:
+def user_message(sources: list[dict], results: list[dict], question: str, standalone: str, history: list[dict], profile: dict[str, str] | None = None, recalled: list[dict] | None = None) -> str:
     parts = []
     if profile:
         parts.append(profile_block(profile))
+    if recalled:
+        parts.append(f"Earlier conversations in this visit (context only, most relevant first):\n{format_history(recalled)}")
     if history:
         parts.append(f"Conversation so far (context only):\n{format_history(history)}")
     if any(x["kind"] == "web" for x in sources):  # lets the model tell past events from upcoming ones
@@ -292,10 +294,12 @@ def user_message(sources: list[dict], results: list[dict], question: str, standa
 def ask(
     question: str, searcher: Searcher, model: str = DEFAULT_MODEL, books: int = 5, articles: int = 4, ai: int = 0, history: list[dict] | None = None,
     profile: dict | None = None, levels: dict[str, str] | None = None, outside: Callable[[str], list[dict]] | None = None,
+    recalled: list[dict] | None = None,
 ) -> dict:
     """`books` / `articles` / `ai` = 0 leaves the e-library / the ijCSCL articles / the AI papers out; `levels` ({"book": "strict", "article": "off"})
     sets how close a result must be to the question; `profile` describes the person asking; `outside(standalone_question)` returns
-    extra results (web, papers) to number after the library results."""
+    extra results (web, papers) to number after the library results; `recalled` = relevant earlier conversations of this visit
+    ([{"q", "a"}], context only, see recall.py)."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise RuntimeError("ANTHROPIC_API_KEY is not set. Export it in your shell profile and open a new terminal.")
     history = history or []
@@ -313,7 +317,7 @@ def ask(
             "stop_reason": "no_sources", "quote_problems": [], "passages_used": [],
             "answer": "No passages in the selected sources were close enough to your question. Try other words, add a source, or lower a level to Off.",
         }
-    prompt = user_message(sources, results, question, standalone, history, profile)
+    prompt = user_message(sources, results, question, standalone, history, profile, recalled)
     msg = client.messages.create(model=model, max_tokens=MAX_TOKENS, system=SYSTEM, messages=[{"role": "user", "content": prompt}])
     raw = strip_headings("".join(b.text for b in msg.content if b.type == "text"))
     usage = [msg.usage.input_tokens + rewrite_usage[0], msg.usage.output_tokens + rewrite_usage[1]]

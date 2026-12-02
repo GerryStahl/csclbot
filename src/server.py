@@ -38,7 +38,8 @@ from research_log import log_turn
 from usage_log import country_for, log_event, visitor_id
 
 WEB = Path(__file__).resolve().parent / "web"
-POLICY_VERSION = "2026-12-01"
+NO_CACHE = {"Cache-Control": "no-cache"}  # browsers check for a new page version each time (policy text changes must show at once)
+POLICY_VERSION = "2026-12-02"
 PREVIEW = os.environ.get("CSCLBOT_PREVIEW") == "1"
 PROXY_HOPS = int(os.environ.get("CSCLBOT_PROXY_HOPS", "1"))
 # Set to 1 only when every request really comes through Cloudflare (the app's ingress is limited to Cloudflare's
@@ -82,6 +83,19 @@ def get_searcher():
     return searcher
 
 
+memory = None
+
+
+def get_memory():
+    """Recall of earlier conversations of the same browser session (in memory only, see recall.py)."""
+    global memory
+    if memory is None:
+        from recall import SessionMemory
+
+        prefix = {"passage": "passage: ", "query": "query: "}
+        memory = SessionMemory(lambda text, kind: get_searcher().model.encode(prefix[kind] + text, normalize_embeddings=True))
+    return memory
+
 class Start(BaseModel):
     agree: bool = False
     turnstile: str = ""
@@ -90,11 +104,13 @@ class Start(BaseModel):
 class Chat(BaseModel):
     message: str
     conversation: str
+    recall: bool = False
     ijcscl: bool = False
     elibrary: bool = False
     ai_papers: bool = False
     web: bool = False
     papers: bool = False
+    recall_level: Level = "balanced"
     ijcscl_level: Level = "balanced"
     ai_papers_level: Level = "balanced"
     elibrary_level: Level = "balanced"
@@ -116,12 +132,12 @@ def forget_old_conversations() -> None:
 
 @app.get("/")
 def index() -> FileResponse:
-    return FileResponse(WEB / "index.html")
+    return FileResponse(WEB / "index.html", headers=NO_CACHE)
 
 
 @app.get("/about")
 def about() -> FileResponse:
-    return FileResponse(WEB / "about.html")
+    return FileResponse(WEB / "about.html", headers=NO_CACHE)
 
 
 @app.get("/api/state")
@@ -132,7 +148,7 @@ def state() -> dict:
         "policy_version": POLICY_VERSION,
         "gate": {"type": "turnstile" if gate.TURNSTILE_SECRET else "none", "site_key": gate.TURNSTILE_SITE_KEY},
         "sources": {
-            "recall": {"available": False, "note": "Not available online: nothing is saved between visits."},
+            "recall": {"available": True},
             "ijcscl": {"available": True},
             "elibrary": {"available": True},
             "ai_papers": {"available": True},
@@ -207,6 +223,7 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     who = {"country": country_for(ip, dict(request.headers) if BEHIND_CLOUDFLARE else {}), "visitor": visitor_id(ip), "conversation": body.conversation}
     question = body.message.strip()
     sources = {
+        "recall": body.recall_level if body.recall else None,
         "ijcscl": body.ijcscl_level if body.ijcscl else None, "elibrary": body.elibrary_level if body.elibrary else None,
         "ai_papers": body.ai_papers_level if body.ai_papers else None,
         "web": "on" if body.web else None, "papers": "on" if body.papers else None,
@@ -238,7 +255,7 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     if body.web and not external.web_available():
         body.web = False
     if not (body.ijcscl or body.elibrary or body.ai_papers or body.web or body.papers):
-        yield from refuse("no source", "Please tick at least one source.")
+        yield from refuse("no source", "Past chat sessions work together with another source. Please tick one as well." if body.recall else "Please tick at least one source.")
         return
     blocked = limiter.check(ip)
     if blocked or not global_limit.allow():
@@ -250,6 +267,13 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     levels = {"book": body.elibrary_level, "article": body.ijcscl_level, "ai": body.ai_papers_level}
     books, articles, ai = (4 if body.elibrary else 0), (3 if body.ijcscl else 0), (3 if body.ai_papers else 0)
     notes: list[str] = []
+    token = request.headers.get("x-session-token", "")
+    recalled: list[dict] = []
+    if body.recall:
+        try:
+            recalled = get_memory().recall(token, body.conversation, question, body.recall_level)
+        except Exception:
+            notes.append("Past chat sessions were not available for this question.")
 
     def outside(standalone: str) -> list[dict]:
         found: list[dict] = []
@@ -272,7 +296,7 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
         if PREVIEW:
             res = preview_ask(question, body.profile, levels, books, articles, ai, outside)
         else:
-            res = ask(question, get_searcher(), books=books, articles=articles, ai=ai, history=conv["history"], profile=body.profile, levels=levels, outside=outside)
+            res = ask(question, get_searcher(), books=books, articles=articles, ai=ai, history=conv["history"], profile=body.profile, levels=levels, outside=outside, recalled=recalled)
     except Exception as exc:  # Anthropic errors, missing key, index problems
         log_event(event="error", note=f"{type(exc).__name__}: {exc}"[:300], question=question, seconds=round(time.time() - start_time, 1), **who)
         busy = "RateLimit" in type(exc).__name__
@@ -280,6 +304,10 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
         return
     conv["turns"] = turn
     conv["history"].append({"q": question, "a": res["answer"]})
+    try:
+        get_memory().remember(token, body.conversation, question, res["answer"])
+    except Exception:  # memory is an extra; never fail an answer because of it
+        pass
     limiter.record(res["usage"]["input"], res["usage"]["output"])
     seconds = round(time.time() - start_time, 1)
     cost = round(cost_usd(res["usage"]["input"], res["usage"]["output"]), 5)
@@ -293,10 +321,11 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
         event="answered", policy_version=POLICY_VERSION, sources=sources, profile=res["profile"], question=question, searched_for=searched, answer=res["answer"],
         retrieved=[{"id": r["id"], "group": r["group"], "similarity": r.get("similarity")} for r in res["retrieved"] if r["group"] != "web"], cited_docs=res["cited_docs"],
         quote_problems=res["quote_problems"], model="preview" if PREVIEW else DEFAULT_MODEL, input_tokens=res["usage"]["input"],
-        output_tokens=res["usage"]["output"], est_cost_usd=cost, seconds=seconds, **who,
+        output_tokens=res["usage"]["output"], est_cost_usd=cost, seconds=seconds, n_recalled=len(recalled), **who,
     )
     yield event(
         "result", answer=res["answer"], references=res["references"], searched_for=searched, retrieved=res["retrieved"], cited_docs=res["cited_docs"],
+        recalled=[{"q": r["q"], "a": r["a"][:240], "similarity": r["similarity"]} for r in recalled],
         quote_problems=bool(res["quote_problems"]), notes=notes, turn=turn, left=MAX_TURNS - turn, sources=sources, profile_used=bool(res["profile"]),
     )
     yield event("done")

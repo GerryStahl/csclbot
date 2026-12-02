@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>About CSCLbot: research, copyright and privacy</h1>
-<div class="version">Version 2026-12-01 &middot; a research prototype, subject to change</div>
+<div class="version">Version 2026-12-02 &middot; a research prototype, subject to change</div>
 
 <h2>1. What CSCLbot is</h2>
 <p>CSCLbot is an experimental research assistant for the field of computer-supported collaborative learning (CSCL). It
@@ -35,7 +35,7 @@ cited sources before you rely on or quote them.</p>
 <tr><td>AI papers</td><td>Papers, preprints and web pages on large language models and AI, chosen for cognitive AI research.</td><td>58 documents: 13 searched in full text, 45 through section summaries and a keyword index</td></tr>
 <tr><td>Web search (when switched on)</td><td>The open web through the Brave Search API: up to 5 results with title, link and snippet. <a href="https://brave.com/search/api/" target="_blank" rel="noopener"><strong>POWERED BY BRAVE</strong></a></td><td>The public web; a daily limit applies to all visitors together</td></tr>
 <tr><td>Papers search (when switched on)</td><td>Scholarly databases searched together: OpenAlex (all fields), ERIC (education research), Crossref (publisher metadata) and arXiv (preprints). Authors, year, venue, link and abstract only.</td><td>Millions of records; the best 8 are used</td></tr>
-<tr><td>Past chat sessions <em>(not online)</em></td><td>Available in the private version of the tool only: CSCLbot saves nothing between visits.</td><td>&ndash;</td></tr>
+<tr><td>Past chat sessions</td><td>Relevant questions and answers from earlier conversations of the same visit (the same browser tab), used as context only. Not available across visits: CSCLbot cannot tell who you are.</td><td>The conversations of this visit, held in server memory for about two hours</td></tr>
 </table>
 
 <h2>3. Copyright and hosting policy</h2>
@@ -81,7 +81,7 @@ which looks at your browser and network address to tell people from programs). T
 transfer safeguards they use.</li>
 <li><strong>Search services you switch on:</strong> if you tick Web search or Papers search, your question (not your name or profile) is sent to the services named in section 2.
 Their own privacy terms apply to what they receive. Your profile is never sent to them.</li>
-<li><strong>Retention:</strong> the research log is kept for up to 24 months and then deleted or anonymised. Security counters are kept for the current day.</li>
+<li><strong>Retention:</strong> the research log is kept for up to 24 months and then deleted or anonymised. Security counters are kept for the current day. The conversations of your current visit are also held in the server's memory (never written to disk for this purpose) for about two hours after your last question, so that "Past chat sessions" can use them; they are lost when the server restarts.</li>
 <li><strong>Your rights:</strong> to access, correct or delete the data about you, to restrict or object to processing, to data portability, and to complain to your
 supervisory authority. To use them, write to the contact address with the conversation id from the bottom of the page; because CSCLbot does not know who you are, the id is how your entries are found.</li>
 <li>CSCLbot makes no automated decisions about you. It is meant for adults.</li>

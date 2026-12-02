@@ -1,6 +1,6 @@
 # CSCLbot with the MYbot interface: decisions to review
 
-Status (1 Dec 2026, end of day): **live** at https://csclbot.gerrystahl.net (image `csclbot:20261201-live5`; branch `mybot-ui` merged into `main`). Turnstile, Papers
+Status (1 Dec 2026, end of day): **live** at https://csclbot.gerrystahl.net (image `csclbot:20261202-ui`; branch `mybot-ui` merged into `main`). Turnstile, Papers
 search, Web search, AI papers and Past chat sessions ("this visit only", see decision 12) are on. Rollback image: `csclbot:20261130-1425` (the Gradio version). The staging app was deleted.
 To look at it locally: `CSCLBOT_PREVIEW=1 CSCLBOT_LOG_DIR=/tmp/csclbot-logs .venv/bin/uvicorn server:app --app-dir src --port 7861` (preview mode lists the
 retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREVIEW` and set `ANTHROPIC_API_KEY`.
@@ -22,7 +22,7 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
    consent by continued use is the kind regulators reject. The gate is a single dialog with the short information, the full policy and one button,
    **"I agree and continue"** (not pre-ticked, nothing optional to tick). It also serves as the first bot check. Legal bases stated: consent
    (Art. 6(1)(a)) for answering and research, legitimate interest (Art. 6(1)(f)) for security and cost control. *Have your institution check the text.*
-2. **Policy pop-up** (`about.html`, also shown inside the entry dialog and under "About, copyright and privacy"): what CSCLbot is, a copyright and hosting
+2. **Policy pop-up** (`about.html`, also shown inside the entry dialog and under the "About CSCLbot" button): what CSCLbot is, a copyright and hosting
    policy (table by kind of text), what is processed, controller and contact, processors (Azure East US, Anthropic, Cloudflare Turnstile), US transfer,
    retention (24 months), rights, how to ask for removal (by the conversation id shown at the bottom of the page), limits and bot protection.
    *Check:* the contact address (gerry@gerrystahl.net), the 24 months, and the wording about transfers.
@@ -38,8 +38,8 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
    valid 6 hours, required for every question; (d) a hidden honeypot field; (e) questions arriving within 2 seconds of the token are refused;
    (f) a global limit of 20 questions per minute on top of the existing 8 per hour and 30 per day per visitor and the $5 daily spend cap.
    Recommended in addition: a monthly spend limit at Anthropic, and Cloudflare's free proxy in front of the domain (also gives the visitor's country).
-6. **Sources in this release:** ijCSCL articles and Stahl eLibrary, each with a level (similarity cut-offs as in MYbot: Strict 0.86, Balanced 0.82, Off none).
-   The other four rows are shown but disabled ("soon"), so you can see the final layout. Past chat sessions will stay unavailable online (nothing is saved).
+6. **Sources (all six now on):** ijCSCL articles, Stahl eLibrary, AI papers, Web search, Papers search and, last in the list, Past chat sessions (the panel's order since 2 Dec 2026).
+   ijCSCL, eLibrary and AI papers have a level (similarity cut-offs as in MYbot: Strict 0.86, Balanced 0.82, Off none; AI papers 0.85 / 0.80); Web and Papers search have none; Past chat sessions see decision 12.
 7. **Web search (built, off until the key is added): Brave Search API** (MYbot's SearXNG scrapes Bing/Google, which a public service must not do). The "100 queries a day, no
    API key" offer is Brave's **MCP server**, not the Search API for a public web application. The Search API costs $5 per 1,000 requests, is prepaid, needs a credit card and gives
    $5 of free credit a month. `src/external.py` calls it only when `BRAVE_API_KEY` is set (`deploy/set_brave.sh` stores the key as an Azure secret), takes at most 5 results,

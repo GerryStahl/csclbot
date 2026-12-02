@@ -115,7 +115,7 @@
     <div class="muted" style="font-size:.78rem">The level of a source decides how closely a result must match your question.</div>
   </div>
 
-  <button id="aboutbtn" class="secondary">About, copyright and privacy</button>
+  <button id="aboutbtn" class="secondary">About CSCLbot</button>
 </aside>
 
 <main>
@@ -198,12 +198,12 @@ function markdown(src) {
 // --- state
 let token = null, conversation = null, busy = false, questionsLeft = 8, profile = {}, policyVersion = "";
 const SOURCES = [
-  { id: "recall", label: "Past chat sessions", level: "balanced", help: "Earlier conversations of <b>this visit</b>: questions and answers from other conversations you started in this browser tab, if they are relevant to the new question. They are context only, never a source for a claim. They are kept only in the server's memory for about two hours and are not saved for later visits (CSCLbot cannot tell who you are, so it cannot remember you across visits). <b>Level:</b> how close an earlier exchange must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best three, however distant. Use it together with another source." },
   { id: "ijcscl", label: "ijCSCL articles", level: "balanced", help: "The 470 articles, editorials and corrections of the International Journal of Computer-Supported Collaborative Learning (2006-2025). CSCLbot has a short summary of every article, the full text of the open-access ones (Creative Commons) and a page-level keyword index for rare words. Cited with APA references and page numbers. <b>Level:</b> how close a passage must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best few, however distant." },
   { id: "elibrary", label: "Stahl eLibrary", level: "balanced", help: "Gerry Stahl's 22 e-library volumes (337 chapters): the text in short passages with book page numbers, and a summary of each chapter. A chapter is cited by the year the essay was first published, and the reference names its volume. <b>Level:</b> as for the ijCSCL articles." },
   { id: "ai_papers", label: "AI papers", level: "balanced", help: "58 papers, preprints and web pages on large language models and AI (interpretability, reasoning, memory, alignment, cognitive architectures). Open-licence papers are searched in full text, with page numbers; for the others CSCLbot has short summaries of each section and a page-level keyword index, never the text. Cited as (Author, year, pages). <b>Level:</b> as for the ijCSCL articles." },
   { id: "web", label: "Web search", level: "balanced", noLevel: true, help: "Up to five results from the open web (Brave Search): title, link and a short snippet, never the page itself. Reliability varies, so the answer says when a claim rests on a web page. Your question is sent to Brave Search without your name or profile. Results are shown only for this question and are not stored; a daily allowance applies to all visitors together." },
   { id: "papers", label: "Papers search", level: "balanced", noLevel: true, help: "Scholarly papers on any topic from OpenAlex, ERIC, Crossref and arXiv: authors, year, venue, link and abstract (not the paper). The answer can point you to them and cites them as (Author, year). Your question is sent to those services without your name or profile." },
+  { id: "recall", label: "Past chat sessions", level: "balanced", help: "Earlier conversations of <b>this visit</b>: questions and answers from other conversations you started in this browser tab, if they are relevant to the new question. They are context only, never a source for a claim. They are kept only in the server's memory for about two hours and are not saved for later visits (CSCLbot cannot tell who you are, so it cannot remember you across visits). <b>Level:</b> how close an earlier exchange must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best three, however distant. Use it together with another source." },
 ];
 const LEVELS = [["strict", "Strict"], ["balanced", "Balanced"], ["off", "Off"]];
 const EXAMPLES = [
@@ -261,7 +261,7 @@ function foundHtml(items) {
     + (r.passages || []).map((p) => `<blockquote><small class="kind">${esc(KIND[p.kind] || "passage")}</small><br>${esc(p.text)}</blockquote>`).join("") + "</li>").join("") + "</ol>";
 }
 function optionsLine(sources, usedProfile) {
-  const names = { recall: "Past chat sessions", ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", ai_papers: "AI papers", web: "Web search", papers: "Papers search" };
+  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", ai_papers: "AI papers", web: "Web search", papers: "Papers search", recall: "Past chat sessions" };
   const on = Object.keys(names).filter((k) => sources[k]).map((k) => `${names[k]}${["web", "papers"].includes(k) ? "" : ` (${sources[k]})`}`);
   return `<div class="searched">Sources: ${on.join(", ") || "none"}${usedProfile ? " &middot; profile used" : ""}</div>`;
 }
@@ -273,14 +273,14 @@ function resultHtml(e) {
   if (e.references) h += `<div class="refs">${markdown(e.references)}</div>`;
   for (const note of e.notes || []) h += `<div class="searched">${esc(note)}</div>`;
   h += optionsLine(e.sources || {}, e.profile_used);
-  if ((e.sources || {}).recall) {
-    const past = (e.recalled || []).map((r) => `<li><strong>${esc(r.q)}</strong> <span class="muted">(similarity ${r.similarity})</span><br><span class="muted">${esc(r.a)}</span></li>`).join("");
-    h += section(`Earlier in this visit: Past chat sessions (${(e.recalled || []).length})`, past ? `<ol>${past}</ol>` : '<div class="muted">No earlier conversation of this visit was close enough.</div>');
-  }
   const groups = [["article", "ijCSCL articles", "ijcscl"], ["book", "Stahl eLibrary", "elibrary"], ["ai", "AI papers", "ai_papers"], ["web", "Web search", "web"], ["paper", "Papers search", "papers"]];
   for (const [g, name, key] of groups) {
     const items = (e.retrieved || []).filter((r) => r.group === g);
     if ((e.sources || {})[key]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
+  }
+  if ((e.sources || {}).recall) {
+    const past = (e.recalled || []).map((r) => `<li><strong>${esc(r.q)}</strong> <span class="muted">(similarity ${r.similarity})</span><br><span class="muted">${esc(r.a)}</span></li>`).join("");
+    h += section(`Earlier in this visit: Past chat sessions (${(e.recalled || []).length})`, past ? `<ol>${past}</ol>` : '<div class="muted">No earlier conversation of this visit was close enough.</div>');
   }
   return h;
 }

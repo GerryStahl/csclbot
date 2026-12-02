@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>About CSCLbot: research, copyright and privacy</h1>
-<div class="version">Version 2026-12-02 &middot; a research prototype, subject to change</div>
+<div class="version">Version 2026-12-03 &middot; a research prototype, subject to change</div>
 
 <h2>1. What CSCLbot is</h2>
 <p>CSCLbot is an experimental research assistant for the field of computer-supported collaborative learning (CSCL). It
@@ -35,7 +35,7 @@ cited sources before you rely on or quote them.</p>
 <tr><td>AI papers</td><td>Papers, preprints and web pages on large language models and AI, chosen for cognitive AI research.</td><td>58 documents: 13 searched in full text, 45 through section summaries and a keyword index</td></tr>
 <tr><td>Web search (when switched on)</td><td>The open web through the Brave Search API: up to 5 results with title, link and snippet. <a href="https://brave.com/search/api/" target="_blank" rel="noopener"><strong>POWERED BY BRAVE</strong></a></td><td>The public web; a daily limit applies to all visitors together</td></tr>
 <tr><td>Papers search (when switched on)</td><td>Scholarly databases searched together: OpenAlex (all fields), ERIC (education research), Crossref (publisher metadata) and arXiv (preprints). Authors, year, venue, link and abstract only.</td><td>Millions of records; the best 8 are used</td></tr>
-<tr><td>Past chat sessions</td><td>Relevant questions and answers from earlier in the same visit (the same browser tab): other conversations, and the older questions of the current one. Used as context only. Not available across visits: CSCLbot cannot tell who you are.</td><td>The conversations of this visit, held in server memory for about two hours</td></tr>
+<tr><td>Earlier questions</td><td>Your own earlier questions and answers in the same visit (the same browser tab): the last three, and older ones that are relevant to the new question. Used as context only. Not available across visits: CSCLbot cannot tell who you are.</td><td>The questions of this visit, held in server memory for about two hours</td></tr>
 </table>
 
 <h2>3. Copyright and hosting policy</h2>
@@ -63,14 +63,14 @@ using web search you agree not to store, copy, redistribute or sell the results 
 improving CSCLbot and publishing results in aggregate or as anonymised examples; (c) security: preventing abuse and controlling costs.</p>
 <table>
 <tr><th>Data</th><th>Details</th></tr>
-<tr><td>What you type</td><td>Your questions, the profile and conversation focus you choose to enter, and the sources and levels you select. Please do not enter sensitive personal data (health, beliefs, and so on) or the data of other people.</td></tr>
+<tr><td>What you type</td><td>Your questions, the profile and visit focus you choose to enter, and the sources and levels you select. Please do not enter sensitive personal data (health, beliefs, and so on) or the data of other people.</td></tr>
 <tr><td>What CSCLbot produces</td><td>The search that was run, the sources found and cited, the answer, tokens used, response time.</td></tr>
-<tr><td>Technical data</td><td>Time of the question, approximate country, and a pseudonymous visitor id: a salted hash of your network address. The address itself is not stored by CSCLbot. A random conversation id (shown at the bottom of the page) groups the questions of one conversation.</td></tr>
+<tr><td>Technical data</td><td>Time of the question, approximate country, and a pseudonymous visitor id: a salted hash of your network address. The address itself is not stored by CSCLbot. A random visit id (shown at the bottom of the page) groups the questions of one visit, that is, of one browser tab.</td></tr>
 <tr><td>Not collected</td><td>Your name or e-mail address (unless you type them), cookies, advertising or tracking identifiers. The page keeps a short-lived session token in your browser only while the tab is open.</td></tr>
 </table>
 <ul>
-<li><strong>Your profile and conversation are not saved for you.</strong> They exist in the open page and are lost when you close or
-reload it; enter them again in future conversations. CSCLbot keeps no personal accounts or histories that you can come back to.
+<li><strong>Your profile and questions are not saved for you.</strong> They exist in the open page and are lost when you close or
+reload it; enter them again in future visits. CSCLbot keeps no personal accounts or histories that you can come back to.
 For research, the operator keeps a log of the data above (see Retention).</li>
 <li><strong>Legal basis:</strong> your consent (Article 6(1)(a) GDPR), given by pressing "I agree and continue" before using CSCLbot, for
 purposes (a) and (b); and the operator's legitimate interest in security and cost control (Article 6(1)(f)) for the technical data in purpose (c).
@@ -81,14 +81,14 @@ which looks at your browser and network address to tell people from programs). T
 transfer safeguards they use.</li>
 <li><strong>Search services you switch on:</strong> if you tick Web search or Papers search, your question (not your name or profile) is sent to the services named in section 2.
 Their own privacy terms apply to what they receive. Your profile is never sent to them.</li>
-<li><strong>Retention:</strong> the research log is kept for up to 24 months and then deleted or anonymised. Security counters are kept for the current day. The conversations of your current visit are also held in the server's memory (never written to disk for this purpose) for about two hours after your last question, so that "Past chat sessions" can use them; they are lost when the server restarts.</li>
+<li><strong>Retention:</strong> the research log is kept for up to 24 months and then deleted or anonymised. Security counters are kept for the current day. The questions and answers of your current visit are also held in the server's memory (never written to disk for this purpose) for about two hours after your last question, or until you press "Forget earlier questions", so that "Earlier questions" can use them; they are lost when the server restarts.</li>
 <li><strong>Your rights:</strong> to access, correct or delete the data about you, to restrict or object to processing, to data portability, and to complain to your
-supervisory authority. To use them, write to the contact address with the conversation id from the bottom of the page; because CSCLbot does not know who you are, the id is how your entries are found.</li>
+supervisory authority. To use them, write to the contact address with the visit id from the bottom of the page; because CSCLbot does not know who you are, the id is how your entries are found.</li>
 <li>CSCLbot makes no automated decisions about you. It is meant for adults.</li>
 </ul>
 
 <h2>5. Limits and bot protection</h2>
-<p>To keep the service available and its costs bounded, CSCLbot limits each visitor to 8 questions an hour and 30 a day, questions to 600 characters and conversations to 8 questions,
+<p>To keep the service available and its costs bounded, CSCLbot limits each visitor to 8 questions an hour and 30 a day, questions to 600 characters,
 limits the total number of questions per minute and the day's spending, and asks visitors to confirm that they agree before the first question (with an automatic check that you
 are a person). Automated use is not allowed.</p>
 

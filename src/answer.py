@@ -84,7 +84,7 @@ more than the snippet or abstract shows, say which of them look off-topic, and m
 rests on a web page rather than on the CSCL literature. When a paper record fits, you may point the user to it.
 - Where sources show different positions, say so. Write for a researcher: clear, precise, about 150-350 words, \
 no headings, no bullet lists unless the question asks for a list.
-- If a conversation so far, or "Earlier conversations in this visit", is shown, it is context only: you may build on or refer to your earlier answers, but \
+- If "Earlier questions in this visit" are shown, they are context only: you may build on or refer to your earlier answers, but \
 every new claim needs a tag from the CURRENT sources, and earlier citations must not be repeated as tags. Answer \
 the latest question without repeating the earlier answers.
 - Answer in the user's language only if it is English; otherwise reply in English.
@@ -280,10 +280,8 @@ def user_message(sources: list[dict], results: list[dict], question: str, standa
     parts = []
     if profile:
         parts.append(profile_block(profile))
-    if recalled:
-        parts.append(f"Earlier conversations in this visit (context only, most relevant first):\n{format_history(recalled)}")
-    if history:
-        parts.append(f"Conversation so far (context only):\n{format_history(history)}")
+    if recalled or history:
+        parts.append("Earlier questions in this visit (context only; the most recent come last):\n" + "\n\n".join(f"Q: {h['q']}\nA: {h['a'][:HISTORY_ANSWER_CHARS]}" for h in (recalled or []) + history))
     if any(x["kind"] == "web" for x in sources):  # lets the model tell past events from upcoming ones
         parts.append(f"Today's date: {datetime.now(UTC).strftime('%d %B %Y')}. Judge words such as \"next\", \"upcoming\" or \"latest\" against it.")
     parts.append(f"Sources:\n\n{format_sources(sources)}{format_notes(results)}")
@@ -298,8 +296,8 @@ def ask(
 ) -> dict:
     """`books` / `articles` / `ai` = 0 leaves the e-library / the ijCSCL articles / the AI papers out; `levels` ({"book": "strict", "article": "off"})
     sets how close a result must be to the question; `profile` describes the person asking; `outside(standalone_question)` returns
-    extra results (web, papers) to number after the library results; `recalled` = relevant earlier conversations of this visit
-    ([{"q", "a"}], context only, see recall.py)."""
+    extra results (web, papers) to number after the library results; `history` = the last questions of this visit and `recalled` = relevant
+    older ones ([{"q", "a"}], context only, see recall.py)."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         raise RuntimeError("ANTHROPIC_API_KEY is not set. Export it in your shell profile and open a new terminal.")
     history = history or []

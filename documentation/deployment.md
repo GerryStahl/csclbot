@@ -1,6 +1,6 @@
 # Deployment plan: CSCLbot on Azure Container Apps
 
-**Status: deployed on 5 Nov 2026; the MYbot-style interface went live on 1 Dec 2026**, current image `csclbot:20261202-recall4` (earlier images: `20261130-1425` = the previous Gradio version, the one to roll back to; `20261110-1407`; `20261108-1326`). Address https://csclbot.bravemeadow-0908f7d2.eastus.azurecontainerapps.io (subscription "Azure subscription 1", resource group `rg-csclbot`, region eastus, scale to zero, one replica at most). Registry `acrcsclbotgs7k2`, storage account `stcsclbotgs7k2` (file share `state`), environment `cae-csclbot`, app `csclbot`. The image is built in the cloud and the country in the log comes from the bundled GeoLite2 database. The public address is **https://csclbot.gerrystahl.net** (bound 5 Nov 2026; free Azure-managed certificate, issued by DigiCert/GeoTrust, valid to May 2027 and renewed automatically as long as the DNS records stay). DNS at DreamHost:
+**Status: deployed on 5 Nov 2026; the MYbot-style interface went live on 1 Dec 2026**, current image `csclbot:20261203-visits` (earlier images: `20261130-1425` = the previous Gradio version, the one to roll back to; `20261110-1407`; `20261108-1326`). Address https://csclbot.bravemeadow-0908f7d2.eastus.azurecontainerapps.io (subscription "Azure subscription 1", resource group `rg-csclbot`, region eastus, scale to zero, one replica at most). Registry `acrcsclbotgs7k2`, storage account `stcsclbotgs7k2` (file share `state`), environment `cae-csclbot`, app `csclbot`. The image is built in the cloud and the country in the log comes from the bundled GeoLite2 database. The public address is **https://csclbot.gerrystahl.net** (bound 5 Nov 2026; free Azure-managed certificate, issued by DigiCert/GeoTrust, valid to May 2027 and renewed automatically as long as the DNS records stay). DNS at DreamHost:
 
 | Type | Name | Value |
 |---|---|---|
@@ -68,7 +68,7 @@ After changing the index (`src/build_index.py`, `src/build_keyword_index.py`), r
 - **Update:** `az acr build -r acrcsclbotgs7k2 -t csclbot:<tag> .`, then `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:<tag>`. The first visit after an update or idle period takes 1-2 minutes (the embedding model loads).
 - **Turnstile:** `deploy/set_turnstile.sh SITE_KEY` (asks for the secret; the hostname `csclbot.gerrystahl.net` must be listed in the Cloudflare widget).
 - **Web search:** `deploy/set_brave.sh` (asks for the Brave key and stores it as the secret `brave-api-key`; cap 30 a day).
-- **Logs:** `deploy/fetch_logs.sh` downloads `usage.csv` and `conversations.jsonl` to `data/logs/`. To delete one conversation (a data-subject request), remove its rows from both files on the share (`logs/`), for example with `research_log.prune(path, remove_conversation=ID)` on a downloaded copy, and upload them again.
+- **Logs:** `deploy/fetch_logs.sh` downloads `usage.csv` and `conversations.jsonl` to `data/logs/`. To delete one visit (a data-subject request; the visit id is the `conversation` column), remove its rows from both files on the share (`logs/`), for example with `research_log.prune(path, remove_conversation=ID)` on a downloaded copy, and upload them again.
 - **Staging:** `deploy/stage.sh` creates a throw-away second app `csclbot-staging` (own log folder, $2 daily cap); the one used for the 1 Dec 2026 release was deleted afterwards. Delete with `az containerapp delete -g rg-csclbot -n csclbot-staging --yes` and remove `staging/` on the share.
 - **Rollback to the Gradio version:** `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:20261130-1425` (its environment variables are not needed; the Turnstile and Brave variables are ignored).
 - **Policy text:** `src/web/about.html` (version in `src/server.py`, `POLICY_VERSION`). Change the version when the text changes materially.
@@ -99,7 +99,7 @@ Not necessary for the app to work: the MaxMind route (bundled `GeoLite2-Country.
 
 - HTTPS only; secrets stored as Azure secrets; the container runs as a non-root user.
 - Entry: "I agree and continue" (GDPR consent), Cloudflare Turnstile, a signed 6-hour session token bound to the visitor, a honeypot field and a 2-second minimum before a question; globally 20 questions a minute.
-- Per visitor: 8 questions per hour and 30 per day; over-long questions refused; conversations end after 8 questions.
+- Per visitor: 8 questions per hour and 30 per day; over-long questions refused.
 - Web search: at most 30 Brave searches a day for everybody together (`BRAVE_DAILY_CAP`); Brave results are never logged.
 - Daily spend cap ($5 by default, `CSCLBOT_DAILY_SPEND_CAP_USD`), kept on the persistent share so a restart does not reset it.
 - The visitor's address is taken from the entry the Azure proxy appended to `X-Forwarded-For` (`CSCLBOT_PROXY_HOPS=1`), so a visitor cannot dodge the limit by forging the header. The address is stored only as a salted hash.

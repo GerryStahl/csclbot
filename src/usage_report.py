@@ -37,7 +37,7 @@ def main() -> None:
     print(f"answers with unverified quotations: {(ans.quote_problems != '').sum()}")
     if "conversation" in ans.columns and (ans.conversation != "").any():
         turns = ans[ans.conversation != ""].groupby("conversation").size()
-        print(f"conversations: {len(turns)}; mean questions per conversation: {turns.mean():.1f}; "
+        print(f"visits (column conversation): {len(turns)}; mean questions per visit: {turns.mean():.1f}; "
               f"follow-ups rewritten for search: {(ans.searched_for != '').sum()}")
     print()
 

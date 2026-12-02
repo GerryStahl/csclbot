@@ -101,13 +101,13 @@
 <body>
 <aside>
   <div><h1>CSCLbot</h1><div class="muted" id="model"></div></div>
-  <button id="new">New conversation</button>
+  <button id="forget" title="Clears what CSCLbot remembers of your earlier questions in this visit">Forget earlier questions</button>
 
   <div class="options">
     <h2>About you</h2>
     <div class="muted" id="profilesummary" style="margin-bottom:6px">No profile. Answers use a general level.</div>
     <button id="profilebtn" class="secondary" style="width:100%">Add your profile</button>
-    <div class="muted" style="font-size:.78rem;margin-top:6px">Not saved: enter it again in future conversations.</div>
+    <div class="muted" style="font-size:.78rem;margin-top:6px">Not saved: enter it again in future visits.</div>
   </div>
 
   <div class="options" id="sources">
@@ -119,7 +119,7 @@
 </aside>
 
 <main>
-  <header><h2 id="title">New conversation</h2><span class="muted" id="left"></span></header>
+  <header><h2 id="title">Ask CSCLbot</h2><span class="muted" id="left"></span></header>
   <div id="messages"></div>
   <form class="composer" id="form" autocomplete="off">
     <textarea id="input" rows="2" maxlength="600" placeholder="Ask about computer-supported collaborative learning (Enter to send, Shift+Enter for a new line)"></textarea>
@@ -133,7 +133,7 @@
   <div class="dialog">
     <h2>Welcome to CSCLbot</h2>
     <p>CSCLbot is a <b>research prototype</b>. It searches Gerry Stahl's e-library and the ijCSCL journal and writes answers with an AI model; answers can contain mistakes. It runs on the internet, so it can use and show only text that the copyright and licences allow (see below).</p>
-    <p><b>What is stored:</b> your questions, the answers, the profile you type, the sources you choose, the approximate country and an anonymous visitor id, in a research log kept for up to 24 months. Your question, profile and retrieved passages are sent to the language model provider (Anthropic) and the service is hosted on Microsoft Azure in the United States. Nothing is saved for you: your profile and conversation disappear when you close the page.</p>
+    <p><b>What is stored:</b> your questions, the answers, the profile you type, the sources you choose, the approximate country and an anonymous visitor id, in a research log kept for up to 24 months. Your question, profile and retrieved passages are sent to the language model provider (Anthropic) and the service is hosted on Microsoft Azure in the United States. Nothing is saved for you: your profile and questions disappear when you close the page.</p>
     <p>By pressing <b>I agree and continue</b> you consent to this processing for research, as described in the full information below. You can ask for your data to be deleted at any time.</p>
     <iframe src="/about" title="Research, copyright and privacy information"></iframe>
     <div id="turnstile"></div>
@@ -150,13 +150,13 @@
 <div class="overlay hidden" id="profile">
   <div class="dialog">
     <h2>About you</h2>
-    <p class="muted">This helps CSCLbot choose the depth, vocabulary and emphasis of its answers. It does not change what is searched. <b>It is not saved</b>: it stays in this page and is lost when you close or reload it, so enter it again in future conversations. It is processed as described in the privacy information. Please do not enter sensitive personal data.</p>
+    <p class="muted">This helps CSCLbot choose the depth, vocabulary and emphasis of its answers. It does not change what is searched. <b>It is not saved</b>: it stays in this page and is lost when you close or reload it, so enter it again in future visits. It is processed as described in the privacy information. Please do not enter sensitive personal data.</p>
     <label for="p_name">Name or pseudonym (optional)</label><input type="text" id="p_name" maxlength="60">
     <label for="p_role">Role</label><input type="text" id="p_role" maxlength="120" placeholder="e.g. doctoral student, teacher, researcher, designer">
     <label for="p_experience">Experience with CSCL</label>
     <select id="p_experience"><option value="">(not stated)</option><option>New to CSCL</option><option>Some experience</option><option>Experienced researcher or practitioner</option></select>
     <label for="p_interests">Interests</label><textarea id="p_interests" rows="2" maxlength="400" placeholder="e.g. group cognition, scripts, learning analytics, teacher orchestration"></textarea>
-    <label for="p_focus">Focus of this conversation</label><textarea id="p_focus" rows="2" maxlength="400" placeholder="e.g. preparing a literature review on AI in collaborative learning"></textarea>
+    <label for="p_focus">Focus of this visit</label><textarea id="p_focus" rows="2" maxlength="400" placeholder="e.g. preparing a literature review on AI in collaborative learning"></textarea>
     <div class="buttons"><button class="secondary" id="p_clear">Clear</button><button class="secondary" id="p_copy">Copy as text</button><button class="secondary" id="p_cancel">Cancel</button><button id="p_save">Use this profile</button></div>
   </div>
 </div>
@@ -196,14 +196,14 @@ function markdown(src) {
 
 
 // --- state
-let token = null, conversation = null, busy = false, questionsLeft = 8, profile = {}, policyVersion = "";
+let token = null, visit = null, busy = false, questionsLeft = 8, profile = {}, policyVersion = "";
 const SOURCES = [
   { id: "ijcscl", label: "ijCSCL articles", level: "balanced", help: "The 470 articles, editorials and corrections of the International Journal of Computer-Supported Collaborative Learning (2006-2025). CSCLbot has a short summary of every article, the full text of the open-access ones (Creative Commons) and a page-level keyword index for rare words. Cited with APA references and page numbers. <b>Level:</b> how close a passage must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best few, however distant." },
   { id: "elibrary", label: "Stahl eLibrary", level: "balanced", help: "Gerry Stahl's 22 e-library volumes (337 chapters): the text in short passages with book page numbers, and a summary of each chapter. A chapter is cited by the year the essay was first published, and the reference names its volume. <b>Level:</b> as for the ijCSCL articles." },
   { id: "ai_papers", label: "AI papers", level: "balanced", help: "58 papers, preprints and web pages on large language models and AI (interpretability, reasoning, memory, alignment, cognitive architectures). Open-licence papers are searched in full text, with page numbers; for the others CSCLbot has short summaries of each section and a page-level keyword index, never the text. Cited as (Author, year, pages). <b>Level:</b> as for the ijCSCL articles." },
   { id: "web", label: "Web search", level: "balanced", noLevel: true, help: "Up to five results from the open web (Brave Search): title, link and a short snippet, never the page itself. Reliability varies, so the answer says when a claim rests on a web page. Your question is sent to Brave Search without your name or profile. Results are shown only for this question and are not stored; a daily allowance applies to all visitors together." },
   { id: "papers", label: "Papers search", level: "balanced", noLevel: true, help: "Scholarly papers on any topic from OpenAlex, ERIC, Crossref and arXiv: authors, year, venue, link and abstract (not the paper). The answer can point you to them and cites them as (Author, year). Your question is sent to those services without your name or profile." },
-  { id: "recall", label: "Past chat sessions", level: "balanced", help: "Earlier questions and answers of <b>this visit</b>, if they are relevant to the new question: those from other conversations you started in this browser tab, and the older questions of the current conversation (Claude sees only its last three questions on its own). They are context only, never a source for a claim. They are kept only in the server's memory for about two hours and are not saved for later visits (CSCLbot cannot tell who you are, so it cannot remember you across visits). <b>Level:</b> how close an earlier exchange must be to your question. Strict: close matches only. Balanced: also related ones. Off: the best three, however distant. Use it together with another source." },
+  { id: "earlier", label: "Earlier questions", level: "balanced", help: "What CSCLbot knows of your earlier questions in <b>this visit</b> (this browser tab). Ticked: it is given your last three questions and answers (a follow-up such as \"and how do they support it?\" depends on them) and, if relevant to the new question, up to three older ones. They are context only, never a source for a claim, and the answer lists exactly which were used. Unticked: every question stands alone. They are kept only in the server's memory for about two hours (or until you press \"Forget earlier questions\") and are not saved for later visits: CSCLbot cannot tell who you are, so it cannot remember you across visits. <b>Level:</b> how close an older question must be to the new one. Strict: close matches only. Balanced: also related ones. Off: the best three, however distant. Use it together with another source." },
 ];
 const LEVELS = [["strict", "Strict"], ["balanced", "Balanced"], ["off", "Off"]];
 const EXAMPLES = [
@@ -234,8 +234,8 @@ function buildSources(state) {
       if (!open) row.classList.add("open");
     });
   }
-  const first = $("src_ijcscl"), second = $("src_elibrary");
-  for (const c of [first, second]) { c.checked = true; c.dispatchEvent(new Event("change")); }
+  const first = $("src_ijcscl"), second = $("src_elibrary"), third = $("src_earlier");
+  for (const c of [first, second, third]) { c.checked = true; c.dispatchEvent(new Event("change")); }
 }
 document.addEventListener("click", (e) => { if (!e.target.closest(".tipbox")) document.querySelectorAll(".opt.open").forEach((r) => r.classList.remove("open")); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") document.querySelectorAll(".opt.open").forEach((r) => r.classList.remove("open")); });
@@ -261,7 +261,7 @@ function foundHtml(items) {
     + (r.passages || []).map((p) => `<blockquote><small class="kind">${esc(KIND[p.kind] || "passage")}</small><br>${esc(p.text)}</blockquote>`).join("") + "</li>").join("") + "</ol>";
 }
 function optionsLine(sources, usedProfile) {
-  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", ai_papers: "AI papers", web: "Web search", papers: "Papers search", recall: "Past chat sessions" };
+  const names = { ijcscl: "ijCSCL articles", elibrary: "Stahl eLibrary", ai_papers: "AI papers", web: "Web search", papers: "Papers search", earlier: "Earlier questions" };
   const on = Object.keys(names).filter((k) => sources[k]).map((k) => `${names[k]}${["web", "papers"].includes(k) ? "" : ` (${sources[k]})`}`);
   return `<div class="searched">Sources: ${on.join(", ") || "none"}${usedProfile ? " &middot; profile used" : ""}</div>`;
 }
@@ -278,15 +278,15 @@ function resultHtml(e) {
     const items = (e.retrieved || []).filter((r) => r.group === g);
     if ((e.sources || {})[key]) h += section(`Sources found: ${name} (${items.length})`, foundHtml(items));
   }
-  if ((e.sources || {}).recall) {
-    const past = (e.recalled || []).map((r) => `<li><strong>${esc(r.q)}</strong> <span class="muted">(similarity ${r.similarity})</span><br><span class="muted">${esc(r.a)}</span></li>`).join("");
-    h += section(`Earlier in this visit: Past chat sessions (${(e.recalled || []).length})`, past ? `<ol>${past}</ol>` : '<div class="muted">No earlier conversation of this visit was close enough.</div>');
+  if ((e.sources || {}).earlier) {
+    const past = (e.earlier || []).map((r) => `<li><strong>${esc(r.q)}</strong> <span class="muted">(${r.kind === "recent" ? "recent" : "relevant"}; similarity ${r.similarity})</span><br><span class="muted">${esc(r.a)}</span></li>`).join("");
+    h += section(`Earlier questions used (${(e.earlier || []).length})`, past ? `<ol>${past}</ol>` : '<div class="muted">No earlier questions in this visit yet.</div>');
   }
   return h;
 }
 function setLeft(left) {
   questionsLeft = left;
-  $("left").textContent = left > 0 ? `${left} question${left === 1 ? "" : "s"} left in this conversation` : "This conversation is full. Start a new one.";
+  $("left").textContent = left > 0 ? `${left} question${left === 1 ? "" : "s"} left this hour` : "Hourly limit reached. Please wait a little.";
   $("send").disabled = busy || left <= 0;
 }
 function showExamples() {
@@ -299,27 +299,27 @@ function showExamples() {
   }
 }
 
-// --- the entry gate, conversations and questions
+// --- the entry gate, visits and questions
 async function api(path, options = {}) {
   const headers = { "Content-Type": "application/json", ...(token ? { "X-Session-Token": token } : {}) };
   return fetch(path, { ...options, headers });
 }
-async function newConversation() {
-  const r = await (await api("/api/conversation", { method: "POST" })).json();
+async function enterVisit() {
+  const r = await (await api("/api/visit", { method: "POST" })).json();
   if (!r.ok) { sessionStorage.removeItem("csclbot_token"); location.reload(); return; }
-  conversation = r.conversation;
-  $("messages").innerHTML = ""; $("title").textContent = "New conversation";
-  $("foot").textContent = `Conversation id: ${conversation} (quote it if you ask for your data to be removed). Answers are written by an AI model (${modelName}) from the retrieved sources and can contain mistakes. Check the cited sources before relying on them.`;
-  setLeft(maxTurns); showExamples();
+  visit = r.visit;
+  $("messages").innerHTML = "";
+  $("foot").textContent = `Visit id: ${visit} (quote it if you ask for your data to be removed). Answers are written by an AI model (${modelName}) from the retrieved sources and can contain mistakes. Check the cited sources before relying on them.`;
+  setLeft(r.left); showExamples();
 }
-let modelName = "", maxTurns = 8, turnstileToken = "";
+let modelName = "", turnstileToken = "";
 async function boot() {
   const s = await (await fetch("/api/state")).json();
   $("model").textContent = "Research prototype";
-  modelName = s.model; maxTurns = s.limits.max_turns; policyVersion = s.policy_version;
+  modelName = s.model; policyVersion = s.policy_version;
   buildSources(s);
   token = sessionStorage.getItem("csclbot_token");
-  if (token) { $("entry").classList.add("hidden"); await newConversation(); return; }
+  if (token) { $("entry").classList.add("hidden"); await enterVisit(); return; }
   if (s.gate.type === "turnstile") {
     $("agree").disabled = true;
     const script = document.createElement("script");
@@ -333,9 +333,14 @@ $("agree").onclick = async () => {
   const r = await (await fetch("/api/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ agree: true, turnstile: turnstileToken }) })).json();
   if (!r.ok) { $("entryerror").textContent = r.message; $("agree").disabled = false; return; }
   token = r.token; sessionStorage.setItem("csclbot_token", token);
-  $("entry").classList.add("hidden"); await newConversation();
+  $("entry").classList.add("hidden"); await enterVisit();
 };
-$("new").onclick = () => { if (token) newConversation(); };
+$("forget").onclick = async () => {
+  if (!token || busy) return;
+  await api("/api/forget", { method: "POST" });
+  $("messages").innerHTML = ""; showExamples();
+  const note = bubble("assistant"); note.innerHTML = '<span class="muted">Earlier questions forgotten: the next question starts fresh.</span>';
+};
 $("aboutbtn").onclick = () => $("about").classList.remove("hidden");
 $("aboutclose").onclick = () => $("about").classList.add("hidden");
 
@@ -358,7 +363,7 @@ $("p_save").onclick = () => {
 
 async function send() {
   const text = $("input").value.trim();
-  if (!text || busy || questionsLeft <= 0 || !conversation) return;
+  if (!text || busy || questionsLeft <= 0 || !visit) return;
   const ticked = ["ijcscl", "elibrary", "ai_papers", "web", "papers"].some((id) => $("src_" + id).checked);
   if (!ticked) { alert("Please tick at least one source."); return; }
   busy = true; $("send").disabled = true; $("input").value = "";
@@ -368,8 +373,8 @@ async function send() {
   reply.innerHTML = '<span class="muted">Searching...</span>';
   try {
     const response = await api("/api/chat", { method: "POST", body: JSON.stringify({
-      message: text, conversation, profile, website: $("website").value,
-      recall: $("src_recall").checked, recall_level: $("lvl_recall").value,
+      message: text, profile, website: $("website").value,
+      earlier: $("src_earlier").checked, earlier_level: $("lvl_earlier").value,
       ijcscl: $("src_ijcscl").checked, ijcscl_level: $("lvl_ijcscl").value,
       elibrary: $("src_elibrary").checked, elibrary_level: $("lvl_elibrary").value,
       ai_papers: $("src_ai_papers").checked, ai_papers_level: $("lvl_ai_papers").value,
@@ -389,7 +394,6 @@ async function send() {
           else if (e.type === "error") reply.innerHTML = `<span class="error">${esc(e.message)}</span>`;
           else if (e.type === "result") {
             reply.innerHTML = resultHtml(e); setLeft(e.left);
-            if ($("title").textContent === "New conversation") $("title").textContent = text.slice(0, 60);
           }
           $("messages").scrollTop = $("messages").scrollHeight;
         }

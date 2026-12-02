@@ -21,6 +21,7 @@ import external  # noqa: E402
 import gate  # noqa: E402
 import research_log  # noqa: E402
 import server  # noqa: E402
+from recall import SessionMemory  # noqa: E402
 
 
 class FakeModel:
@@ -62,11 +63,11 @@ def client(monkeypatch):
 def enter(client):
     reply = client.post("/api/start", json={"agree": True}).json()
     assert reply["ok"]
-    return reply["token"], reply["conversation"]
+    return reply["token"], reply["visit"]
 
 
-def ask(client, token, conversation, **extra):
-    body = {"message": "What is group cognition?", "conversation": conversation, "elibrary": True, **extra}
+def ask(client, token, visit, **extra):
+    body = {"message": "What is group cognition?", "elibrary": True, **extra}
     response = client.post("/api/chat", json=body, headers={"X-Session-Token": token})
     return [json.loads(line) for line in response.text.splitlines() if line]
 
@@ -76,7 +77,7 @@ def test_gate_tokens_reject_forged_expired_foreign_and_too_fast():
     assert gate.check_token(token, "abc", now=1000 + 3600) is None
     assert gate.check_token(token, "xyz", now=1000 + 3600) == "token belongs to another address"
     assert gate.check_token(token, "abc", now=1000 + 7 * 3600) == "session expired"
-    assert gate.check_token(token[:-1] + "0", "abc", now=1000 + 3600) == "bad signature"
+    assert gate.check_token(token[:-1] + ("1" if token[-1] == "0" else "0"), "abc", now=1000 + 3600) == "bad signature"
     assert gate.check_token("", "abc") == "missing or malformed session token"
     gate.MIN_SECONDS, saved = 2.0, gate.MIN_SECONDS
     try:
@@ -103,24 +104,21 @@ def test_a_question_is_answered_logged_and_uses_the_chosen_sources(client):
     profile = {"role": "teacher", "interests": "scripts <b>and</b> scaffolding", "unknown": "dropped"}
     events = ask(client, token, conversation, profile=profile, elibrary_level="strict")
     result = events[-2]
-    assert result["type"] == "result" and result["left"] == server.MAX_TURNS - 1 and result["profile_used"]
+    assert result["type"] == "result" and result["left"] == 7 and result["profile_used"]
     assert result["retrieved"][0]["cite"] == "(Stahl, 1975, p. 19)"
     query, books, articles, floors, ai = client.fake.calls[-1]
     assert (books, articles, ai) == (4, 0, 0) and floors == {"book": answer.LEVELS["strict"], "article": answer.LEVELS["balanced"], "ai": answer.AI_LEVELS["balanced"]}
     row = json.loads(research_log.LOG_FILE.read_text(encoding="utf-8").splitlines()[-1])
-    assert row["conversation"] == conversation and row["sources"] == {"recall": None, "ijcscl": None, "elibrary": "strict", "ai_papers": None, "web": None, "papers": None}
+    assert row["conversation"] == conversation and row["sources"] == {"earlier": None, "ijcscl": None, "elibrary": "strict", "ai_papers": None, "web": None, "papers": None}
     assert row["profile"] == {"role": "teacher", "interests": "scripts b and /b scaffolding"}
     assert "country" in row and "visitor" in row and "ip" not in row
 
 
-def test_global_limit_and_conversation_length_are_enforced(client, monkeypatch):
+def test_global_limit_is_enforced(client, monkeypatch):
     token, conversation = enter(client)
     monkeypatch.setattr(server, "global_limit", gate.GlobalLimit(per_minute=1))
     assert ask(client, token, conversation)[-1]["type"] == "done"
     assert "busy" in ask(client, token, conversation)[-1]["message"]
-    monkeypatch.setattr(server, "global_limit", gate.GlobalLimit(per_minute=100))
-    server.conversations[conversation]["turns"] = server.MAX_TURNS
-    assert "reached" in ask(client, token, conversation)[-1]["message"]
 
 
 def test_clean_profile_keeps_known_fields_as_short_plain_text():
@@ -202,44 +200,48 @@ def test_cloudflare_headers_are_trusted_only_when_the_app_is_behind_cloudflare(m
     assert server.client_ip(Req({**headers, "cf-connecting-ip": "not an address"})) == "172.64.0.1"
 
 
-def test_past_chat_sessions_recall_only_other_conversations_of_the_same_session(client):
-    token, first = enter(client)
-    ask(client, token, first, **{"message": "What is group cognition and shared meaning?"})
-    second = client.post("/api/conversation", headers={"X-Session-Token": token}).json()["conversation"]
-    events = ask(client, token, second, **{"message": "Tell me more about group cognition and shared meaning", "recall": True, "recall_level": "off"})
+def test_earlier_questions_give_the_last_three_and_relevant_older_ones_of_this_visit_only(client):
+    token, visit = enter(client)
+    for topic in ["alpha scripts", "beta chat", "gamma maps", "delta tutors", "epsilon pairs"]:
+        ask(client, token, visit, **{"message": f"question about {topic}"})
+    events = ask(client, token, visit, **{"message": "tell me more about alpha scripts", "earlier": True, "earlier_level": "off"})
     result = next(e for e in events if e["type"] == "result")
-    assert [r["q"] for r in result["recalled"]] == ["What is group cognition and shared meaning?"] and result["sources"]["recall"] == "off"
-    # the same conversation is not recalled (its last turns are already in the history), an unrelated question finds nothing
-    same = next(e for e in ask(client, token, second, **{"message": "Tell me more about group cognition and shared meaning", "recall": True, "recall_level": "off"}) if e["type"] == "result")
-    assert [r["q"] for r in same["recalled"]] == ["What is group cognition and shared meaning?"]
-    unrelated = next(e for e in ask(client, token, second, **{"message": "zebra quantum banana", "recall": True, "recall_level": "strict"}) if e["type"] == "result")
-    assert unrelated["recalled"] == []
-    # another browser session has its own, empty memory
-    other_token, other = enter(client)
-    other_result = next(e for e in ask(client, other_token, other, **{"message": "group cognition and shared meaning", "recall": True, "recall_level": "off"}) if e["type"] == "result")
-    assert other_result["recalled"] == []
-    # recall alone is not a source
-    alone = ask(client, token, second, **{"message": "group cognition", "recall": True, "elibrary": False})
-    assert "another source" in alone[-1]["message"]
+    got = [(r["kind"], r["q"]) for r in result["earlier"]]
+    # older ones first (best match first), then the last three in order, whatever their topic
+    assert got[:2] == [("relevant", "question about alpha scripts"), ("relevant", "question about beta chat")]
+    assert got[2:] == [("recent", "question about gamma maps"), ("recent", "question about delta tutors"), ("recent", "question about epsilon pairs")]
+    assert result["sources"]["earlier"] == "off"
+    # unticked: every question stands alone
+    alone = next(e for e in ask(client, token, visit, **{"message": "tell me more about beta chat"}) if e["type"] == "result")
+    assert alone["earlier"] == [] and alone["sources"]["earlier"] is None
 
 
-def test_a_long_conversation_can_recall_its_questions_older_than_the_last_three():
-    from recall import SessionMemory
+def test_forgetting_and_other_visits_and_earlier_questions_as_the_only_source(client):
+    token, visit = enter(client)
+    ask(client, token, visit, **{"message": "group cognition and shared meaning"})
+    assert client.post("/api/visit", headers={"X-Session-Token": token}).json()["visit"] == visit  # a reload keeps the visit id
+    next_q = {"message": "group cognition and shared meaning again", "earlier": True, "earlier_level": "off"}
+    assert [r["q"] for r in next(e for e in ask(client, token, visit, **next_q) if e["type"] == "result")["earlier"]][0] == "group cognition and shared meaning"
+    assert client.post("/api/forget", headers={"X-Session-Token": token}).json() == {"ok": True}
+    assert next(e for e in ask(client, token, visit, **next_q) if e["type"] == "result")["earlier"] == []
+    other_token, other_visit = enter(client)  # another browser tab: its own, empty memory
+    assert other_visit != visit
+    assert next(e for e in ask(client, other_token, other_visit, **next_q) if e["type"] == "result")["earlier"] == []
+    assert "also tick a source" in ask(client, token, visit, **{"message": "group cognition", "earlier": True, "elibrary": False})[-1]["message"]
 
+
+def test_session_memory_picks_older_questions_by_relevance_and_always_keeps_the_last_three():
     model = FakeModel()
     memory = SessionMemory(lambda text, kind: model.encode(text))
     for n, topic in enumerate(["alpha scripts", "beta chat", "gamma maps", "delta tutors", "epsilon pairs"], 1):
-        memory.remember("tok", "c1", f"question about {topic}", f"answer {n} about {topic}")
-    found = memory.recall("tok", "c1", "tell me more about alpha scripts", "off", skip_recent=3)
-    assert [r["q"] for r in found] == ["question about alpha scripts", "question about beta chat"]  # turns 4-5 are in the history already
-    assert memory.recall("tok", "c1", "alpha scripts", "off", skip_recent=5) == []
-
-
-def test_recall_in_one_long_conversation_skips_the_last_three_turns(client):
-    token, conversation = enter(client)
-    topics = ["alpha scripts", "beta chat", "gamma maps", "delta tutors", "epsilon pairs"]
-    for topic in topics:
-        ask(client, token, conversation, **{"message": f"question about {topic}"})
-    events = ask(client, token, conversation, **{"message": "tell me more about alpha scripts", "recall": True, "recall_level": "off"})
-    result = next(e for e in events if e["type"] == "result")
-    assert [r["q"] for r in result["recalled"]] == ["question about alpha scripts", "question about beta chat"]
+        memory.remember("tok", f"question about {topic}", f"answer {n} about {topic}")
+    assert memory.turns("tok") == 5
+    found = memory.earlier("tok", "tell me more about alpha scripts", "off")
+    assert [(r["kind"], r["q"]) for r in found] == [
+        ("relevant", "question about alpha scripts"), ("relevant", "question about beta chat"),
+        ("recent", "question about gamma maps"), ("recent", "question about delta tutors"), ("recent", "question about epsilon pairs")]
+    unrelated = memory.earlier("tok", "zebra quantum banana", "strict")  # a distant question still gets the last three, but no older ones
+    assert [r["kind"] for r in unrelated] == ["recent", "recent", "recent"]
+    memory.forget("tok")
+    assert memory.earlier("tok", "alpha scripts", "off") == [] and memory.turns("tok") == 5
+    assert SessionMemory.visit_id("tok") == SessionMemory.visit_id("tok") != SessionMemory.visit_id("other")

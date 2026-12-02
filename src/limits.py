@@ -60,6 +60,15 @@ class Limiter:
             q.append(now)
         return None
 
+    def remaining(self, client: str, now: float | None = None) -> int:
+        """Questions this visitor may still ask this hour (and today, whichever is lower)."""
+        now = time.time() if now is None else now
+        with self.lock:
+            q = self.hits[client]
+            hour = sum(1 for t in q if now - t <= 3600)
+            day = sum(1 for t in q if now - t <= 86400)
+        return max(0, min(self.hourly - hour, self.daily - day))
+
     def record(self, input_tokens: int, output_tokens: int) -> float:
         usd = cost_usd(input_tokens, output_tokens)
         with self.lock:

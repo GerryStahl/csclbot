@@ -156,6 +156,8 @@ def article_items(refs: dict) -> list[dict]:
     ref_ids = {d["corpus"]["record_id"]: d["id"] for d in refs["documents"] if d["id"].startswith("ijcscl:")}
     items = []
     for rec_id, rec in articles.items():
+        if rec_id not in ref_ids:  # a record whose reference was deleted (e.g. a duplicate): not indexed
+            continue
         summary = (rec.get("summary_haiku") or "").strip()
         title = ref_title(refs, ref_ids[rec_id])
         if not summary or NOTICE.search(title):

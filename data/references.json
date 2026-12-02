@@ -716,10 +716,8 @@
    "original_reference": null,
    "public": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "duplicate DOI shared with ijCSCL_1_2_6"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -867,62 +865,6 @@
    "review": {
     "status": "ok",
     "issues": []
-   }
-  },
-  {
-   "id": "ijcscl:ijCSCL_1_2_6",
-   "type": "journal_article",
-   "in_corpus": true,
-   "authors": [
-    {
-     "family": "Lee",
-     "given": "Eddy Y. C.",
-     "initials": "E. Y. C."
-    },
-    {
-     "family": "Chan",
-     "given": "Carol K. K.",
-     "initials": "C. K. K."
-    },
-    {
-     "family": "van Aalst",
-     "given": "Jan",
-     "initials": "J."
-    }
-   ],
-   "year": 2006,
-   "title": "Students assessing their own collaborative knowledge building",
-   "container": {
-    "title": "International Journal of Computer-Supported Collaborative Learning",
-    "volume": "1",
-    "issue": "1"
-   },
-   "pages": {
-    "first": "57",
-    "last": "87",
-    "display": "57–87"
-   },
-   "article_number": null,
-   "doi": "10.1007/s11412-006-6844-4",
-   "url": null,
-   "apa_md": "Lee, E. Y. C., Chan, C. K. K., & van Aalst, J. (2006). Students assessing their own collaborative knowledge building. *International Journal of Computer-Supported Collaborative Learning, 1*(1), 57–87. https://doi.org/10.1007/s11412-006-6844-4",
-   "apa": "Lee, E. Y. C., Chan, C. K. K., & van Aalst, J. (2006). Students assessing their own collaborative knowledge building. International Journal of Computer-Supported Collaborative Learning, 1(1), 57–87. https://doi.org/10.1007/s11412-006-6844-4",
-   "cite_short": "Lee et al., 2006",
-   "corpus": {
-    "project": "anniversary",
-    "record_id": "ijCSCL_1_2_6",
-    "volume": 1,
-    "issue": 2
-   },
-   "related": [],
-   "license": null,
-   "original_reference": null,
-   "public": null,
-   "review": {
-    "status": "review",
-    "issues": [
-     "volume/issue differs from ijcscl.json (1(2))"
-    ]
    }
   },
   {
@@ -30215,10 +30157,8 @@
    "original_reference": "Stahl, G. (2009). Toward a Science of Group Cognition. In G. Stahl (Ed.), Studying Virtual Math Teams (pp. 555–579). New York, NY: Springer. https://doi.org/http://dx.doi.org/10.1007/978-1-4419-0228-3_28",
    "public": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "end_page_estimated (from page count; chapter not followed by a matched chapter)"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -34623,10 +34563,8 @@
    "original_reference": "Stahl, G. (2017). Group practices: A new way of viewing CSCL. International Journal of Computer-Supported Collaborative Learning, 12(1), 113–126, Article 11. https://doi.org/10.1007/s11412-016-9227-5",
    "public": null,
    "review": {
-    "status": "review",
-    "issues": [
-     "chapter_reference DOI 10.1007/s11412-016-9227-5 differs from the matched article's DOI 10.1007/s11412-017-9251-0"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {

@@ -12,10 +12,11 @@ Every question is logged to usage.csv (src/usage_log.py) and conversations.jsonl
 
 Run: ANTHROPIC_API_KEY=... .venv/bin/uvicorn server:app --app-dir src --port 7860
 Preview without a language model (lists the retrieved passages): CSCLBOT_PREVIEW=1 (no key needed).
-Environment: see gate.py, limits.py, usage_log.py; CSCLBOT_PROXY_HOPS (1 behind the Azure ingress).
+Environment: see gate.py, limits.py, usage_log.py; CSCLBOT_PROXY_HOPS (1 behind the Azure ingress); CSCLBOT_BEHIND_CLOUDFLARE=1 (trust CF-Connecting-IP and CF-IPCountry).
 """
 from __future__ import annotations
 
+import ipaddress
 import json
 import os
 import secrets
@@ -40,6 +41,9 @@ WEB = Path(__file__).resolve().parent / "web"
 POLICY_VERSION = "2026-12-01"
 PREVIEW = os.environ.get("CSCLBOT_PREVIEW") == "1"
 PROXY_HOPS = int(os.environ.get("CSCLBOT_PROXY_HOPS", "1"))
+# Set to 1 only when every request really comes through Cloudflare (the app's ingress is limited to Cloudflare's
+# addresses): then Cloudflare's visitor address and country headers are trusted. Otherwise they could be forged.
+BEHIND_CLOUDFLARE = os.environ.get("CSCLBOT_BEHIND_CLOUDFLARE") == "1"
 MAX_QUESTION_CHARS = 600
 MAX_TURNS = 8
 CONVERSATION_TTL = 2 * 3600
@@ -55,7 +59,13 @@ conversations: dict[str, dict] = {}  # id -> {history, turns, visitor, last}; in
 
 
 def client_ip(request: Request) -> str:
-    """Visitor address: the entry the trusted proxy appended to X-Forwarded-For (earlier ones can be forged)."""
+    """Visitor address: Cloudflare's CF-Connecting-IP when behind Cloudflare, else the entry the trusted proxy
+    appended to X-Forwarded-For (earlier ones can be forged)."""
+    if BEHIND_CLOUDFLARE:
+        try:
+            return str(ipaddress.ip_address(request.headers.get("cf-connecting-ip", "").strip()))
+        except ValueError:
+            pass
     forwarded = [p.strip() for p in request.headers.get("x-forwarded-for", "").split(",") if p.strip()]
     if forwarded:
         return forwarded[-PROXY_HOPS] if len(forwarded) >= PROXY_HOPS else forwarded[0]
@@ -136,7 +146,7 @@ def state() -> dict:
 @app.post("/api/start")
 def start(body: Start, request: Request) -> dict:
     ip = client_ip(request)
-    who = {"country": country_for(ip, dict(request.headers)), "visitor": visitor_id(ip)}
+    who = {"country": country_for(ip, dict(request.headers) if BEHIND_CLOUDFLARE else {}), "visitor": visitor_id(ip)}
     if not body.agree:
         return {"ok": False, "message": "Please read the information and press the agree button to continue."}
     if not gate.verify_turnstile(body.turnstile, ip):
@@ -194,7 +204,7 @@ def chat(body: Chat, request: Request) -> StreamingResponse:
 
 def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     ip = client_ip(request)
-    who = {"country": country_for(ip, dict(request.headers)), "visitor": visitor_id(ip), "conversation": body.conversation}
+    who = {"country": country_for(ip, dict(request.headers) if BEHIND_CLOUDFLARE else {}), "visitor": visitor_id(ip), "conversation": body.conversation}
     question = body.message.strip()
     sources = {
         "ijcscl": body.ijcscl_level if body.ijcscl else None, "elibrary": body.elibrary_level if body.elibrary else None,

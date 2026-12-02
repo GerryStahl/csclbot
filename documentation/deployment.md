@@ -73,6 +73,28 @@ After changing the index (`src/build_index.py`, `src/build_keyword_index.py`), r
 - **Rollback to the Gradio version:** `az containerapp update -g rg-csclbot -n csclbot --image acrcsclbotgs7k2.azurecr.io/csclbot:20261130-1425` (its environment variables are not needed; the Turnstile and Brave variables are ignored).
 - **Policy text:** `src/web/about.html` (version in `src/server.py`, `POLICY_VERSION`). Change the version when the text changes materially.
 
+## Cloudflare proxy (optional; code ready, not switched on)
+
+Purpose: the visitor's country comes from Cloudflare's `CF-IPCountry` header instead of the bundled MaxMind GeoLite2 file (which needs a MaxMind account and
+regular updates), and Cloudflare adds DDoS protection and hides the Azure address. The app trusts the Cloudflare headers **only** when `CSCLBOT_BEHIND_CLOUDFLARE=1`
+(otherwise anybody could forge them); `deploy/enable_cloudflare.sh` sets that and limits the app's ingress to Cloudflare's address ranges.
+
+What it needs (decisions and clicks on your side, about an hour):
+
+1. **Cloudflare needs the whole domain's DNS** (the free plan has no per-subdomain setup). `gerrystahl.net` is now served by DreamHost (website and e-mail), so
+   in Cloudflare: *Add a site* `gerrystahl.net` (Free plan); check that its automatic import of the DNS records is complete (compare with the DreamHost DNS page:
+   A for `@`/`www`, **MX** `mx1/mx2.dreamhost.com`, the **TXT** records for SPF and DKIM, `asuid.csclbot`); keep every mail and website record **DNS only** (grey cloud);
+   only `csclbot` is proxied (orange cloud).
+2. Change the nameservers at the registrar (DreamHost, Domains, Manage Domains, DNS) to the two Cloudflare ones. Mail and website keep working as long as the records match.
+3. Cloudflare: SSL/TLS mode **Full (strict)**. Azure's certificate for `csclbot.gerrystahl.net` is accepted as it is.
+   **Certificate renewal:** Azure renews its free certificate by checking that the CNAME points at the app; a proxied CNAME hides that. Either switch the `csclbot` record to grey
+   (DNS only) for a day shortly before the certificate expires (May 2027), or upload a free Cloudflare Origin Certificate to the container app (valid for 15 years) and use it instead.
+4. When `https://csclbot.gerrystahl.net` works through the proxy (orange cloud): `deploy/enable_cloudflare.sh`. Afterwards the `*.azurecontainerapps.io` address no longer answers.
+   `deploy/enable_cloudflare.sh off` undoes it.
+5. In Cloudflare, Turnstile keeps working unchanged; optional extras on the free plan: Security level, a rate-limit rule on `/api/chat`.
+
+Not necessary for the app to work: the MaxMind route (bundled `GeoLite2-Country.mmdb`) stays as the fallback when the header is absent.
+
 ## Safeguards
 
 - HTTPS only; secrets stored as Azure secrets; the container runs as a non-root user.

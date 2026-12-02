@@ -1,6 +1,6 @@
 {
  "schema_version": "2.0",
- "generated": "2026-12-01",
+ "generated": "2026-12-02",
  "generated_from": "elibrary/references/books.csv and documents.csv (edit those, not this file)",
  "style": "APA 7, with the volume cited after the essay's own year",
  "books": [
@@ -38472,7 +38472,7 @@
      "initials": "G."
     }
    ],
-   "year": 2017,
+   "year": 2018,
    "title": "Restoration of the Founding Homestead of Chatham",
    "container": {
     "title": "Proposals for Research",
@@ -38487,9 +38487,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2017). Restoration of the Founding Homestead of Chatham. In Stahl, G. (2010). *Proposals for Research* (pp. 19–27). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2017). Restoration of the Founding Homestead of Chatham. In Stahl, G. (2010). Proposals for Research (pp. 19–27). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2017",
+   "apa_md": "Stahl, G. (2018). Restoration of the Founding Homestead of Chatham. In Stahl, G. (2010). *Proposals for Research* (pp. 19–27). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2018). Restoration of the Founding Homestead of Chatham. In Stahl, G. (2010). Proposals for Research (pp. 19–27). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2018",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38601,7 +38601,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2011,
    "title": "DR K-12: Computer-Supported Math Discourse Among Teachers and Students",
    "container": {
     "title": "Proposals for Research",
@@ -38616,9 +38616,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). DR K-12: Computer-Supported Math Discourse Among Teachers and Students. In Stahl, G. (2010). *Proposals for Research* (pp. 75–109). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). DR K-12: Computer-Supported Math Discourse Among Teachers and Students. In Stahl, G. (2010). Proposals for Research (pp. 75–109). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2011). DR K-12: Computer-Supported Math Discourse Among Teachers and Students. In Stahl, G. (2010). *Proposals for Research* (pp. 75–109). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2011). DR K-12: Computer-Supported Math Discourse Among Teachers and Students. In Stahl, G. (2010). Proposals for Research (pp. 75–109). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2011",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38644,7 +38644,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2009,
    "title": "ONR: Theories and Models of Group Cognition",
    "container": {
     "title": "Proposals for Research",
@@ -38659,9 +38659,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). ONR: Theories and Models of Group Cognition. In Stahl, G. (2010). *Proposals for Research* (pp. 110–141). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). ONR: Theories and Models of Group Cognition. In Stahl, G. (2010). Proposals for Research (pp. 110–141). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2009). ONR: Theories and Models of Group Cognition. In Stahl, G. (2010). *Proposals for Research* (pp. 110–141). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2009). ONR: Theories and Models of Group Cognition. In Stahl, G. (2010). Proposals for Research (pp. 110–141). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2009",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38687,7 +38687,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2009,
    "title": "ALT: Dynamic Support for Virtual Math Teams",
    "container": {
     "title": "Proposals for Research",
@@ -38702,9 +38702,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). ALT: Dynamic Support for Virtual Math Teams. In Stahl, G. (2010). *Proposals for Research* (pp. 142–173). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). ALT: Dynamic Support for Virtual Math Teams. In Stahl, G. (2010). Proposals for Research (pp. 142–173). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2009). ALT: Dynamic Support for Virtual Math Teams. In Stahl, G. (2010). *Proposals for Research* (pp. 142–173). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2009). ALT: Dynamic Support for Virtual Math Teams. In Stahl, G. (2010). Proposals for Research (pp. 142–173). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2009",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38730,7 +38730,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2005,
    "title": "SLC: Engaged Learning in Online Communities",
    "container": {
     "title": "Proposals for Research",
@@ -38745,9 +38745,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). SLC: Engaged Learning in Online Communities. In Stahl, G. (2010). *Proposals for Research* (pp. 174–203). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). SLC: Engaged Learning in Online Communities. In Stahl, G. (2010). Proposals for Research (pp. 174–203). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2005). SLC: Engaged Learning in Online Communities. In Stahl, G. (2010). *Proposals for Research* (pp. 174–203). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2005). SLC: Engaged Learning in Online Communities. In Stahl, G. (2010). Proposals for Research (pp. 174–203). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2005",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38773,7 +38773,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2003,
    "title": "ITR: Catalyzing & Nurturing Online Workgroups to Power Virtual Learning Communities",
    "container": {
     "title": "Proposals for Research",
@@ -38788,9 +38788,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). ITR: Catalyzing & Nurturing Online Workgroups to Power Virtual Learning Communities. In Stahl, G. (2010). *Proposals for Research* (pp. 204–235). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). ITR: Catalyzing & Nurturing Online Workgroups to Power Virtual Learning Communities. In Stahl, G. (2010). Proposals for Research (pp. 204–235). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2003). ITR: Catalyzing & Nurturing Online Workgroups to Power Virtual Learning Communities. In Stahl, G. (2010). *Proposals for Research* (pp. 204–235). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2003). ITR: Catalyzing & Nurturing Online Workgroups to Power Virtual Learning Communities. In Stahl, G. (2010). Proposals for Research (pp. 204–235). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2003",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38816,7 +38816,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2003,
    "title": "NSDL: Collaboration Services for the Math Forum Digital Library",
    "container": {
     "title": "Proposals for Research",
@@ -38831,9 +38831,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). NSDL: Collaboration Services for the Math Forum Digital Library. In Stahl, G. (2010). *Proposals for Research* (pp. 236–271). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). NSDL: Collaboration Services for the Math Forum Digital Library. In Stahl, G. (2010). Proposals for Research (pp. 236–271). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2003). NSDL: Collaboration Services for the Math Forum Digital Library. In Stahl, G. (2010). *Proposals for Research* (pp. 236–271). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2003). NSDL: Collaboration Services for the Math Forum Digital Library. In Stahl, G. (2010). Proposals for Research (pp. 236–271). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2003",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38902,7 +38902,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 2000,
    "title": "New Media to Support Collaborative Knowledge Building: Beyond Consumption and Chat",
    "container": {
     "title": "Proposals for Research",
@@ -38917,9 +38917,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). New Media to Support Collaborative Knowledge Building: Beyond Consumption and Chat. In Stahl, G. (2010). *Proposals for Research* (pp. 279–284). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). New Media to Support Collaborative Knowledge Building: Beyond Consumption and Chat. In Stahl, G. (2010). Proposals for Research (pp. 279–284). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (2000). New Media to Support Collaborative Knowledge Building: Beyond Consumption and Chat. In Stahl, G. (2010). *Proposals for Research* (pp. 279–284). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (2000). New Media to Support Collaborative Knowledge Building: Beyond Consumption and Chat. In Stahl, G. (2010). Proposals for Research (pp. 279–284). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 2000",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -38945,7 +38945,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 1999,
    "title": "Interoperability among Knowledge-Building Environments",
    "container": {
     "title": "Proposals for Research",
@@ -38960,9 +38960,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). Interoperability among Knowledge-Building Environments. In Stahl, G. (2010). *Proposals for Research* (pp. 285–288). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). Interoperability among Knowledge-Building Environments. In Stahl, G. (2010). Proposals for Research (pp. 285–288). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (1999). Interoperability among Knowledge-Building Environments. In Stahl, G. (2010). *Proposals for Research* (pp. 285–288). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (1999). Interoperability among Knowledge-Building Environments. In Stahl, G. (2010). Proposals for Research (pp. 285–288). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 1999",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -39160,7 +39160,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 1999,
    "title": "POW! (Perspectives On the Web)",
    "container": {
     "title": "Proposals for Research",
@@ -39175,9 +39175,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). POW! (Perspectives On the Web). In Stahl, G. (2010). *Proposals for Research* (pp. 364–373). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). POW! (Perspectives On the Web). In Stahl, G. (2010). Proposals for Research (pp. 364–373). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (1999). POW! (Perspectives On the Web). In Stahl, G. (2010). *Proposals for Research* (pp. 364–373). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (1999). POW! (Perspectives On the Web). In Stahl, G. (2010). Proposals for Research (pp. 364–373). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 1999",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -39203,7 +39203,7 @@
      "initials": "G."
     }
    ],
-   "year": 2010,
+   "year": 1999,
    "title": "The Research CyberStudio: Supporting Researchers as LifeLong Learners",
    "container": {
     "title": "Proposals for Research",
@@ -39218,9 +39218,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/proposals",
-   "apa_md": "Stahl, G. (2010). The Research CyberStudio: Supporting Researchers as LifeLong Learners. In Stahl, G. (2010). *Proposals for Research* (pp. 374–381). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "apa": "Stahl, G. (2010). The Research CyberStudio: Supporting Researchers as LifeLong Learners. In Stahl, G. (2010). Proposals for Research (pp. 374–381). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
-   "cite_short": "Stahl, 2010",
+   "apa_md": "Stahl, G. (1999). The Research CyberStudio: Supporting Researchers as LifeLong Learners. In Stahl, G. (2010). *Proposals for Research* (pp. 374–381). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "apa": "Stahl, G. (1999). The Research CyberStudio: Supporting Researchers as LifeLong Learners. In Stahl, G. (2010). Proposals for Research (pp. 374–381). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/proposals",
+   "cite_short": "Stahl, 1999",
    "corpus": {
     "project": "elibrary",
     "book_number": 17,
@@ -40063,7 +40063,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2018,
    "title": "Introducing Theoretical Investigations",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40078,9 +40078,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Introducing Theoretical Investigations. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 12–19). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Introducing Theoretical Investigations. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 12–19). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2018). Introducing Theoretical Investigations. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 12–19). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2018). Introducing Theoretical Investigations. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 12–19). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2018",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40111,7 +40111,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2018,
    "title": "Investigation 1. Advancing a CSCL Vision",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40126,9 +40126,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 1. Advancing a CSCL Vision. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 20–55). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 1. Advancing a CSCL Vision. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 20–55). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2018). Investigation 1. Advancing a CSCL Vision. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 20–55). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2018). Investigation 1. Advancing a CSCL Vision. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 20–55). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2018",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40154,7 +40154,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2018,
    "title": "Investigation 2. A Theory of Group Cognition in CSCL",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40169,9 +40169,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 2. A Theory of Group Cognition in CSCL. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 56–110). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 2. A Theory of Group Cognition in CSCL. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 56–110). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2018). Investigation 2. A Theory of Group Cognition in CSCL. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 56–110). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2018). Investigation 2. A Theory of Group Cognition in CSCL. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 56–110). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2018",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40197,7 +40197,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2016,
    "title": "Investigation 15. A Paradigmatic Unit of Analysis",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40212,9 +40212,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 15. A Paradigmatic Unit of Analysis. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 123–154). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 15. A Paradigmatic Unit of Analysis. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 123–154). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2016). Investigation 15. A Paradigmatic Unit of Analysis. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 123–154). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2016). Investigation 15. A Paradigmatic Unit of Analysis. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 123–154). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2016",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40240,7 +40240,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2017,
    "title": "Investigation 16. Adopting Group Practices",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40255,9 +40255,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 16. Adopting Group Practices. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 155–179). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 16. Adopting Group Practices. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 155–179). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2017). Investigation 16. Adopting Group Practices. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 155–179). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2017). Investigation 16. Adopting Group Practices. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 155–179). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2017",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40298,7 +40298,7 @@
      "initials": "J. W."
     }
    ],
-   "year": 2021,
+   "year": 2011,
    "title": "Investigation 17. Co-experiencing a Shared World",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40313,9 +40313,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G., Zhou, N., Çakır, M. P., & Sarmiento-Klapper, J. W. (2021). Investigation 17. Co-experiencing a Shared World. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 180–206). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G., Zhou, N., Çakır, M. P., & Sarmiento-Klapper, J. W. (2021). Investigation 17. Co-experiencing a Shared World. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 180–206). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl et al., 2021",
+   "apa_md": "Stahl, G., Zhou, N., Çakır, M. P., & Sarmiento-Klapper, J. W. (2011). Investigation 17. Co-experiencing a Shared World. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 180–206). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G., Zhou, N., Çakır, M. P., & Sarmiento-Klapper, J. W. (2011). Investigation 17. Co-experiencing a Shared World. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 180–206). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl et al., 2011",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40341,7 +40341,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2016,
    "title": "Investigation 18. From Intersubjectivity to Group Cognition",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40356,9 +40356,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 18. From Intersubjectivity to Group Cognition. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 207–239). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 18. From Intersubjectivity to Group Cognition. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 207–239). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2016). Investigation 18. From Intersubjectivity to Group Cognition. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 207–239). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2016). Investigation 18. From Intersubjectivity to Group Cognition. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 207–239). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2016",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40384,7 +40384,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2014,
    "title": "Investigation 19. The Constitution of Group Cognition",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40399,9 +40399,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 19. The Constitution of Group Cognition. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 240–255). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 19. The Constitution of Group Cognition. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 240–255). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2014). Investigation 19. The Constitution of Group Cognition. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 240–255). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2014). Investigation 19. The Constitution of Group Cognition. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 240–255). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2014",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40427,7 +40427,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2005,
    "title": "Investigation 20. Theories of Shared Understanding",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40442,9 +40442,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 20. Theories of Shared Understanding. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 256–275). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 20. Theories of Shared Understanding. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 256–275). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2005). Investigation 20. Theories of Shared Understanding. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 256–275). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2005). Investigation 20. Theories of Shared Understanding. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 256–275). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2005",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40470,7 +40470,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2015,
    "title": "Investigation 21. Academically Productive Interaction",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40485,9 +40485,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 21. Academically Productive Interaction. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 276–293). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 21. Academically Productive Interaction. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 276–293). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2015). Investigation 21. Academically Productive Interaction. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 276–293). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2015). Investigation 21. Academically Productive Interaction. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 276–293). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2015",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40513,7 +40513,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2006,
    "title": "Investigation 22. Supporting Group Cognition with a Cognitive Tool",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40528,9 +40528,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 22. Supporting Group Cognition with a Cognitive Tool. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 294–314). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 22. Supporting Group Cognition with a Cognitive Tool. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 294–314). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2006). Investigation 22. Supporting Group Cognition with a Cognitive Tool. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 294–314). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2006). Investigation 22. Supporting Group Cognition with a Cognitive Tool. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 294–314). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2006",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40556,7 +40556,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2011,
    "title": "Investigation 23. Sustaining Interaction in a CSCL Environment",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40571,9 +40571,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 23. Sustaining Interaction in a CSCL Environment. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 315–347). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 23. Sustaining Interaction in a CSCL Environment. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 315–347). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2011). Investigation 23. Sustaining Interaction in a CSCL Environment. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 315–347). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2011). Investigation 23. Sustaining Interaction in a CSCL Environment. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 315–347). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2011",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40599,7 +40599,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2011,
    "title": "Investigation 24. Viewing Learning and Thinking in Groups",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40614,9 +40614,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 24. Viewing Learning and Thinking in Groups. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 348–383). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 24. Viewing Learning and Thinking in Groups. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 348–383). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2011). Investigation 24. Viewing Learning and Thinking in Groups. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 348–383). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2011). Investigation 24. Viewing Learning and Thinking in Groups. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 348–383). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2011",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -40642,7 +40642,7 @@
      "initials": "G."
     }
    ],
-   "year": 2021,
+   "year": 2011,
    "title": "Investigation 25. Structuring Problem Solving",
    "container": {
     "title": "Theoretical Investigations: Philosophical Foundations of Group Cognition",
@@ -40657,9 +40657,9 @@
    "article_number": null,
    "doi": null,
    "url": "https://gerrystahl.net/elibrary/investigations",
-   "apa_md": "Stahl, G. (2021). Investigation 25. Structuring Problem Solving. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 384–428). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "apa": "Stahl, G. (2021). Investigation 25. Structuring Problem Solving. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 384–428). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
-   "cite_short": "Stahl, 2021",
+   "apa_md": "Stahl, G. (2011). Investigation 25. Structuring Problem Solving. In Stahl, G. (2021). *Theoretical Investigations: Philosophical Foundations of Group Cognition* (pp. 384–428). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "apa": "Stahl, G. (2011). Investigation 25. Structuring Problem Solving. In Stahl, G. (2021). Theoretical Investigations: Philosophical Foundations of Group Cognition (pp. 384–428). Gerry Stahl at Lulu. https://gerrystahl.net/elibrary/investigations",
+   "cite_short": "Stahl, 2011",
    "corpus": {
     "project": "elibrary",
     "book_number": 19,
@@ -42126,10 +42126,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "authors and year from the page header; publisher and URL from memory, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42162,10 +42160,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42200,10 +42196,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "author and date from the page; site name unknown"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42276,10 +42270,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42312,10 +42304,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42536,10 +42526,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "authors from the page (also several Claude models and other contributors); check URL"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42572,10 +42560,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42786,10 +42772,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42827,10 +42811,8 @@
    "original_reference": null,
    "public": "full",
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42863,10 +42845,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -42994,10 +42974,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43032,10 +43010,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "author and date from the page; check site and URL"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43068,10 +43044,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43104,10 +43078,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43140,10 +43112,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43223,10 +43193,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "from the first page; add volume 59, article 213 if wanted"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43261,10 +43229,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "author and date from the e-mail; check site name and URL"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43299,10 +43265,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "from the title page; PDF pages are not the printed pages"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43355,10 +43319,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43421,10 +43383,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "arXiv data; authors split into family/given automatically, check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -43625,10 +43585,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "author and date from the page; site name unknown"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44712,10 +44670,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "from the first page; add volume 115, article 130 if wanted"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44750,10 +44706,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44786,10 +44740,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44822,10 +44774,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44858,10 +44808,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year; no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44896,10 +44844,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "author and date from the e-mail; check site and URL"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44934,10 +44880,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "author and date from the page; check site and URL"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -44970,10 +44914,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "authors, year and URL missing in the PDF; check"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -45006,10 +44948,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year (year from the file date); no author in the PDF"
-    ]
+    "status": "ok",
+    "issues": []
    }
   },
   {
@@ -46481,10 +46421,8 @@
    "original_reference": null,
    "public": "summary",
    "review": {
-    "status": "review",
-    "issues": [
-     "auto-filled from the PDF; check type, authors, year"
-    ]
+    "status": "ok",
+    "issues": []
    }
   }
  ]

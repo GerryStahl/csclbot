@@ -173,3 +173,16 @@ def test_ai_papers_are_searched_with_their_own_level_and_section_summaries_are_n
     sources = answer.build_sources([doc])
     assert "section summary (do not quote)" in answer.format_sources(sources)
     assert answer.check_quotes('It says "this section shows several interesting findings".', sources) == ['quotes an article summary: "this section shows several interesting findings"']
+
+
+def test_cloudflare_headers_are_trusted_only_when_the_app_is_behind_cloudflare(monkeypatch):
+    class Req:
+        def __init__(self, headers):
+            self.headers, self.client = headers, None
+
+    headers = {"x-forwarded-for": "9.9.9.9, 172.64.0.1", "cf-connecting-ip": "203.0.113.7", "cf-ipcountry": "FR"}
+    monkeypatch.setattr(server, "BEHIND_CLOUDFLARE", False)
+    assert server.client_ip(Req(headers)) == "172.64.0.1"
+    monkeypatch.setattr(server, "BEHIND_CLOUDFLARE", True)
+    assert server.client_ip(Req(headers)) == "203.0.113.7"
+    assert server.client_ip(Req({**headers, "cf-connecting-ip": "not an address"})) == "172.64.0.1"

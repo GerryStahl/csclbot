@@ -125,7 +125,7 @@ Trend tests, the editorial-era comparison (Figure 1) and the full-text keyword s
 | `tests/` | `test_server.py` (gate, limits, logging, outside sources) |
 | `data/inputs/` | small inputs copied from the Anniversary project (metadata, short summaries, trends dataset) |
 | `data/references.json` | the reference data (generated from `../elibrary/references/`) |
-| `deploy/`, `Dockerfile` | Azure deployment scripts (`deploy.sh`, `set_turnstile.sh`, `set_brave.sh`, `fetch_logs.sh`, `stage.sh` for a throw-away staging copy) and image definition |
+| `deploy/`, `Dockerfile` | Azure deployment scripts (`deploy.sh`, `set_turnstile.sh`, `set_brave.sh`, `enable_cloudflare.sh` (optional proxy, see deployment.md), `fetch_logs.sh`, `stage.sh` for a throw-away staging copy) and image definition |
 | `documentation/` | [sources](documentation/sources.md), [deployment](documentation/deployment.md), [porting decisions](documentation/porting_decisions.md), [paper analyses](documentation/paper_analyses.md), [reference schema](documentation/references_schema.md) |
 | `reports/` | reference list, analysis tables, figures, sample results and answers, paper drafts |
 

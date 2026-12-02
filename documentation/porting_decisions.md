@@ -1,6 +1,6 @@
 # CSCLbot with the MYbot interface: decisions to review
 
-Status (1 Dec 2026, end of day): **live** at https://csclbot.gerrystahl.net (image `csclbot:20261202-ui`; branch `mybot-ui` merged into `main`). Turnstile, Papers
+Status (1 Dec 2026, end of day): **live** at https://csclbot.gerrystahl.net (image `csclbot:20261202-recall4`; branch `mybot-ui` merged into `main`). Turnstile, Papers
 search, Web search, AI papers and Past chat sessions ("this visit only", see decision 12) are on. Rollback image: `csclbot:20261130-1425` (the Gradio version). The staging app was deleted.
 To look at it locally: `CSCLBOT_PREVIEW=1 CSCLBOT_LOG_DIR=/tmp/csclbot-logs .venv/bin/uvicorn server:app --app-dir src --port 7861` (preview mode lists the
 retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREVIEW` and set `ANTHROPIC_API_KEY`.
@@ -59,7 +59,8 @@ retrieved passages instead of calling Claude); with your key, drop `CSCLBOT_PREV
 12. **Past chat sessions, "this visit only" (built 2 Dec 2026):** the visitor id is a salted hash of the network address, so it is not a person and is not used for memory.
     Instead each browser session (its signed token, which now carries a random nonce) has an in-memory list of the questions and answers of its conversations
     (`src/recall.py`: at most 60 items, dropped after 2 hours without use or on a restart, never written to disk). With the row ticked, the best 3 earlier exchanges of *other*
-    conversations of the same session (cosine similarity of the new question with question + 700 characters of the answer; Strict 0.84, Balanced 0.78, Off = best 3) are given to Claude
+    conversations of the same session, plus the older ones of the current conversation (all but its last 3 turns, which Claude gets anyway; added 2 Dec after a visitor asked 8 questions in one conversation and saw nothing recalled)
+    (similarity of the new question with the earlier question or with question + 700 characters of the answer, whichever is closer; Strict 0.84, Balanced 0.78, Off = best 3) are given to Claude
     as context only, like the conversation so far; no extra model call. The research log, which keeps everything for you, is not searched. Recall across visits needs accounts (the Studio).
     The policy text says so (version 2026-12-02).
 

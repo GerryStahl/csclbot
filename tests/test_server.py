@@ -221,3 +221,25 @@ def test_past_chat_sessions_recall_only_other_conversations_of_the_same_session(
     # recall alone is not a source
     alone = ask(client, token, second, **{"message": "group cognition", "recall": True, "elibrary": False})
     assert "another source" in alone[-1]["message"]
+
+
+def test_a_long_conversation_can_recall_its_questions_older_than_the_last_three():
+    from recall import SessionMemory
+
+    model = FakeModel()
+    memory = SessionMemory(lambda text, kind: model.encode(text))
+    for n, topic in enumerate(["alpha scripts", "beta chat", "gamma maps", "delta tutors", "epsilon pairs"], 1):
+        memory.remember("tok", "c1", f"question about {topic}", f"answer {n} about {topic}")
+    found = memory.recall("tok", "c1", "tell me more about alpha scripts", "off", skip_recent=3)
+    assert [r["q"] for r in found] == ["question about alpha scripts", "question about beta chat"]  # turns 4-5 are in the history already
+    assert memory.recall("tok", "c1", "alpha scripts", "off", skip_recent=5) == []
+
+
+def test_recall_in_one_long_conversation_skips_the_last_three_turns(client):
+    token, conversation = enter(client)
+    topics = ["alpha scripts", "beta chat", "gamma maps", "delta tutors", "epsilon pairs"]
+    for topic in topics:
+        ask(client, token, conversation, **{"message": f"question about {topic}"})
+    events = ask(client, token, conversation, **{"message": "tell me more about alpha scripts", "recall": True, "recall_level": "off"})
+    result = next(e for e in events if e["type"] == "result")
+    assert [r["q"] for r in result["recalled"]] == ["question about alpha scripts", "question about beta chat"]

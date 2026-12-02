@@ -1,7 +1,8 @@
 """Recall of earlier conversations of the same visit ("Past chat sessions" in CSCLbot).
 
 What is remembered: the questions and answers of the conversations a visitor has started in the same browser tab
-(session token), so that a new conversation can build on an earlier one. Nothing else: it lives only in the memory of
+(session token), so that a new conversation can build on an earlier one, and so that a long conversation can return to
+questions older than the last few that the model sees. Nothing else: it lives only in the memory of
 the server process, is tied to the session token, is dropped after TTL seconds without use (and whenever the server
 restarts), and is never written to disk. The visitor id (a hash of the network address) is not used, because one
 address is not one person. Recall across visits would need accounts.
@@ -56,12 +57,17 @@ class SessionMemory:
             session["items"].append({"conversation": conversation, "q": question, "a": answer[:ANSWER_CHARS], "vector": vector, "question_vector": question_vector})
             del session["items"][:-MAX_ITEMS]
 
-    def recall(self, token: str, conversation: str, question: str, level: str = "balanced") -> list[dict]:
-        """Earlier items of *other* conversations of this session, most relevant first: [{q, a, similarity}]."""
+    def recall(self, token: str, conversation: str, question: str, level: str = "balanced", skip_recent: int = 3) -> list[dict]:
+        """Earlier exchanges of this session, most relevant first: [{q, a, similarity}]. Those of *other* conversations,
+        and those of the current conversation that are older than its last `skip_recent` questions (the latest ones are
+        already given to the model as the conversation so far)."""
         with self.lock:
             self._forget(time.time())
             session = self.sessions.get(self.key(token))
-            items = [i for i in (session["items"] if session else []) if i["conversation"] != conversation]
+            stored = session["items"] if session else []
+            current = [i for i in stored if i["conversation"] == conversation]
+            older = current[:-skip_recent] if skip_recent else current
+            items = [i for i in stored if i["conversation"] != conversation] + older
         if not items:
             return []
         query = self.embed(question, "query")

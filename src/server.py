@@ -32,7 +32,7 @@ from pydantic import BaseModel
 
 import external
 import gate
-from answer import DEFAULT_MODEL, ask, build_sources, floors
+from answer import DEFAULT_MODEL, HISTORY_TURNS, ask, build_sources, floors
 from limits import Limiter, cost_usd
 from research_log import log_turn
 from usage_log import country_for, log_event, visitor_id
@@ -271,7 +271,7 @@ def answer_stream(body: Chat, request: Request) -> Iterator[bytes]:
     recalled: list[dict] = []
     if body.recall:
         try:
-            recalled = get_memory().recall(token, body.conversation, question, body.recall_level)
+            recalled = get_memory().recall(token, body.conversation, question, body.recall_level, skip_recent=HISTORY_TURNS)
         except Exception:
             notes.append("Past chat sessions were not available for this question.")
 
